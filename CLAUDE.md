@@ -15,6 +15,7 @@ More than one Claude chat works here (a Chinese one and a Burmese one): **`git p
 | `doctor-chinese/index.html` | หมอพูดจีน 医生说中文, edited directly | Chinese chat |
 | `burmese-101/index.html` | ภาษาพม่า 101, edited directly | Burmese chat |
 | `burmese-opd/index.html` | พม่าในห้องตรวจ, edited directly | Burmese chat |
+| `bedside-english/index.html` | Bedside English (29 lessons), edited directly | the chat Pai asks |
 | `src/` | HSK 3 lesson source and build scripts, icon script | Chinese chat |
 
 The files here are the source of truth. The Claude artifacts the apps came from are old copies.
@@ -23,7 +24,8 @@ The files here are the source of truth. The Claude artifacts the apps came from 
 - One self-contained `index.html` per folder. The first thing in `<body>` is
   `<script src="../shell.js" data-color="#rrggbb"></script>` (bar colour: a dark shade of the app's own colour). Keep that line.
 - Progress lives in localStorage on Pai's phone. Keep each key and the shape of what is in it, or his progress is lost:
-  `hsk3-lessons-v1`, `mor-phut-jeen-v1`, `mm-101` (lesson index → stars 1–3), `mm-opd` ({star, miss}, keyed by the Burmese text).
+  `hsk3-lessons-v1`, `mor-phut-jeen-v1`, `mm-101` (lesson index → stars 1–3), `mm-opd` ({star, miss}, keyed by the Burmese text),
+  `bse-prog` (lesson id → sections done; also `bse-last`, `bse-rate`).
   All apps share one origin, so a new app needs a key of its own. `lang-last` belongs to `shell.js`.
   `mm-101` uses the lesson's position: add new lessons at the end, and don't reorder.
   `apps.js` has the lesson totals for the progress bars; update them when lessons are added.
