@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บทเรียนคำศัพท์ HSK 3</title>
+<meta name="claude:search" content="Interactive Chinese vocabulary lessons for HSK 3 (HSK 3.0), explained in Thai. Each lesson has a reading passage with toggleable pinyin and Thai translation, 20 word cards with collocations and examples, a doctor–patient dialogue for role-play practice, auto-checked exercises and flashcards with text-to-speech. Like a textbook and flashcard app combined.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f7,#0d1513);--card:light-dark(#fff,#16211e);--ink:light-dark(#18231f,#e4ece9);--mute:light-dark(#5d6a66,#97a6a1);--line:light-dark(#dfe6e3,#25332f);--g:light-dark(#0e6b5c,#4fc2a8);--gd:#0e6b5c;--o:light-dark(#d9661a,#f29a4f);--py:light-dark(#1d5fbf,#7fb0ff);--ok:light-dark(#127a3e,#5fd38f);--bad:light-dark(#c2362b,#ff7a6e);--soft:light-dark(#e9f3f0,#17302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans SC",sans-serif;overflow-x:clip}
+.zh,ruby,.w{font-family:"Noto Sans SC",Sarabun,sans-serif}
+rt{font-size:.52em;color:var(--py);font-family:"Noto Sans SC",sans-serif;font-weight:400}
+.nopy rt,.nopy .pyl{visibility:hidden}.nopy .pyl{display:none}
+.noth .th{display:none}
+.th{color:var(--mute);font-size:.94em}
+.pyl{color:var(--py);font-size:.86em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--gd);color:#fff;padding:22px 0 18px}
+header .k{opacity:.85;font-size:14px}
+header h1{margin:2px 0 0;font:600 clamp(32px,8vw,46px)/1.08 "Noto Sans SC",sans-serif}
+header h2{margin:4px 0 8px;font-size:19px;font-weight:600}
+header p{margin:0;max-width:62ch;opacity:.92;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.ctl select,.ctl button{min-height:40px;border-radius:20px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:0 14px;font-size:15px}
+.ctl select option{color:#000}
+.ctl button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.ctl label{font-size:14px;display:flex;gap:6px;align-items:center}
+.ctl input[type=range]{width:90px;accent-color:#fff}
+#voicewarn{display:none;margin-top:10px;font-size:14px;background:rgba(0,0,0,.25);padding:8px 12px;border-radius:8px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;overflow-x:auto;gap:2px}
+nav button{flex:none;border:0;background:none;padding:12px 14px;min-height:48px;font-size:15px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--g);border-color:var(--g)}
+</style>
+<header><div class="wrap">
+  <div class="k" id="kick">HSK 3 ระบบ 3.0</div>
+  <h1 id="ttl"></h1><h2 id="ttlth"></h2><p id="goal"></p>
+  <div class="ctl">
+    <select id="lsel" aria-label="เลือกบทเรียน"></select>
+    <button id="tpy" aria-pressed="true">พินอิน</button>
+    <button id="tth" aria-pressed="true">คำแปล</button>
+    <label>ความเร็วเสียง <input type="range" id="rate" min="0.5" max="1.1" step="0.1" value="0.8" aria-label="ความเร็วเสียง"></label>
+  </div>
+  <div id="voicewarn">เครื่องนี้ไม่มีเสียงอ่านภาษาจีน ติดตั้งเสียงภาษาจีน (Chinese, China) ในการตั้งค่าเครื่องก่อน แล้วปุ่มฟังจะใช้ได้</div>
+</div></header>
+<nav aria-label="ส่วนของบทเรียน"><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<style>
+main{padding:18px 0 60px}
+section{display:none}section.on{display:block}
+h3{font-size:21px;margin:22px 0 10px;color:var(--g)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.para{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.para:last-child{border:0}
+.para .zh{font-size:21px;line-height:2.2}
+.play{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--g);display:grid;place-items:center}
+.play svg{width:18px;height:18px}
+.play.sm{width:36px;height:36px}
+.q{padding:10px 0;border-top:1px solid var(--line)}
+.q summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.q .a{color:var(--ok);font-size:18px;padding:4px 0 6px}
+.hl{background:light-dark(#fff1c2,#4a3d10);border-radius:4px}
+</style>
+<main class="wrap">
+<section id="s-read" role="tabpanel"></section>
+
+<style>
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.wc .top{display:flex;align-items:center;gap:10px}
+.wc .w{font-size:34px;color:var(--g);line-height:1.1}
+.wc .pos{font-size:12px;background:var(--soft);color:var(--g);border-radius:6px;padding:1px 7px}
+.wc .mean{font-weight:700;margin:6px 0 4px;font-size:17px}
+.lab{font-size:13px;color:var(--o);font-weight:700;margin-top:10px}
+.colr{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:3px 0}
+.colr .zh{font-size:18px}
+.exr{display:flex;gap:8px;padding:6px 0}
+.exr .zh{font-size:18px;line-height:2}
+.note{background:light-dark(#fff6ec,#2a1e12);border-left:4px solid var(--o);border-radius:0 12px 12px 0;padding:12px 16px;margin-bottom:12px}
+.note b{display:block;font-size:17px;margin-bottom:4px}
+</style>
+<section id="s-words" role="tabpanel"></section>
+
+<style>
+.dmode{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+.chip.on{background:var(--g);color:light-dark(#fff,#08201b);border-color:var(--g)}
+.dl{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.dl.cur{background:var(--soft);border-radius:10px;padding:10px 8px}
+.who{flex:none;font-size:14px;font-weight:700;color:#fff;border-radius:8px;padding:3px 9px;margin-top:8px;font-family:"Noto Sans SC",sans-serif}
+.wA{background:#0e6b5c}.wB{background:#d9661a}
+.dl .zh{font-size:20px;line-height:2.1}
+.hide .zh,.hide .th{filter:blur(7px);user-select:none}
+.reveal{display:none;margin-top:4px}
+.hide .reveal{display:inline-flex}
+.mine .who::after{content:" (คุณ)"}
+.dctl{position:sticky;bottom:12px;display:flex;gap:8px;justify-content:center;margin-top:14px}
+.big{min-height:48px;border-radius:24px;border:0;background:var(--g);color:light-dark(#fff,#08201b);padding:0 22px;font-weight:700;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.big.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+</style>
+<section id="s-dialog" role="tabpanel"></section>
+
+<style>
+.ex{margin-bottom:22px}
+.ex h4{margin:0 0 4px;font-size:18px}
+.ex .hint{color:var(--mute);font-size:14px;margin:0 0 10px}
+.it{padding:10px 0;border-top:1px solid var(--line)}
+.it .zh{font-size:19px;line-height:2}
+.opt{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt button{min-height:42px;min-width:56px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-family:"Noto Sans SC",sans-serif;font-size:17px;padding:0 12px}
+.opt button.sel{border-color:var(--g);background:var(--soft)}
+.opt button.ok{border-color:var(--ok);background:light-dark(#e3f6ea,#123522);color:var(--ok)}
+.opt button.no{border-color:var(--bad);background:light-dark(#fdeceb,#3a1714);color:var(--bad)}
+.slot{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--g);text-align:center;color:var(--g);font-weight:600}
+.fb{font-size:15px;margin-top:4px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mgrid button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-family:"Noto Sans SC",sans-serif;font-size:19px}
+.mgrid button.sel{border-color:var(--o);background:light-dark(#fff1e4,#3a2412)}
+.mgrid button.done{border-color:var(--ok);color:var(--ok);background:light-dark(#e3f6ea,#123522)}
+.built{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:18px/1.5 "Noto Sans SC",Sarabun,sans-serif;padding:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sbtn{min-height:42px;border-radius:21px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;font-size:15px}
+.score{position:sticky;bottom:12px;text-align:center}
+.score span{display:inline-block;background:var(--ink);color:var(--bg);border-radius:20px;padding:8px 18px;font-weight:700}
+</style>
+<section id="s-practice" role="tabpanel"></section>
+
+<style>
+.fc{perspective:1200px;max-width:460px;margin:0 auto}
+.fcin{position:relative;height:340px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .fcin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+.back{transform:rotateY(180deg)}
+.face .w{font-size:72px;color:var(--g);line-height:1.1}
+.face .tap{position:absolute;bottom:12px;font-size:13px;color:var(--mute)}
+.fcnav{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.know{background:var(--ok)!important;color:#fff!important}
+.again{background:var(--bad)!important;color:#fff!important}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px auto;max-width:460px}
+.prog i{display:block;height:100%;background:var(--ok)}
+.stat{text-align:center;color:var(--mute);font-size:15px}
+</style>
+<section id="s-cards" role="tabpanel"></section>
+</main>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const TABS = [['read','บทอ่าน'],['words','คำศัพท์'],['dialog','บทสนทนา'],['practice','แบบฝึกหัด'],['cards','แฟลชการ์ด']];
+const KEY = 'hsk3-lessons-v1';
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+saved.cards = saved.cards || {};
+
+let S = { L: 0, tab: 'read', py: true, th: true, rate: 0.8, ans: {}, dmode: 'all', dstep: 0, ci: 0, cflip: false, conly: false };
+
+// ---------- speech ----------
+let voice = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
+  $('voicewarn').style.display = (vs.length && !voice) ? 'block' : 'none';
+}
+const hasTTS = 'speechSynthesis' in window;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let topOK = false; try { topOK = window.top === window; } catch (e) {}
+const MIC = !!SR && topOK;
+if (hasTTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, onend) {
+  if (!hasTTS) { $('voicewarn').style.display = 'block'; return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = S.rate;
+    if (onend) u.onend = onend;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-say]');
+  if (b) { ev.stopPropagation(); say(b.dataset.say); }
+});
+const pbtn = (t, sm) => `<button class="play${sm ? ' sm' : ''}" data-say="${esc(t)}" aria-label="ฟังเสียง">${PLAY}</button>`;
+const rb = arr => arr.map(([c, p]) => p ? `<ruby>${esc(c)}<rt>${esc(p)}</rt></ruby>` : esc(c)).join('');
+
+// ---------- header ----------
+$('lsel').innerHTML = DATA.map((L, i) => `<option value="${i}">บทที่ ${L.id} · ${esc(L.title)} ${esc(L.title_th)}</option>`).join('');
+$('tabs').innerHTML = TABS.map(([k, t]) => `<button role="tab" id="t-${k}" data-tab="${k}">${t}</button>`).join('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
+$('lsel').onchange = () => { S.L = +$('lsel').value; S.ans = {}; S.dstep = 0; S.ci = 0; S.cflip = false; render(); };
+$('tpy').onclick = () => { S.py = !S.py; flags(); };
+$('tth').onclick = () => { S.th = !S.th; flags(); };
+$('rate').oninput = () => { S.rate = +$('rate').value; snap(); };
+function flags() {
+  document.body.classList.toggle('nopy', !S.py); document.body.classList.toggle('noth', !S.th);
+  $('tpy').setAttribute('aria-pressed', S.py); $('tth').setAttribute('aria-pressed', S.th); snap();
+}
+function go(t) {
+  S.tab = t;
+  TABS.forEach(([k]) => { $('s-' + k).classList.toggle('on', k === t); $('t-' + k).setAttribute('aria-selected', k === t); });
+  if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+  snap();
+}
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.some(([k]) => k === h)) go(h); });
+
+// ---------- read ----------
+function rRead(L) {
+  const R = L.reading;
+  return `<h3><span class="zh">${esc(R.title)}</span> <span class="th">· ${esc(R.title_th)}</span></h3>
+  <div class="box">${R.paras.map(([zh, th, r]) => `<div class="para">${pbtn(zh)}<div><div class="zh">${rb(r)}</div><div class="th">${esc(th)}</div></div></div>`).join('')}</div>
+  <h3>ตอบคำถาม</h3><div class="box">${R.questions.map(q => `<details class="q"><summary>${pbtn(q.q, 1)}<span><span class="zh">${esc(q.q)}</span><br><span class="pyl">${esc(q.qpy)}</span> <span class="th">${esc(q.th)}</span></span></summary>
+  <div class="a zh">${esc(q.a)}</div><div class="pyl">${esc(q.apy)}</div></details>`).join('')}
+  <p class="th" style="margin:8px 0 0">ลองตอบออกเสียงเป็นภาษาจีนก่อน แล้วค่อยแตะคำถามเพื่อดูเฉลย</p></div>`;
+}
+
+// ---------- words ----------
+function rWords(L) {
+  return `<h3>คำศัพท์ ${L.words.length} คำ</h3><div class="wgrid">${L.words.map(w => `<div class="wc">
+    <div class="top">${pbtn(w.w)}<span class="w">${esc(w.w)}</span><span class="pyl">${esc(w.py)}</span><span class="pos">${esc(w.pos)}</span></div>
+    <div class="mean">${esc(w.th)}</div>
+    <div class="lab">มักใช้คู่กับ</div>${w.col.map(([a, b, p]) => `<div class="colr">${pbtn(a, 1)}<span class="zh">${esc(a)}</span><span class="pyl">${esc(p)}</span><span class="th">${esc(b)}</span></div>`).join('')}
+    <div class="lab">ตัวอย่าง</div>${w.ex.map(([a, b, r]) => `<div class="exr">${pbtn(a, 1)}<div><div class="zh">${rb(r)}</div><div class="th">${esc(b)}</div></div></div>`).join('')}
+  </div>`).join('')}</div>
+  <h3>จุดที่มักใช้ผิด</h3>${L.notes.map(n => `<div class="note"><b>${esc(n.t)}</b>${esc(n.b)}${n.ex.map(([a, b, p]) => `<div class="colr">${pbtn(a, 1)}<span class="zh">${esc(a)}</span><span class="pyl">${esc(p)}</span><span class="th">${esc(b)}</span></div>`).join('')}</div>`).join('')}`;
+}
+
+// ---------- dialogue ----------
+function rDialog(L) {
+  const G = L.dialogue, m = S.dmode;
+  const modes = [['all', 'อ่าน/ฟังทั้งหมด'], ['A', 'ฝึกเป็น' + G.roles.A], ['B', 'ฝึกเป็น' + G.roles.B]];
+  const practice = m !== 'all';
+  const lines = G.lines.map(([r, zh, th, rr], i) => {
+    const mine = practice && r === m, shown = !practice || i < S.dstep || (!mine && i === S.dstep) || S.ans['rv' + i];
+    const cls = ['dl', mine ? 'mine' : '', practice && i === S.dstep ? 'cur' : '', mine && !shown ? 'hide' : ''].join(' ');
+    if (practice && i > S.dstep) return '';
+    return `<div class="${cls}" id="dl${i}"><span class="who w${r}">${esc(G.roles[r])}</span>${pbtn(zh, 1)}<div><div class="zh">${rb(rr)}</div><div class="th">${esc(th)}</div>
+      ${mine && !shown ? `${MIC ? `<button class="sbtn reveal" data-mic="${i}" id="mic${i}">พูดใส่ไมค์</button> ` : ''}<button class="sbtn reveal" data-rv="${i}">พูดแล้ว ดูเฉลย</button>` : ''}
+      ${S.ans['mic' + i] != null ? cmp(S.ans['mic' + i], zh).replace('ของคุณ:', 'ไมค์ได้ยิน:') : ''}</div></div>`;
+  }).join('');
+  const done = practice && S.dstep >= G.lines.length;
+  return `<h3><span class="zh">${esc(G.title)}</span> <span class="th">· ${esc(G.title_th)}</span></h3>
+  <div class="dmode">${modes.map(([k, t]) => `<button class="chip${m === k ? ' on' : ''}" data-dm="${k}">${esc(t)}</button>`).join('')}</div>
+  ${practice ? `<p class="th">บทของคุณจะถูกซ่อนไว้ บทของอีกฝ่ายจะอ่านออกเสียงให้ฟัง พูดบทของคุณออกเสียงก่อน แล้วค่อยแตะดูเฉลย${MIC ? ' หรือแตะ "พูดใส่ไมค์" ให้แอปฟังแล้วเทียบกับเฉลย' : ''}</p>` : ''}
+  <div class="box">${lines}${done ? '<p style="text-align:center;font-weight:700;color:var(--ok)">จบบทสนทนาแล้ว ลองสลับไปเล่นอีกบทบาทดู</p>' : ''}</div>
+  <div class="dctl">${practice ? (done ? `<button class="big" data-dreset>เริ่มใหม่</button>` : `<button class="big" data-dnext>${S.dstep === 0 ? 'เริ่ม' : 'ต่อไป'}</button><button class="big alt" data-dreset>เริ่มใหม่</button>`) : `<button class="big" data-dall>ฟังทั้งบท</button>`}</div>`;
+}
+function dialogEvents(L) {
+  const sec = $('s-dialog'), G = L.dialogue;
+  sec.onclick = e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.dm) { S.dmode = t.dataset.dm; S.dstep = 0; clearRv(); draw('dialog'); }
+    else if ('dnext' in t.dataset) { stepDialog(G); }
+    else if ('dreset' in t.dataset) { S.dstep = 0; clearRv(); draw('dialog'); }
+    else if ('dall' in t.dataset) { playAll(G, 0); }
+    else if (t.dataset.mic) { listen(+t.dataset.mic, G); }
+    else if (t.dataset.rv) { S.ans['rv' + t.dataset.rv] = 1; say(G.lines[+t.dataset.rv][1]); draw('dialog'); }
+  };
+}
+function clearRv() { Object.keys(S.ans).forEach(k => (k.startsWith('rv') || k.startsWith('mic')) && delete S.ans[k]); }
+function listen(i, G) {
+  try {
+    if (hasTTS) speechSynthesis.cancel();
+    const r = new SR(); r.lang = 'zh-CN'; r.interimResults = false; r.maxAlternatives = 1;
+    const b = $('mic' + i); if (b) b.textContent = 'กำลังฟัง… พูดได้เลย';
+    r.onresult = e => { S.ans['mic' + i] = e.results[0][0].transcript; S.ans['rv' + i] = 1; draw('dialog'); };
+    r.onerror = e => { if (b) b.textContent = e.error === 'not-allowed' ? 'ไม่ได้รับอนุญาตใช้ไมค์' : 'ไม่ได้ยิน ลองใหม่'; };
+    r.onend = () => { if (b && b.textContent.startsWith('กำลังฟัง')) b.textContent = 'พูดใส่ไมค์'; };
+    r.start();
+  } catch (e) {}
+}
+function stepDialog(G) {
+  const cur = G.lines[S.dstep];
+  if (cur && cur[0] === S.dmode && !S.ans['rv' + S.dstep]) { S.ans['rv' + S.dstep] = 1; say(cur[1]); draw('dialog'); return; }
+  S.dstep++;
+  const nx = G.lines[S.dstep];
+  draw('dialog');
+  if (nx && nx[0] !== S.dmode) say(nx[1]);
+  const el = $('dl' + S.dstep); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function playAll(G, i) {
+  document.querySelectorAll('.dl').forEach(d => d.classList.remove('cur'));
+  if (i >= G.lines.length) return;
+  const el = $('dl' + i); if (el) { el.classList.add('cur'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  say(G.lines[i][1], () => setTimeout(() => playAll(G, i + 1), 350));
+}
+
+// ---------- practice ----------
+function shuffle(a, seed) { const r = a.slice(); let s = seed; for (let i = r.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+function rPractice(L) {
+  const X = L.exercises, A = S.ans; let got = 0, tot = 0;
+  const mark = (ok) => { tot++; if (ok) got++; };
+  // fill
+  const fill = X.fill.items.map(([s, a, th], i) => {
+    const v = A['f' + i]; if (v) mark(v === a);
+    const opts = X.fill.bank.map(b => `<button data-f="${i}" data-v="${esc(b)}" class="${v ? (b === a ? 'ok' : (b === v ? 'no' : '')) : ''}" ${v ? 'disabled' : ''}>${esc(b)}</button>`).join('');
+    return `<div class="it"><div class="zh">${i + 1}. ${esc(s).replace('____', `<span class="slot">${v ? esc(v) : '&nbsp;'}</span>`)}</div>
+      ${v ? `<div class="fb ${v === a ? 'ok' : 'no'}">${v === a ? 'ถูกต้อง' : 'คำตอบคือ ' + esc(a)} · <span class="th">${esc(th)}</span></div>` : `<div class="opt">${opts}</div>`}</div>`;
+  }).join('');
+  // match
+  const lefts = X.match.map(m => m[0]), rights = shuffle(X.match.map(m => m[1]), L.id * 7 + 3);
+  const mdone = A.m || []; mdone.forEach(() => mark(true));
+  const ml = lefts.map((l, i) => `<button data-ml="${i}" class="${mdone.includes(i) ? 'done' : (A.msel === i ? 'sel' : '')}" ${mdone.includes(i) ? 'disabled' : ''}>${esc(l)}</button>`);
+  const mr = rights.map((r, j) => { const i = X.match.findIndex(m => m[1] === r); return `<button data-mr="${i}" class="${mdone.includes(i) ? 'done' : ''}" ${mdone.includes(i) ? 'disabled' : ''}>${esc(r)}</button>`; });
+  const match = `<div class="mgrid">${ml.map((l, k) => l + mr[k]).join('')}</div>${A.mfb ? `<div class="fb no">${esc(A.mfb)}</div>` : ''}
+    ${mdone.length === lefts.length ? `<div class="fb ok">ครบแล้ว: ${X.match.map(m => esc(m[0] + (m[1].includes('/') ? ' + ' + m[1] : m[1]))).join(' · ')}</div>` : ''}`;
+  // order
+  const order = X.order.map(([toks, ans, th], i) => {
+    const sh = shuffle(toks.map((t, k) => k), L.id * 13 + i + 1), picked = A['o' + i] || [], fin = picked.length === toks.length;
+    const sent = picked.map(k => toks[k]).join(''), ok = fin && sent === ans.replace(/[。？！，]/g, '');
+    if (fin) mark(ok);
+    return `<div class="it"><div class="th">${i + 1}. ${esc(th)}</div>
+      <div class="built zh">${picked.map(k => `<button class="sbtn" data-ou="${i}">${esc(toks[k])}</button>`).join('') || '<span class="th">&nbsp;แตะคำด้านล่างตามลำดับ</span>'}</div>
+      <div class="opt">${sh.filter(k => !picked.includes(k)).map(k => `<button data-o="${i}" data-k="${k}">${esc(toks[k])}</button>`).join('')}</div>
+      ${fin ? `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? 'ถูกต้อง' : 'คำตอบ: ' + esc(ans)} <button class="sbtn" data-or="${i}">ลองใหม่</button> ${pbtn(ans, 1)}</div>` : ''}</div>`;
+  }).join('');
+  // choice
+  const choice = X.choice.map(([s, opts, a, why], i) => {
+    const v = A['c' + i]; if (v) mark(v === a);
+    return `<div class="it"><div class="zh">${i + 1}. ${esc(s).replace('____', `<span class="slot">${v ? esc(v) : '&nbsp;'}</span>`)}</div>
+      <div class="opt">${opts.map(o => `<button data-c="${i}" data-v="${esc(o)}" class="${v ? (o === a ? 'ok' : (o === v ? 'no' : '')) : ''}" ${v ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+      ${v ? `<div class="fb ${v === a ? 'ok' : 'no'}">${v === a ? 'ถูกต้อง' : 'ยังไม่ถูก'} · ${esc(why)}</div>` : ''}</div>`;
+  }).join('');
+  // translate
+  const tr = X.translate.map(([th, zh, py], i) => {
+    const sh = A['tshow' + i];
+    return `<div class="it"><div>${i + 1}. ${esc(th)}</div>
+      <textarea id="tr${i}" data-t="${i}" placeholder="พิมพ์ภาษาจีน (พิมพ์พินอินก็ได้)" aria-label="คำแปลข้อ ${i + 1}">${esc(A['t' + i] || '')}</textarea>
+      <div class="row"><button class="sbtn" data-ts="${i}">${sh ? 'ซ่อนเฉลย' : 'ดูเฉลย'}</button></div>
+      ${sh ? `<div class="colr">${pbtn(zh, 1)}<span class="zh" style="font-size:20px">${esc(zh)}</span><span class="pyl">${esc(py)}</span></div>${cmp(A['t' + i] || '', zh)}` : ''}</div>`;
+  }).join('');
+  const speak = X.speak.map((s, i) => `<div class="it">${i + 1}. ${esc(s)}</div>`).join('');
+  return `<h3>แบบฝึกหัด</h3>
+  <div class="ex box"><h4>ก. เติมคำในช่องว่าง</h4><p class="hint">แตะคำที่ถูกต้อง</p>${fill}</div>
+  <div class="ex box"><h4>ข. จับคู่คำที่ใช้คู่กัน</h4><p class="hint">แตะคำซ้าย แล้วแตะคำขวาที่เข้าคู่กัน</p>${match}</div>
+  <div class="ex box"><h4>ค. เรียงคำเป็นประโยค</h4><p class="hint">แตะคำตามลำดับ แตะคำที่เลือกแล้วเพื่อเอาออก</p>${order}</div>
+  <div class="ex box"><h4>ง. เลือกคำที่ถูกต้อง</h4><p class="hint">ข้อนี้ทดสอบจุดที่มักใช้ผิดในหน้าคำศัพท์</p>${choice}</div>
+  <div class="ex box"><h4>จ. แปลเป็นภาษาจีน</h4><p class="hint">พิมพ์คำตอบ แล้วกดดูเฉลย ตัวอักษรที่ตรงกับเฉลยจะเป็นสีเขียว</p>${tr}</div>
+  <div class="ex box"><h4>ฉ. ฝึกพูด</h4><p class="hint">พูดออกเสียงและอัดเสียงด้วยมือถือ แล้วส่งข้อความหรือเสียงมาให้ Claude ตรวจในแชตได้</p>${speak}
+  <div class="row"><button class="sbtn" data-reset>ล้างคำตอบทั้งหมด</button></div></div>
+  ${tot ? `<div class="score"><span>ทำแล้ว ${got} / ${tot} ข้อที่ตรวจได้ ถูก</span></div>` : ''}`;
+}
+function cmp(mine, ans) {
+  if (!mine.trim()) return '';
+  const a = ans.replace(/[，。？！、\s]/g, ''), m = mine.replace(/[，。？！,.?!、\s]/g, '');
+  const inA = new Set(a); let hit = 0;
+  const out = [...m].map(c => { const ok = inA.has(c); if (ok) hit++; return `<span style="color:var(--${ok ? 'ok' : 'bad'})">${esc(c)}</span>`; }).join('');
+  const pct = a.length ? Math.round(Math.min(hit, a.length) / a.length * 100) : 0;
+  return `<div class="fb">ของคุณ: <span class="zh" style="font-size:19px">${out}</span> · ตรงประมาณ ${pct}% <span class="th">(ตรวจคร่าว ๆ ตามตัวอักษร คำตอบอื่นที่ถูกไวยากรณ์ก็ใช้ได้)</span></div>`;
+}
+function practiceEvents(L) {
+  const sec = $('s-practice'), X = L.exercises, A = S.ans;
+  sec.onclick = e => {
+    const b = e.target.closest('button'); if (!b || b.dataset.say) return;
+    const d = b.dataset;
+    if (d.f) { A['f' + d.f] = d.v; if (d.v === X.fill.items[+d.f][1]) say(X.fill.items[+d.f][0].replace('____', d.v)); }
+    else if (d.ml) { A.msel = +d.ml; A.mfb = ''; }
+    else if (d.mr) {
+      if (A.msel == null) { A.mfb = 'แตะคำฝั่งซ้ายก่อน'; }
+      else if (+d.mr === A.msel) { A.m = (A.m || []).concat(A.msel); const m = X.match[A.msel]; say(m[0] + m[1].split('/')[0].trim()); A.msel = null; A.mfb = ''; }
+      else { A.mfb = 'ยังไม่ใช่คู่นี้ ลองใหม่'; }
+    }
+    else if (d.o) { const k = 'o' + d.o; A[k] = (A[k] || []).concat(+d.k); }
+    else if (d.ou) { const k = 'o' + d.ou; A[k] = (A[k] || []).slice(0, -1); }
+    else if (d.or) { delete A['o' + d.or]; }
+    else if (d.c) { A['c' + d.c] = d.v; }
+    else if (d.ts) { A['tshow' + d.ts] = !A['tshow' + d.ts]; }
+    else if ('reset' in d) { S.ans = {}; }
+    else return;
+    const y = scrollY; draw('practice'); scrollTo(0, y);
+  };
+  sec.oninput = e => { const t = e.target; if (t.dataset.t != null) { A['t' + t.dataset.t] = t.value; snap(); } };
+}
+
+// ---------- cards ----------
+function cardState(L) { return saved.cards[L.id] = saved.cards[L.id] || {}; }
+function rCards(L) {
+  const st = cardState(L), words = L.words.filter(w => !S.conly || st[w.w] !== 'k');
+  const known = L.words.filter(w => st[w.w] === 'k').length;
+  if (!words.length) return `<h3>แฟลชการ์ด</h3><div class="box" style="text-align:center"><p style="font-size:18px;font-weight:700;color:var(--ok)">จำได้ครบทั้ง ${L.words.length} คำแล้ว</p><button class="big" data-call>ทบทวนทั้งหมดอีกรอบ</button></div>`;
+  const i = Math.min(S.ci, words.length - 1), w = words[i];
+  return `<h3>แฟลชการ์ด</h3>
+  <div class="dmode" style="justify-content:center"><button class="chip${S.conly ? '' : ' on'}" data-cmode="0">ทุกคำ</button><button class="chip${S.conly ? ' on' : ''}" data-cmode="1">เฉพาะคำที่ยังจำไม่ได้</button></div>
+  <div class="prog"><i style="width:${known / L.words.length * 100}%"></i></div>
+  <div class="stat">จำได้แล้ว ${known} / ${L.words.length} คำ · ใบที่ ${i + 1} / ${words.length}</div>
+  <div class="fc${S.cflip ? ' flip' : ''}" id="fc"><div class="fcin" data-flip>
+    <div class="face"><div class="w">${esc(w.w)}</div><div class="tap">แตะเพื่อพลิกการ์ด</div></div>
+    <div class="face back"><div class="w" style="font-size:44px">${esc(w.w)}</div><div class="pyl" style="font-size:20px;visibility:visible;display:block">${esc(w.py)}</div>
+      <div style="font-weight:700;font-size:18px;margin:6px 0">${esc(w.th)}</div>
+      <div class="zh" style="font-size:16px">${w.col.map(c => esc(c[0])).join(' · ')}</div>
+      <div class="zh" style="font-size:16px;margin-top:6px">${esc(w.ex[0][0])}</div><div style="font-size:14px;color:var(--mute)">${esc(w.ex[0][1])}</div></div>
+  </div></div>
+  <div class="fcnav">${pbtn(w.w)}<button class="big alt" data-cprev>ก่อนหน้า</button><button class="big again" data-cmark="a">ยังจำไม่ได้</button><button class="big know" data-cmark="k">จำได้</button></div>`;
+}
+function cardEvents(L) {
+  const sec = $('s-cards');
+  sec.onclick = e => {
+    const t = e.target.closest('[data-flip],button'); if (!t || t.dataset.say) return;
+    const st = cardState(L), words = L.words.filter(w => !S.conly || st[w.w] !== 'k');
+    const i = Math.min(S.ci, words.length - 1), d = t.dataset;
+    if ('flip' in d) { S.cflip = !S.cflip; $('fc').classList.toggle('flip', S.cflip); if (S.cflip) say(words[i].w); snap(); return; }
+    if (d.cmark) { st[words[i].w] = d.cmark; persist(); S.cflip = false; if (!(S.conly && d.cmark === 'k')) S.ci = (i + 1) % words.length; }
+    else if ('cprev' in d) { S.ci = (i - 1 + words.length) % words.length; S.cflip = false; }
+    else if (d.cmode) { S.conly = d.cmode === '1'; S.ci = 0; S.cflip = false; }
+    else if ('call' in d) { saved.cards[L.id] = {}; persist(); S.conly = false; S.ci = 0; }
+    draw('cards');
+  };
+}
+
+// ---------- render ----------
+const R = { read: rRead, words: rWords, dialog: rDialog, practice: rPractice, cards: rCards };
+function draw(k) { $('s-' + k).innerHTML = R[k](DATA[S.L]); snap(); }
+function render() {
+  const L = DATA[S.L];
+  $('lsel').value = S.L; $('kick').textContent = `HSK 3 ระบบ 3.0 · บทที่ ${L.id} จาก ${DATA.length}`;
+  $('ttl').textContent = L.title; $('ttlth').textContent = L.title_th; $('goal').textContent = 'เป้าหมาย: ' + L.goal;
+  Object.keys(R).forEach(draw);
+  dialogEvents(L); practiceEvents(L); cardEvents(L);
+  $('rate').value = S.rate; flags(); go(S.tab);
+}
+function snap() {}
+function start(d) {
+  if (d && d.S) S = Object.assign(S, d.S);
+  const h = location.hash.slice(1); if (TABS.some(([k]) => k === h)) S.tab = h;
+  render();
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => ({ S }));
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
