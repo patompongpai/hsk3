@@ -1,6 +1,8 @@
 """Build lesson data (with pinyin), the lesson PDFs and the web app from lessons/*.json."""
-import json, glob, html, random, sys, re
-sys.path.insert(0, "/home/claude/work")
+import json, glob, html, os, random, sys, re
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ".")
+os.makedirs("out", exist_ok=True)
 from py import chars, line
 
 e = html.escape
@@ -35,7 +37,7 @@ json.dump(DATA, open("out/lessons_data.json", "w", encoding="utf-8"), ensure_asc
 # ---------- PDF ----------
 from weasyprint import HTML
 
-F = "/home/claude/fonts/package/files"
+F = os.environ.get("SARABUN_DIR", "/home/claude/fonts/package/files")  # folder with the sarabun-thai-*.woff files
 CSS = f"""
 @font-face {{ font-family: Sarabun; src: url(file://{F}/sarabun-thai-400-normal.woff); font-weight: 400; }}
 @font-face {{ font-family: Sarabun; src: url(file://{F}/sarabun-thai-700-normal.woff); font-weight: 700; }}
@@ -184,11 +186,19 @@ if len(LESSONS) > 1:
     body = cover + body
 doc = f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body}</body></html>'
 name = "out/HSK3 Lesson %02d.pdf" % LESSONS[0]["id"] if len(LESSONS) == 1 else "out/HSK3 Lessons.pdf"
-HTML(string=doc).write_pdf(name)
-print("pdf", name)
+if "--app" not in sys.argv:  # --app rebuilds the web app only
+    HTML(string=doc).write_pdf(name)
+    print("pdf", name)
 
 # ---------- web app ----------
 tpl = open("app_template.html", encoding="utf-8").read()
 blob = json.dumps(DATA, ensure_ascii=False).replace("</", "<\\/")
-open("out/index.html", "w", encoding="utf-8").write(tpl.replace("__DATA__", blob))
+VOC = json.load(open("vocab.json", encoding="utf-8"))
+taught = {w["w"] for L in LESSONS for w in L["words"]}
+assert {v["w"] for v in VOC if v["tag"].startswith("new")} == taught, "vocab.json and the lessons disagree"
+for v in VOC:
+    if not v["tag"].startswith("new"):  # taught words take their example from the lesson
+        v["r"] = ruby(v["zh"])
+vblob = json.dumps(VOC, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+open("out/index.html", "w", encoding="utf-8").write(tpl.replace("__DATA__", blob).replace("__VOCAB__", vblob))
 print("app out/index.html")

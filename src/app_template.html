@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บทเรียนคำศัพท์ HSK 3</title>
-<meta name="claude:search" content="Interactive Chinese vocabulary lessons for HSK 3 (HSK 3.0), explained in Thai. Each lesson has a reading passage with toggleable pinyin and Thai translation, 20 word cards with collocations and examples, a doctor–patient dialogue for role-play practice, auto-checked exercises and flashcards with text-to-speech. Like a textbook and flashcard app combined.">
+<meta name="claude:search" content="Interactive Chinese vocabulary lessons for HSK 3 (HSK 3.0), explained in Thai. A home page lists the 13 lessons with progress, and a searchable word list gathers 555 words with filters. Each lesson has a reading passage with toggleable pinyin and Thai translation, 20 word cards with collocations and examples, a doctor–patient dialogue for role-play practice, auto-checked exercises and flashcards with text-to-speech. Like a textbook and flashcard app combined.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&family=Sarabun:wght@400;600;700&display=swap">
 <style>
@@ -20,6 +20,8 @@ rt{font-size:.52em;color:var(--py);font-family:"Noto Sans SC",sans-serif;font-we
 .pyl{color:var(--py);font-size:.86em}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.nopy .show .pyl{display:inline;visibility:visible}.nopy .show rt{visibility:visible}
+[hidden]{display:none!important}
 .wrap{max-width:920px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -29,7 +31,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px sol
 <style>
 header{background:var(--gd);color:#fff;padding:22px 0 18px}
 header .k{opacity:.85;font-size:14px}
-header h1{margin:2px 0 0;font:600 clamp(32px,8vw,46px)/1.08 "Noto Sans SC",sans-serif}
+header h1{margin:2px 0 0;font:600 clamp(32px,8vw,46px)/1.12 "Noto Sans SC",Sarabun,sans-serif}
 header h2{margin:4px 0 8px;font-size:19px;font-weight:600}
 header p{margin:0;max-width:62ch;opacity:.92;font-size:15px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
@@ -39,15 +41,20 @@ header p{margin:0;max-width:62ch;opacity:.92;font-size:15px}
 .ctl label{font-size:14px;display:flex;gap:6px;align-items:center}
 .ctl input[type=range]{width:90px;accent-color:#fff}
 #voicewarn{display:none;margin-top:10px;font-size:14px;background:rgba(0,0,0,.25);padding:8px 12px;border-radius:8px}
-nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:var(--sat,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;overflow-x:auto;gap:2px}
 nav button{flex:none;border:0;background:none;padding:12px 14px;min-height:48px;font-size:15px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
 nav button[aria-selected=true]{color:var(--g);border-color:var(--g)}
+.top{display:flex;gap:8px;margin:0 0 14px}
+.top a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;background:rgba(255,255,255,.12)}
+.top a[aria-current=page]{background:#fff;color:#0e6b5c}
+a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--o);outline-offset:2px}
 </style>
 <header><div class="wrap">
+  <div class="top"><a href="#home" id="n-home">หน้าหลัก</a><a href="#vocab" id="n-vocab">รวมคำศัพท์</a></div>
   <div class="k" id="kick">HSK 3 ระบบ 3.0</div>
   <h1 id="ttl"></h1><h2 id="ttlth"></h2><p id="goal"></p>
-  <div class="ctl">
+  <div class="ctl" id="ctl">
     <select id="lsel" aria-label="เลือกบทเรียน"></select>
     <button id="tpy" aria-pressed="true">พินอิน</button>
     <button id="tth" aria-pressed="true">คำแปล</button>
@@ -55,10 +62,10 @@ nav button[aria-selected=true]{color:var(--g);border-color:var(--g)}
   </div>
   <div id="voicewarn">เครื่องนี้ไม่มีเสียงอ่านภาษาจีน ติดตั้งเสียงภาษาจีน (Chinese, China) ในการตั้งค่าเครื่องก่อน แล้วปุ่มฟังจะใช้ได้</div>
 </div></header>
-<nav aria-label="ส่วนของบทเรียน"><div class="wrap" role="tablist" id="tabs"></div></nav>
+<nav id="lnav" aria-label="ส่วนของบทเรียน"><div class="wrap" role="tablist" id="tabs"></div></nav>
 
 <style>
-main{padding:18px 0 60px}
+main.wrap{padding-top:18px;padding-bottom:60px}
 section{display:none}section.on{display:block}
 h3{font-size:21px;margin:22px 0 10px;color:var(--g)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -74,6 +81,53 @@ h3{font-size:21px;margin:22px 0 10px;color:var(--g)}
 .hl{background:light-dark(#fff1c2,#4a3d10);border-radius:4px}
 </style>
 <main class="wrap">
+<style>
+.sum{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.sum b{font-size:40px;line-height:1.1;color:var(--g)}
+.sum .prog{margin:8px 0 0;max-width:none;width:min(340px,70vw)}
+.go{display:inline-flex;align-items:center;min-height:48px;border-radius:24px;background:var(--g);color:light-dark(#fff,#08201b);padding:0 22px;font-weight:700;text-decoration:none}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.lc{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:inherit;text-decoration:none}
+.lc:hover{border-color:var(--g)}
+.lc .tile{flex:none;width:64px;height:64px;border-radius:12px;background:var(--gd);color:#fff;display:grid;place-items:center;font:600 36px/1 "Noto Sans SC",sans-serif}
+.lc .bd{flex:1}
+.lc .no{font-size:14px;color:var(--mute)}
+.lc .t{font:600 20px/1.3 "Noto Sans SC",sans-serif}
+.lc .prog{margin:8px 0 3px;max-width:none;height:6px}
+.lc .c{font-size:14px;color:var(--mute)}
+</style>
+<section id="s-home" aria-label="หน้าหลัก"></section>
+
+<style>
+.vbar{position:sticky;top:var(--sat,0px);z-index:4;background:var(--bg);padding:10px 0;margin-top:-18px}
+.vbar input{width:100%;min-height:48px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:17px Sarabun,"Noto Sans SC",sans-serif;padding:0 18px}
+.vf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.vf select{min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Sarabun,sans-serif;padding:0 12px;max-width:100%}
+.chip{min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+.ct{font-weight:400}
+@media(max-width:600px){.vf select{flex:1 1 150px}}
+.vn{color:var(--mute);font-size:15px;margin:6px 0}
+.vh{font-size:18px;margin:22px 0 6px}
+.vh a{color:var(--g)}
+.vr{display:grid;grid-template-columns:36px minmax(0,1fr) 44px;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.vr summary{cursor:pointer;list-style:none;min-height:44px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.vr summary::-webkit-details-marker{display:none}
+.vr .w{font-size:24px;line-height:1.45}
+.vr .m{flex:1 1 240px}
+.vr .play{margin-top:2px}
+.noth .vr:not(.show) .m,.noth .vr:not(.show) .xt{visibility:hidden}
+.vx{padding:4px 0 8px}
+.vx .zh{font-size:19px;line-height:2.1}
+.vx .xt{color:var(--mute)}
+.vx a{display:inline-flex;align-items:center;min-height:44px;color:var(--g);font-weight:600}
+.tag{font-size:13px;border-radius:6px;padding:1px 7px;background:var(--soft);color:var(--g)}
+.mk{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;color:transparent;display:grid;place-items:center}
+.mk[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#08201b)}
+.mk svg{width:20px;height:20px}
+.flash{outline:3px solid var(--o);outline-offset:3px}
+</style>
+<section id="s-vocab" aria-label="รวมคำศัพท์"></section>
+
 <section id="s-read" role="tabpanel"></section>
 
 <style>
@@ -95,7 +149,6 @@ h3{font-size:21px;margin:22px 0 10px;color:var(--g)}
 
 <style>
 .dmode{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chip{min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
 .chip.on{background:var(--g);color:light-dark(#fff,#08201b);border-color:var(--g)}
 .dl{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
 .dl.cur{background:var(--soft);border-radius:10px;padding:10px 8px}
@@ -157,6 +210,7 @@ textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid var(--li
 </main>
 
 <script id="data" type="application/json">__DATA__</script>
+<script id="vdata" type="application/json">__VOCAB__</script>
 <script>
 {
 const DATA = JSON.parse(document.getElementById('data').textContent);
@@ -168,8 +222,11 @@ const KEY = 'hsk3-lessons-v1';
 let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
 saved.cards = saved.cards || {};
+const VOC = JSON.parse($('vdata').textContent);
+const PDF = '';
+const TILE = ['医', '车', '山', '季', '学', '字', '家', '吃', '工', '时', '球', '药', '或'];
 
-let S = { L: 0, tab: 'read', py: true, th: true, rate: 0.8, ans: {}, dmode: 'all', dstep: 0, ci: 0, cflip: false, conly: false };
+let S = { view: 'home', v: { q: '', g: 'les', l: '', s: 'les', h: false }, L: 0, tab: 'read', py: true, th: true, rate: 0.8, ans: {}, dmode: 'all', dstep: 0, ci: 0, cflip: false, conly: false };
 
 // ---------- speech ----------
 let voice = null;
@@ -204,7 +261,7 @@ const rb = arr => arr.map(([c, p]) => p ? `<ruby>${esc(c)}<rt>${esc(p)}</rt></ru
 $('lsel').innerHTML = DATA.map((L, i) => `<option value="${i}">บทที่ ${L.id} · ${esc(L.title)} ${esc(L.title_th)}</option>`).join('');
 $('tabs').innerHTML = TABS.map(([k, t]) => `<button role="tab" id="t-${k}" data-tab="${k}">${t}</button>`).join('');
 $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
-$('lsel').onchange = () => { S.L = +$('lsel').value; S.ans = {}; S.dstep = 0; S.ci = 0; S.cflip = false; render(); };
+$('lsel').onchange = () => { location.hash = `l${DATA[+$('lsel').value].id}-${S.tab}`; };
 $('tpy').onclick = () => { S.py = !S.py; flags(); };
 $('tth').onclick = () => { S.th = !S.th; flags(); };
 $('rate').oninput = () => { S.rate = +$('rate').value; snap(); };
@@ -212,13 +269,123 @@ function flags() {
   document.body.classList.toggle('nopy', !S.py); document.body.classList.toggle('noth', !S.th);
   $('tpy').setAttribute('aria-pressed', S.py); $('tth').setAttribute('aria-pressed', S.th); snap();
 }
-function go(t) {
-  S.tab = t;
-  TABS.forEach(([k]) => { $('s-' + k).classList.toggle('on', k === t); $('t-' + k).setAttribute('aria-selected', k === t); });
-  if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
-  snap();
+// ---------- views: #home, #vocab, #l3-read ----------
+const VIEWS = ['home', 'vocab'], pos = {};
+let shown = null, wantWord = null;
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+function parse() {
+  const h = location.hash.slice(1), m = /^l(\d+)-(\w+)$/.exec(h), isTab = t => TABS.some(([k]) => k === t);
+  if (h === 'vocab') return { view: 'vocab' };
+  if (m) { const i = DATA.findIndex(L => L.id === +m[1]); if (i >= 0) return { view: 'lesson', L: i, tab: isTab(m[2]) ? m[2] : 'read' }; }
+  if (isTab(h)) return { view: 'lesson', L: (saved.last && DATA[saved.last.L]) ? saved.last.L : 0, tab: h };
+  return { view: 'home' };
 }
-addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.some(([k]) => k === h)) go(h); });
+function route() {
+  const r = parse(), key = r.view === 'lesson' ? 'l' + r.L : r.view, moved = key !== shown;
+  if (moved && shown) pos[shown] = scrollY;
+  S.view = r.view;
+  if (r.view === 'lesson') {
+    if (r.L !== S.L) Object.assign(S, { L: r.L, ans: {}, dstep: 0, ci: 0, cflip: false });
+    S.tab = r.tab; saved.last = { L: S.L, tab: S.tab }; persist();
+    if (moved) render();
+    TABS.forEach(([k]) => $('t-' + k).setAttribute('aria-selected', k === S.tab));
+  } else if (moved) (r.view === 'home' ? drawHome : drawVocab)();
+  TABS.forEach(([k]) => $('s-' + k).classList.toggle('on', r.view === 'lesson' && k === S.tab));
+  VIEWS.forEach(k => { $('s-' + k).classList.toggle('on', r.view === k); if (r.view === k) $('n-' + k).setAttribute('aria-current', 'page'); else $('n-' + k).removeAttribute('aria-current'); });
+  $('lnav').hidden = $('lsel').hidden = r.view !== 'lesson';
+  $('ctl').hidden = r.view === 'home';
+  if (moved && hasTTS) speechSynthesis.cancel();
+  if (moved) scrollTo(0, r.view === 'lesson' ? 0 : pos[r.view] || 0);
+  shown = key;
+  if (wantWord != null && r.view === 'lesson') {
+    const el = $('w-' + wantWord); wantWord = null;
+    if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2500); }
+  }
+}
+function go(t) { history.replaceState(null, '', `#l${DATA[S.L].id}-${t}`); route(); }
+addEventListener('hashchange', route);
+function head(k, t, t2, g) { $('kick').textContent = k; $('ttl').textContent = t; $('ttlth').textContent = t2; $('goal').textContent = g; }
+
+// ---------- what the learner knows (shared with the flashcards) ----------
+const inLesson = new Map();
+DATA.forEach((L, i) => L.words.forEach((w, j) => inLesson.set(w.w, { i, j, L, w })));
+VOC.forEach(v => { v.at = v.tag.startsWith('new') ? inLesson.get(v.w) : null; if (v.at) { v.py = v.at.w.py; v.th = v.at.w.th; [v.zh, v.tt, v.r] = v.at.w.ex[0]; } });
+const bag = v => { const id = v.at ? v.at.L.id : 'v'; return saved.cards[id] = saved.cards[id] || {}; };
+const bkey = v => v.at ? v.w : String(v.n);
+const isKnown = v => bag(v)[bkey(v)] === 'k';
+const lessonKnown = L => { const st = saved.cards[L.id] || {}; return L.words.filter(w => st[w.w] === 'k').length; };
+
+// ---------- home ----------
+function drawHome() {
+  const total = DATA.reduce((a, L) => a + L.words.length, 0), known = DATA.reduce((a, L) => a + lessonKnown(L), 0);
+  const last = saved.last && DATA[saved.last.L] ? saved.last : null, LL = DATA[last ? last.L : 0];
+  head('HSK 3 ระบบ 3.0', 'คำศัพท์ใหม่ HSK 3', `${DATA.length} บทเรียน · ${total} คำ`, 'คำที่ไม่อยู่ใน HSK 1–4 ระบบเดิม จัดเป็นบทตามหัวข้อ เน้นใช้จริงทั้งในชีวิตประจำวันและในโรงพยาบาล');
+  $('s-home').innerHTML = `<div class="box sum"><div><b>${known}</b> / ${total} คำที่จำได้แล้ว<div class="prog"><i style="width:${known / total * 100}%"></i></div></div>
+    <a class="go" href="#l${LL.id}-${last ? last.tab : 'read'}">${last ? 'เรียนต่อ' : 'เริ่มเรียน'} บทที่ ${LL.id}</a></div>
+  <h3>บทเรียน</h3><div class="lgrid">${DATA.map((L, i) => { const k = lessonKnown(L), n = L.words.length;
+    return `<a class="lc" href="#l${L.id}-read"><span class="tile" aria-hidden="true">${TILE[i] || esc(L.title[0])}</span><span class="bd"><span class="no">บทที่ ${L.id}</span><div class="t">${esc(L.title)}</div><div>${esc(L.title_th)}</div>
+      <div class="prog"><i style="width:${k / n * 100}%"></i></div><span class="c">${k === n ? 'จำได้ครบ ' + n + ' คำ' : `จำได้ ${k} / ${n} คำ`}</span></span></a>`; }).join('')}</div>
+  <h3>รวมคำศัพท์</h3><div class="box sum"><div>ค้นหาและทบทวนคำศัพท์ทั้งหมด ${VOC.length} คำในหน้าเดียว<br><span style="color:var(--mute)">รวมคำในบทเรียน และคำ HSK 3 ที่มีอยู่ในระบบเดิมแล้ว</span></div><a class="go" href="#vocab">เปิดรายการคำ</a></div>
+  ${PDF ? `<p><a href="${PDF}" style="color:var(--g);font-weight:600;display:inline-flex;min-height:44px;align-items:center">ดาวน์โหลดบทเรียนทั้งหมดเป็น PDF</a></p>` : ''}`;
+}
+
+// ---------- word list ----------
+const GROUPS = [['les', 'ในบทเรียน', v => v.at], ['all', 'ทั้งหมด', () => true], ['h4', 'เดิมอยู่ HSK 4', v => v.tag === 'h4'], ['old', 'เดิมอยู่ HSK 1–3', v => v.tag === 'old']];
+const TAGS = { new: 'คำใหม่ HSK 3', new12: 'คำใหม่ HSK 1–2', h4: 'เดิมอยู่ HSK 4', old: 'เดิมอยู่ HSK 1–3' };
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const plain = t => t.toLowerCase().replace(/ü|ǖ|ǘ|ǚ|ǜ/g, 'v').normalize('NFD').replace(/[\u0300-\u036f\s'’-]/g, '');
+VOC.forEach(v => { v.k = plain(v.py); });
+function vocabRows() {
+  const f = S.v, q = f.q.trim().toLowerCase(), qp = /^[a-zà-ǜ\s'’-]+$/i.test(q) ? plain(q) : '';
+  const rows = VOC.filter(v => GROUPS.find(g => g[0] === f.g)[2](v) && (f.g !== 'les' || !f.l || v.at.L.id === +f.l) && !(f.h && isKnown(v)) &&
+    (!q || v.w.includes(q) || v.th.toLowerCase().includes(q) || (qp && (v.k.includes(qp) || v.k.includes(qp.replace(/u/g, 'v'))))));
+  const by = { les: (a, b) => (a.at ? a.at.i * 100 + a.at.j : 1e5 + a.n) - (b.at ? b.at.i * 100 + b.at.j : 1e5 + b.n), py: (a, b) => a.k < b.k ? -1 : a.k > b.k ? 1 : a.n - b.n, n: (a, b) => a.n - b.n };
+  // an exact or leading pinyin match comes first while searching
+  const rank = v => v.w === q || v.k === qp ? 0 : v.w.startsWith(q) || (qp && v.k.startsWith(qp)) ? 1 : 2;
+  return rows.sort((a, b) => (q ? rank(a) - rank(b) : 0) || by[f.s](a, b));
+}
+function drawVocab() {
+  const f = S.v;
+  head('HSK 3 ระบบ 3.0', 'รวมคำศัพท์', `${VOC.length} คำ`, 'แตะคำเพื่อดูตัวอย่าง ปิดปุ่มพินอินหรือคำแปลเพื่อทดสอบตัวเอง แตะวงกลมเมื่อจำคำนั้นได้แล้ว');
+  $('s-vocab').innerHTML = `<div class="vbar"><input id="vq" type="search" placeholder="ค้นหาตัวจีน พินอิน หรือคำแปล" aria-label="ค้นหาคำศัพท์" value="${esc(f.q)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div class="vf">${GROUPS.map(([k, t, fn]) => `<button class="chip${f.g === k ? ' on' : ''}" data-g="${k}" aria-pressed="${f.g === k}">${t} <span class="ct">(${VOC.filter(fn).length})</span></button>`).join('')}</div>
+  <div class="vf"><select id="vl" aria-label="เลือกบทเรียน"${f.g === 'les' ? '' : ' hidden'}><option value="">ทุกบท</option>${DATA.map(L => `<option value="${L.id}"${+f.l === L.id ? ' selected' : ''}>บทที่ ${L.id} · ${esc(L.title_th)}</option>`).join('')}</select>
+    <select id="vs" aria-label="เรียงลำดับ">${[['les', 'เรียงตามบทเรียน'], ['py', 'เรียงตามพินอิน A–Z'], ['n', 'เรียงตามลำดับในหลักสูตร']].map(([k, t]) => `<option value="${k}"${f.s === k ? ' selected' : ''}>${t}</option>`).join('')}</select>
+    <button class="chip${f.h ? ' on' : ''}" id="vh" aria-pressed="${f.h}">ซ่อนคำที่จำได้แล้ว</button></div>
+  <div id="vlist"></div>`;
+  $('vq').oninput = () => { f.q = $('vq').value; drawList(); };
+  $('vl').onchange = () => { f.l = $('vl').value; drawList(); };
+  $('vs').onchange = () => { f.s = $('vs').value; drawList(); };
+  $('vh').onclick = () => { f.h = !f.h; drawVocab(); };
+  drawList();
+}
+function drawList() {
+  const rows = vocabRows(), heads = S.v.s === 'les' && !S.v.q.trim(); let cur = null;
+  $('vlist').innerHTML = `<p class="vn" id="vn" aria-live="polite"></p>` + rows.map(v => {
+    let h = ''; const id = v.at ? v.at.L.id : 0;
+    if (heads && id !== cur) { cur = id; h = v.at ? `<h3 class="vh"><a href="#l${id}-words">บทที่ ${id} · ${esc(v.at.L.title_th)}</a></h3>` : `<h3 class="vh">คำที่อยู่ในระบบเดิมแล้ว</h3>`; }
+    return h + `<div class="vr">${pbtn(v.w, 1)}<details data-n="${v.n}"><summary><span class="w">${esc(v.w)}</span><span class="pyl">${esc(v.py)}</span><span class="m">${esc(v.th)}</span></summary></details>
+      <button class="mk" data-k="${v.n}" aria-pressed="${isKnown(v)}" aria-label="จำคำว่า ${esc(v.w)} ได้แล้ว">${CHECK}</button></div>`;
+  }).join('') + (rows.length ? '' : `<div class="box" style="text-align:center">${S.v.q ? 'ไม่พบคำที่ค้นหา ลองพิมพ์พินอินแบบไม่ใส่วรรณยุกต์ หรือเลือกกลุ่ม “ทั้งหมด”' : 'ไม่มีคำเหลือในกลุ่มนี้'}</div>`);
+  count(rows); snap();
+}
+function count(rows) { $('vn').textContent = `แสดง ${rows.length} คำ · จำได้แล้ว ${rows.filter(isKnown).length} คำ`; }
+const vof = n => VOC.find(v => v.n === +n);
+$('s-vocab').addEventListener('click', e => {
+  const g = e.target.closest('[data-g]'), k = e.target.closest('[data-k]'), go1 = e.target.closest('[data-w]');
+  if (g) { S.v.g = g.dataset.g; if (S.v.g !== 'les') S.v.l = ''; drawVocab(); }
+  else if (k) { const v = vof(k.dataset.k), on = !isKnown(v); if (on) bag(v)[bkey(v)] = 'k'; else delete bag(v)[bkey(v)]; persist(); k.setAttribute('aria-pressed', on); count(S.v.h ? [...document.querySelectorAll('#vlist [data-k]')].map(b => vof(b.dataset.k)) : vocabRows()); }
+  else if (go1) wantWord = +go1.dataset.w;
+});
+$('s-vocab').addEventListener('toggle', e => {
+  const d = e.target; if (!d.dataset || !d.dataset.n) return;
+  d.parentNode.classList.toggle('show', d.open);
+  if (d.open && d.children.length < 2) { const v = vof(d.dataset.n);
+    d.insertAdjacentHTML('beforeend', `<div class="vx"><div style="display:flex;gap:8px">${pbtn(v.zh, 1)}<div><div class="zh">${rb(v.r)}</div><div class="xt">${esc(v.tt)}</div></div></div>
+      ${v.at ? `<div class="zh" style="font-size:17px;line-height:1.8">${v.at.w.col.map(c => `${esc(c[0])} <span class="xt" style="font-family:Sarabun,sans-serif;font-size:15px">${esc(c[1])}</span>`).join('<br>')}</div>` : ''}
+      <span class="tag">${TAGS[v.tag]}</span> ${v.at ? `<a href="#l${v.at.L.id}-words" data-w="${v.at.j}">ดูในบทที่ ${v.at.L.id}</a>` : ''}</div>`); }
+}, true);
+addEventListener('claude:export', e => { if (S.view === 'vocab') e.detail.setRows('#vlist', VOC.map(v => ({ 'คำ': v.w, 'พินอิน': v.py, 'ความหมาย': v.th, 'ตัวอย่าง': v.zh, 'คำแปลตัวอย่าง': v.tt, 'กลุ่ม': TAGS[v.tag], 'บทที่': v.at ? v.at.L.id : '', 'จำได้': isKnown(v) ? 'ใช่' : '' }))); });
 
 // ---------- read ----------
 function rRead(L) {
@@ -232,7 +399,7 @@ function rRead(L) {
 
 // ---------- words ----------
 function rWords(L) {
-  return `<h3>คำศัพท์ ${L.words.length} คำ</h3><div class="wgrid">${L.words.map(w => `<div class="wc">
+  return `<h3>คำศัพท์ ${L.words.length} คำ</h3><div class="wgrid">${L.words.map((w, j) => `<div class="wc" id="w-${j}">
     <div class="top">${pbtn(w.w)}<span class="w">${esc(w.w)}</span><span class="pyl">${esc(w.py)}</span><span class="pos">${esc(w.pos)}</span></div>
     <div class="mean">${esc(w.th)}</div>
     <div class="lab">มักใช้คู่กับ</div>${w.col.map(([a, b, p]) => `<div class="colr">${pbtn(a, 1)}<span class="zh">${esc(a)}</span><span class="pyl">${esc(p)}</span><span class="th">${esc(b)}</span></div>`).join('')}
@@ -354,7 +521,7 @@ function rPractice(L) {
   <div class="ex box"><h4>จ. แปลเป็นภาษาจีน</h4><p class="hint">พิมพ์คำตอบ แล้วกดดูเฉลย ตัวอักษรที่ตรงกับเฉลยจะเป็นสีเขียว</p>${tr}</div>
   <div class="ex box"><h4>ฉ. ฝึกพูด</h4><p class="hint">พูดออกเสียงและอัดเสียงด้วยมือถือ แล้วส่งข้อความหรือเสียงมาให้ Claude ตรวจในแชตได้</p>${speak}
   <div class="row"><button class="sbtn" data-reset>ล้างคำตอบทั้งหมด</button></div></div>
-  ${tot ? `<div class="score"><span>ทำแล้ว ${got} / ${tot} ข้อที่ตรวจได้ ถูก</span></div>` : ''}`;
+  ${tot ? `<div class="score"><span>ถูก ${got} จาก ${tot} ข้อที่ทำแล้ว</span></div>` : ''}`;
 }
 function cmp(mine, ans) {
   if (!mine.trim()) return '';
@@ -428,17 +595,14 @@ const R = { read: rRead, words: rWords, dialog: rDialog, practice: rPractice, ca
 function draw(k) { $('s-' + k).innerHTML = R[k](DATA[S.L]); snap(); }
 function render() {
   const L = DATA[S.L];
-  $('lsel').value = S.L; $('kick').textContent = `HSK 3 ระบบ 3.0 · บทที่ ${L.id} จาก ${DATA.length}`;
-  $('ttl').textContent = L.title; $('ttlth').textContent = L.title_th; $('goal').textContent = 'เป้าหมาย: ' + L.goal;
+  $('lsel').value = S.L; head(`HSK 3 ระบบ 3.0 · บทที่ ${L.id} จาก ${DATA.length}`, L.title, L.title_th, 'เป้าหมาย: ' + L.goal);
   Object.keys(R).forEach(draw);
   dialogEvents(L); practiceEvents(L); cardEvents(L);
-  $('rate').value = S.rate; flags(); go(S.tab);
 }
 function snap() {}
 function start(d) {
   if (d && d.S) S = Object.assign(S, d.S);
-  const h = location.hash.slice(1); if (TABS.some(([k]) => k === h)) S.tab = h;
-  render();
+  $('rate').value = S.rate; flags(); route();
   const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => ({ S }));
 }

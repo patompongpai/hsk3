@@ -18,6 +18,18 @@ load_phrases_dict({
     "不觉得": [["bù"], ["jué"], ["de"]], "第一": [["dì"], ["yī"]], "一种": [["yì"], ["zhǒng"]],
 })
 
+FIX = {
+    "爷爷": "yé ye", "叔叔": "shū shu", "奶奶": "nǎi nai", "时候": "shí hou", "地方": "dì fang", "耳朵": "ěr duo",
+    "故事": "gù shi", "凉快": "liáng kuai", "明白": "míng bai", "月亮": "yuè liang", "清楚": "qīng chu",
+    "舒服": "shū fu", "喜欢": "xǐ huan", "对不起": "duì bu qǐ", "漂亮": "piào liang",
+    "眼睛": "yǎn jing", "客气": "kè qi", "学生": "xué sheng", "钥匙": "yào shi", "咳嗽": "ké sou", "护士": "hù shi",
+    "玩儿": "wánr -", "早点儿": "zǎo diǎnr -", "看看": "kàn kan", "尝尝": "cháng chang", "试试": "shì shi",
+    "厉害": "lì hai", "疼得厉害": "téng de lì hai", "睡不着": "shuì bu zháo", "行李": "xíng li", "便宜": "pián yi",
+    "你得早": "nǐ děi zǎo", "还你钱": "huán nǐ qián", "大夫": "dài fu", "衣服": "yī fu", "认识": "rèn shi",
+    "面条儿": "miàn tiáor -", "朋友": "péng you", "小朋友": "xiǎo péng yǒu", "不好意思": "bù hǎo yì si", "爱人": "ài ren",
+    "电子": "diàn zǐ", "照片": "zhào piàn", "药片": "yào piàn",
+}
+
 HAN = re.compile(r"[\u4e00-\u9fff]")
 
 
@@ -48,7 +60,7 @@ def chars(text, override=None):
             out[k][1] = "bú"
         if ch == "一":
             prev = out[k - 1][0] if k else ""
-            if prev == "第": out[k][1] = "yī"; continue
+            if prev in ("第", "十", "期") or (prev == "周" and nch not in ("次", "个")): out[k][1] = "yī"; continue
             if p != "yī": continue
             if (prev and prev in "第十") or nch in "月号日楼层二三四五六七八九十零" or not HAN.match(nch or "x"):
                 continue
@@ -78,6 +90,13 @@ def chars(text, override=None):
         if out[k][0] == "发":
             prev = out[k - 1][0] if k else ""
             out[k][1] = "fa" if prev == "头" else ("fà" if prev == "理" else "fā")
+    # whole-word readings that win over pypinyin's phrase dictionary
+    for w, syl in FIX.items():
+        at = text.find(w)
+        while at >= 0:
+            for j, p in enumerate(syl.split()):
+                out[at + j][1] = "" if p == "-" else p
+            at = text.find(w, at + 1)
     if override:
         for k, v in override.items():
             out[k][1] = v

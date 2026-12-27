@@ -2,11 +2,12 @@
 import json, hashlib, os, shutil, time
 from PIL import Image, ImageDraw, ImageFont
 
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 OUT = "pwa"
 shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(f"{OUT}/icons")
 
-html = open("out/index.html", encoding="utf-8").read()
+html = open("out/index.html", encoding="utf-8").read().replace("const PDF = '';", "const PDF = 'HSK3-Lessons.pdf';")
 VERSION = hashlib.sha1(html.encode()).hexdigest()[:8]
 
 HEAD = """<link rel="manifest" href="manifest.webmanifest">
@@ -38,6 +39,8 @@ html = html.replace('<meta name="viewport" content="width=device-width, initial-
                     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' + "\n" + HEAD)
 html = html.replace("header{background:var(--gd);color:#fff;padding:22px 0 18px}",
                     "header{background:var(--gd);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 18px}")
+# keep sticky bars below the iPhone status bar when installed
+html = html.replace("</head>", "<style>:root{--sat:env(safe-area-inset-top)}body::before{content:'';position:fixed;inset:0 0 auto;height:var(--sat);background:#0e6b5c;z-index:9}</style>\n</head>", 1)
 html = html.replace("</body>", UPD + "</body>")
 open(f"{OUT}/index.html", "w", encoding="utf-8").write(html)
 
@@ -57,7 +60,7 @@ json.dump(manifest, open(f"{OUT}/manifest.webmanifest", "w", encoding="utf-8"), 
 
 SW = """// HSK 3 lessons service worker — version __V__
 const CACHE = 'hsk3-__V__';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'hsk3-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -73,7 +76,7 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin) return;
   // page: network first (to pick up new lessons), fall back to cache offline
   if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put('index.html', cp)); return r; }).catch(() => caches.match('index.html')));
+    e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put('./', cp)); return r; }).catch(() => caches.match('./')));
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
@@ -109,33 +112,4 @@ icon(512, .06, True, f"{OUT}/icons/icon-512.png")
 icon(512, .16, False, f"{OUT}/icons/maskable-512.png")
 icon(180, .06, False, f"{OUT}/icons/apple-touch-icon.png")
 
-README = """# HSK 3 คำศัพท์ใหม่ · 13 บทเรียน (PWA)
-
-แอปบทเรียนคำศัพท์ HSK 3 ระบบ 3.0 อธิบายเป็นภาษาไทย ไฟล์ทั้งหมดเป็นเว็บแบบ static ไม่ต้องมีเซิร์ฟเวอร์
-
-## ไฟล์
-- `index.html` แอปทั้งหมด (ข้อมูล 13 บทฝังอยู่ในไฟล์)
-- `manifest.webmanifest` ชื่อแอป ไอคอน สี
-- `sw.js` service worker ทำให้เปิดออฟไลน์ได้ และอัปเดตเมื่อมีบทใหม่
-- `icons/` ไอคอนแอป
-
-## ขึ้นเว็บแบบเดียวกับ medisuem (Cloudflare Pages + GitHub)
-1. สร้าง repo ใหม่บน GitHub เช่น `hsk3` แล้วอัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ไว้ที่ระดับบนสุดของ repo
-2. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → เลือก repo `hsk3`
-3. Framework preset: None · Build command: เว้นว่าง · Build output directory: `/`
-4. กด Deploy จะได้ลิงก์ `https://hsk3.pages.dev` ทุกครั้งที่อัปไฟล์ใหม่ขึ้น GitHub เว็บจะอัปเดตเอง
-
-## หรือใช้ GitHub Pages
-repo → Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save
-จะได้ลิงก์ `https://<ชื่อผู้ใช้>.github.io/hsk3/`
-
-## ติดตั้งเป็นแอป
-- iPhone (Safari): เปิดลิงก์ → ปุ่มแชร์ → เพิ่มไปยังหน้าจอโฮม
-- Android (Chrome): เปิดลิงก์ → เมนู ⋮ → ติดตั้งแอป (หรือ เพิ่มลงในหน้าจอหลัก)
-
-## อัปเดตบทเรียน
-แทนที่ `index.html` และ `sw.js` ด้วยไฟล์ชุดใหม่ แอปที่ติดตั้งไว้จะขึ้นปุ่ม "อัปเดต" ครั้งถัดไปที่เปิดตอนมีเน็ต
-ความคืบหน้าแฟลชการ์ดเก็บในเครื่องและไม่หายเมื่ออัปเดต
-"""
-open(f"{OUT}/README.md", "w", encoding="utf-8").write(README)
 print("version", VERSION, os.listdir(OUT))
