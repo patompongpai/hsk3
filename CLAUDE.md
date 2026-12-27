@@ -1,6 +1,6 @@
 # hsk3 — HSK 3 (3.0) vocabulary lessons PWA
 
-Static site served from the repo root (Cloudflare Pages, no build step). Lessons are explained in Thai for Pai (GP, Thai), HSK 3–4 level, with clinical (问诊) context.
+Static site served from the repo root (Cloudflare Pages project, live at https://hsk3-2lf.pages.dev, auto-deploys on push to main; no build step). Lessons are explained in Thai for Pai (GP, Thai), HSK 3–4 level, with clinical (问诊) context.
 
 ## Layout
 - `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` — the deployed PWA (generated, don't hand-edit index.html).

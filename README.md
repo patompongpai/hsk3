@@ -12,7 +12,7 @@
 1. สร้าง repo ใหม่บน GitHub เช่น `hsk3` แล้วอัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ไว้ที่ระดับบนสุดของ repo
 2. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → เลือก repo `hsk3`
 3. Framework preset: None · Build command: เว้นว่าง · Build output directory: `/`
-4. กด Deploy จะได้ลิงก์ `https://hsk3.pages.dev` ทุกครั้งที่อัปไฟล์ใหม่ขึ้น GitHub เว็บจะอัปเดตเอง
+4. กด Deploy ลิงก์จริง: `https://hsk3-2lf.pages.dev` ทุกครั้งที่อัปไฟล์ใหม่ขึ้น GitHub เว็บจะอัปเดตเอง
 
 ## หรือใช้ GitHub Pages
 repo → Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save
