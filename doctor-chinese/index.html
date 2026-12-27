@@ -1,0 +1,1221 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script src="../shell.js" data-color="#7d2a1f"></script>
+<title>หมอพูดจีน 医生说中文</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a patient chart (病历本) — chart sections become lessons, a cinnabar seal marks what's learned */
+:root{
+  --paper:#EEF1EE; --card:#FFFFFF; --ink:#1B2232; --muted:#5B6372; --line:#D6DBD6;
+  --seal:#B53D2C; --seal-soft:#F5E1DB; --jade:#2B7560; --jade-soft:#DCEEE6;
+  --amber:#9A6412; --amber-soft:#F6EBD6; --chip:#E4E9E5;
+  --f-han:"Noto Serif SC","Songti SC",serif;
+  --f-zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-body:"IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11151B; --card:#191E27; --ink:#E6E9EF; --muted:#9AA2B1; --line:#2B323E;
+  --seal:#E06C57; --seal-soft:#3A2420; --jade:#5DBE9E; --jade-soft:#1B3029;
+  --amber:#E0A44A; --amber-soft:#33281A; --chip:#232A35; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11151B; --card:#191E27; --ink:#E6E9EF; --muted:#9AA2B1; --line:#2B323E;
+  --seal:#E06C57; --seal-soft:#3A2420; --jade:#5DBE9E; --jade-soft:#1B3029;
+  --amber:#E0A44A; --amber-soft:#33281A; --chip:#232A35; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.65;padding-inline:16px;padding-block:0 48px}
+.wrap{max-width:860px;margin:0 auto}
+.zh{font-family:var(--f-zh)}
+.py{color:var(--muted);font-size:.86em;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- home ---------- */
+.mast{padding-block:36px 22px;border-bottom:2px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end}
+.mast h1{font-family:var(--f-han);font-weight:900;font-size:clamp(40px,9vw,68px);line-height:1;letter-spacing:.02em}
+.mast .th{font-size:clamp(18px,3.4vw,22px);font-weight:600;margin-top:10px}
+.mast p{margin:6px 0 0;color:var(--muted);max-width:52ch}
+.meter{text-align:right;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.meter b{display:block;font-family:var(--f-han);font-size:34px;color:var(--ink);line-height:1.1}
+.voice-note{margin-top:14px;font-size:13px;padding:10px 12px;border-radius:8px;background:var(--amber-soft);color:var(--amber)}
+.module{margin-top:30px}
+.module-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.module-head h2{font-size:19px}
+.module-head .han{font-family:var(--f-han);font-size:20px}
+.lessons{display:flex;flex-direction:column}
+.lrow{display:grid;grid-template-columns:66px 1fr auto;gap:14px;align-items:center;padding:16px 4px;border-bottom:1px dashed var(--line);text-align:left;width:100%;transition:background .15s}
+.lrow:hover{background:var(--card)}
+.lrow .num{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.lrow .sec{font-family:var(--f-han);font-size:22px;line-height:1.2}
+.lrow .t{font-size:14.5px;color:var(--muted)}
+.lrow .t b{color:var(--ink);font-weight:600}
+.stat{font-size:12px;font-family:var(--f-mono);color:var(--muted);white-space:nowrap}
+.seal{display:inline-grid;place-items:center;width:46px;height:46px;border:2.5px solid var(--seal);color:var(--seal);border-radius:6px;font-family:var(--f-han);font-weight:900;font-size:15px;line-height:1.05;transform:rotate(-8deg);background:var(--seal-soft)}
+.seal.big{width:84px;height:84px;font-size:26px;border-width:3.5px}
+.future{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.future div{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--card);opacity:.85}
+.future .han{font-family:var(--f-han);font-size:18px}
+.future small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.tag{display:inline-block;font-size:11px;font-family:var(--f-mono);padding:2px 7px;border-radius:99px;background:var(--chip);color:var(--muted)}
+
+/* ---------- lesson ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:12px 0;margin-inline:-16px;padding-inline:16px;border-bottom:1px solid var(--line)}
+.topline{display:flex;align-items:center;gap:12px}
+.back{padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-size:13px;background:var(--card)}
+.topline .ttl{min-width:0;flex:1}
+.topline .ttl .han{font-family:var(--f-han);font-size:18px;margin-right:8px}
+.topline .ttl span{font-size:14px;color:var(--muted)}
+.steps{display:flex;gap:4px;overflow-x:auto;padding-block:10px 0;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.step{flex:0 0 auto;padding:7px 12px 9px;font-size:13.5px;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap}
+.step .n{font-family:var(--f-mono);font-size:11px;margin-right:5px}
+.step.on{color:var(--ink);border-color:var(--seal);font-weight:600}
+.step.done .n::after{content:" ✓";color:var(--jade)}
+.panel{padding-block:24px 8px}
+.panel h2{font-size:22px;margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 18px}
+.nextbar{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.btn{padding:11px 18px;border-radius:9px;font-weight:600;background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.seal-btn{background:var(--seal);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* hook */
+.slip{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
+.slip::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:repeating-linear-gradient(180deg,var(--seal) 0 10px,transparent 10px 16px)}
+.slip .when{font-family:var(--f-mono);font-size:12px;color:var(--seal);letter-spacing:.06em}
+.slip .story{font-size:17px;margin:10px 0 0;max-width:60ch}
+.ask{margin-top:18px;padding:16px 18px;border-radius:var(--r);background:var(--seal-soft)}
+.ask b{display:block;margin-bottom:4px}
+.goals{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.goals li{display:flex;gap:10px;align-items:flex-start}
+.goals li::before{content:"";flex:0 0 16px;height:16px;margin-top:4px;border:1.5px solid var(--muted);border-radius:4px}
+
+/* dialogue */
+.player{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;font-size:13px}
+.toggle button{padding:6px 12px}
+.toggle button.on{background:var(--ink);color:var(--paper)}
+.dlg{display:flex;flex-direction:column;gap:10px}
+.line{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
+.line .who{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-han);font-size:15px;font-weight:600}
+.line.D .who{background:var(--ink);color:var(--paper)}
+.line.P .who{background:var(--chip);color:var(--ink)}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:10px 14px;text-align:left;width:100%;min-width:0;transition:border-color .2s,box-shadow .2s}
+.bubble .zh{font-size:19px;line-height:1.5;display:block}
+.bubble .th{display:block;font-size:14px;margin-top:2px}
+.bubble.playing{border-color:var(--seal);box-shadow:0 0 0 3px var(--seal-soft)}
+.hide-py .py,.hide-th .th-tr{display:none}
+.ic{display:inline-block;width:1em;height:1em;vertical-align:-.12em}
+
+/* vocab */
+.vlist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.vrow{display:grid;grid-template-columns:minmax(120px,1.1fr) 1fr 2fr;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:start}
+.vrow .w{display:flex;gap:8px;align-items:flex-start}
+.vrow .w .zh{font-size:22px;line-height:1.3}
+.vrow .mean{font-weight:500}
+.vrow .ex .zh{font-size:15.5px}
+.vrow .ex small{display:block;color:var(--muted);font-size:13px}
+.spk{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);background:var(--card)}
+.spk:hover{color:var(--seal);border-color:var(--seal)}
+.tip{margin-top:20px;padding:16px 18px;border-radius:var(--r);background:var(--jade-soft)}
+.tip b{color:var(--jade)}
+@media (max-width:640px){.vrow{grid-template-columns:1fr}.vrow .ex{padding-left:38px}.mast{grid-template-columns:1fr}.meter{text-align:left}}
+
+/* drill */
+.dbar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.track{flex:1;height:10px;border-radius:99px;background:var(--chip);overflow:hidden}
+.track i{display:block;height:100%;background:var(--jade);border-radius:99px;transition:width .35s}
+.dcount{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.qtype{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.qprompt{font-size:21px;font-weight:600;line-height:1.45}
+.qprompt.zh{font-size:30px;font-weight:500}
+.qprompt .blank{display:inline-block;min-width:3em;border-bottom:2.5px solid var(--seal);margin:0 3px}
+.qsub{font-size:14px;color:var(--muted);margin-top:4px}
+.bigspk{width:76px;height:76px;border-radius:18px;background:var(--seal);color:#fff;display:grid;place-items:center;margin:6px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.opt{border:1.5px solid var(--line);border-bottom-width:3.5px;border-radius:12px;padding:12px 14px;text-align:left;background:var(--card);min-height:54px;transition:transform .08s}
+.opt:active{transform:translateY(2px)}
+.opt .zh{font-size:20px}
+.opt.sel{border-color:var(--ink)}
+.opt.ok{border-color:var(--jade);background:var(--jade-soft)}
+.opt.bad{border-color:var(--seal);background:var(--seal-soft)}
+@media (max-width:480px){.opts{grid-template-columns:1fr}}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.fb.ok{background:var(--jade-soft);color:var(--jade)}
+.fb.bad{background:var(--seal-soft);color:var(--seal)}
+.fb .msg{min-width:0;flex:1}
+.fb .msg span{color:var(--ink);display:block;font-size:14px}
+.done-card{text-align:center;padding:30px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.done-card .seal{margin:0 auto 14px}
+.weak{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.weak span{background:var(--chip);border-radius:8px;padding:4px 10px}
+
+/* reading */
+.article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px}
+.article h3{font-family:var(--f-han);font-size:21px;margin-bottom:12px}
+.sent{display:block;text-align:left;width:100%;padding:6px 8px;margin-inline:-8px;border-radius:8px}
+.sent:hover{background:var(--chip)}
+.sent .zh{font-size:18px;line-height:1.7}
+.sent .py,.sent .th-tr{display:block}
+.sent .th-tr{font-size:14px;color:var(--muted)}
+.sent.playing{background:var(--seal-soft)}
+.cq{margin-top:20px}
+.cq h3{font-size:17px;margin-bottom:10px}
+.cqitem{margin-bottom:16px}
+.cqitem .q .zh{font-size:17px}
+
+/* write */
+.build{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.build .p{font-weight:600}
+.slot{min-height:56px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;margin:10px 0}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font-family:var(--f-zh);font-size:18px;padding:7px 12px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:9px;background:var(--card)}
+.tile.used{visibility:hidden}
+.bres{margin-top:10px;font-size:14px}
+.bres.ok{color:var(--jade)} .bres.bad{color:var(--seal)}
+textarea{width:100%;min-height:96px;font-family:var(--f-zh);font-size:17px;padding:12px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
+.model{margin-top:12px;padding:12px 14px;border-radius:9px;background:var(--jade-soft)}
+.model .zh{font-size:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.small{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes stamp{0%{transform:rotate(-8deg) scale(1.8);opacity:0}70%{transform:rotate(-8deg) scale(.95);opacity:1}100%{transform:rotate(-8deg) scale(1)}}
+.stamp-in{animation:stamp .45s ease-out both}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+/* ================== CONTENT ================== */
+// dialogue line: [who D/P, zh, pinyin, thai]
+// vocab: [zh, pinyin, thai, exZh, exPy, exTh, noDistractors?]
+const LESSONS = [
+{id:"l1",num:"01",sec:"问诊开场",tag:"主诉",title:"ทักทาย + อาการสำคัญ",
+ hook:{when:"OPD อายุรกรรม · 09:40",story:"พยาบาลเคาะประตูห้องตรวจ “หมอคะ คนไข้รายต่อไปเป็นนักท่องเที่ยวจีน พูดไทยกับอังกฤษไม่ได้เลยค่ะ” ชายวัยห้าสิบกว่าเดินเข้ามา มือกุมขมับ สีหน้าไม่ดี",ask:"30 วินาทีแรก คุณจะเปิดบทสนทนาอย่างไร ให้เขารู้สึกปลอดภัยและบอกได้ว่ามาด้วยเรื่องอะไร",goals:["ทักทายและเชิญนั่ง","ถามว่าไม่สบายตรงไหน","ถามว่าเป็นมานานเท่าไหร่ และเคยเป็นมาก่อนไหม"]},
+ dialogue:[
+  ["D","您好，请坐。","Nín hǎo, qǐng zuò.","สวัสดีครับ เชิญนั่งครับ"],
+  ["P","医生好。","Yīshēng hǎo.","สวัสดีครับคุณหมอ"],
+  ["D","您今天哪里不舒服？","Nín jīntiān nǎlǐ bù shūfu?","วันนี้ไม่สบายตรงไหนครับ"],
+  ["P","我头疼，疼得很厉害。","Wǒ tóu téng, téng de hěn lìhai.","ผมปวดหัว ปวดมากเลย"],
+  ["D","是什么时候开始的？","Shì shénme shíhou kāishǐ de?","เริ่มเป็นตั้งแต่เมื่อไหร่ครับ"],
+  ["P","三天前开始的。","Sān tiān qián kāishǐ de.","เริ่มเมื่อสามวันก่อน"],
+  ["D","一直疼，还是偶尔疼？","Yìzhí téng, háishi ǒu'ěr téng?","ปวดตลอด หรือเป็นๆ หายๆ ครับ"],
+  ["P","一直疼，晚上更严重。","Yìzhí téng, wǎnshang gèng yánzhòng.","ปวดตลอด กลางคืนยิ่งหนัก"],
+  ["D","这是第一次吗？以前有过这种情况吗？","Zhè shì dì-yī cì ma? Yǐqián yǒuguo zhè zhǒng qíngkuàng ma?","เป็นครั้งแรกไหมครับ ก่อนหน้านี้เคยเป็นแบบนี้ไหม"],
+  ["P","第一次，以前没有过。","Dì-yī cì, yǐqián méiyǒuguo.","ครั้งแรกครับ ไม่เคยเป็นมาก่อน"]],
+ vocab:[
+  ["挂号","guàhào","ลงทะเบียน / ทำบัตรตรวจ","您挂号了吗？","Nín guàhào le ma?","คุณลงทะเบียนแล้วหรือยัง"],
+  ["不舒服","bù shūfu","ไม่สบาย","您哪里不舒服？","Nín nǎlǐ bù shūfu?","ไม่สบายตรงไหนครับ",["疼"]],
+  ["症状","zhèngzhuàng","อาการ","您有什么症状？","Nín yǒu shénme zhèngzhuàng?","มีอาการอะไรบ้าง"],
+  ["主诉","zhǔsù","อาการสำคัญ (ศัพท์ในเวชระเบียน)","患者主诉头痛三天。","Huànzhě zhǔsù tóutòng sān tiān.","ผู้ป่วยมาด้วยปวดศีรษะ 3 วัน"],
+  ["疼","téng","ปวด / เจ็บ (ภาษาพูด)","哪里疼？","Nǎlǐ téng?","ปวดตรงไหน",["不舒服"]],
+  ["开始","kāishǐ","เริ่ม","是什么时候开始的？","Shì shénme shíhou kāishǐ de?","เริ่มตั้งแต่เมื่อไหร่"],
+  ["多久","duō jiǔ","นานเท่าไหร่","疼了多久了？","Téng le duō jiǔ le?","ปวดมานานเท่าไหร่แล้ว"],
+  ["第一次","dì-yī cì","ครั้งแรก","这是第一次吗？","Zhè shì dì-yī cì ma?","นี่เป็นครั้งแรกไหม"],
+  ["以前","yǐqián","ก่อนหน้านี้ / แต่ก่อน","您以前有过这种情况吗？","Nín yǐqián yǒuguo zhè zhǒng qíngkuàng ma?","ก่อนหน้านี้เคยเป็นแบบนี้ไหม"],
+  ["一直","yìzhí","ตลอด / ต่อเนื่อง","一直疼还是偶尔疼？","Yìzhí téng háishi ǒu'ěr téng?","ปวดตลอดหรือเป็นๆ หายๆ",["偶尔"]],
+  ["偶尔","ǒu'ěr","เป็นบางครั้ง","我偶尔头疼。","Wǒ ǒu'ěr tóu téng.","ผมปวดหัวเป็นบางครั้ง",["一直"]]],
+ tip:"<b>疼 กับ 痛</b> ความหมายเดียวกัน แต่ 疼 เป็นภาษาพูด ใช้คุยกับคนไข้ ส่วน 痛 ทางการกว่า มักอยู่ในคำประสม เช่น 头痛 腹痛 และใช้ในเวชระเบียน ส่วน 主诉 เป็นคำที่หมอเขียน ไม่ได้ใช้ถามคนไข้",
+ reading:{title:"第一位中国病人",sents:[
+  ["今天上午，一位中国游客来到泰国医院看病。","Jīntiān shàngwǔ, yí wèi Zhōngguó yóukè láidào Tàiguó yīyuàn kànbìng.","เช้าวันนี้ นักท่องเที่ยวชาวจีนคนหนึ่งมาหาหมอที่โรงพยาบาลในไทย"],
+  ["他先去挂号，然后在门口等医生。","Tā xiān qù guàhào, ránhòu zài ménkǒu děng yīshēng.","เขาไปลงทะเบียนก่อน แล้วนั่งรอหมอหน้าห้อง"],
+  ["医生问他哪里不舒服，他说头疼，已经三天了。","Yīshēng wèn tā nǎlǐ bù shūfu, tā shuō tóu téng, yǐjīng sān tiān le.","หมอถามว่าไม่สบายตรงไหน เขาบอกว่าปวดหัวมาสามวันแล้ว"],
+  ["他说这是第一次，以前从来没有这样疼过。","Tā shuō zhè shì dì-yī cì, yǐqián cónglái méiyǒu zhèyàng téngguo.","เขาบอกว่าเป็นครั้งแรก ไม่เคยปวดแบบนี้มาก่อนเลย"],
+  ["医生在病历上写：主诉头痛三天。","Yīshēng zài bìnglì shàng xiě: zhǔsù tóutòng sān tiān.","หมอเขียนในเวชระเบียนว่า อาการสำคัญ: ปวดศีรษะ 3 วัน"]],
+  qs:[["病人头疼多久了？","คนไข้ปวดหัวมานานเท่าไหร่",["一天","三天","一个星期"],1],
+      ["他以前有没有这样疼过？","ก่อนหน้านี้เขาเคยปวดแบบนี้ไหม",["有过很多次","有过一次","没有过"],2]]},
+ build:[["วันนี้ไม่สบายตรงไหนครับ",["您","今天","哪里","不舒服"]],
+        ["ก่อนหน้านี้เคยเป็นแบบนี้ไหม",["您","以前","有过","这种情况","吗"]]],
+ write:{p:"เขียนบทเปิด 3 ประโยค: ทักทาย → ถามอาการ → ถามว่าเริ่มเมื่อไหร่",a:"您好，请坐。您今天哪里不舒服？是什么时候开始的？",apy:"Nín hǎo, qǐng zuò. Nín jīntiān nǎlǐ bù shūfu? Shì shénme shíhou kāishǐ de?"}},
+
+{id:"l2",num:"02",sec:"现病史",tag:"性质 · 程度",title:"ลักษณะอาการ ความรุนแรง สิ่งที่ทำให้แย่ลง",
+ hook:{when:"OPD · 13:15",story:"หญิงอายุ 40 ปี ปวดท้องมา 2 วัน คุณรู้แล้วว่า “ปวดท้อง” แต่ยังไม่รู้ว่าปวดตรงไหน ปวดแบบไหน และแย่ลงหรือเปล่า สามคำถามนี้แยก gastritis ออกจาก appendicitis ได้",ask:"จะถามเป็นภาษาจีนว่า “ปวดแบบไหน” และ “อะไรทำให้ปวดมากขึ้น” อย่างไร",goals:["ถามตำแหน่งที่ปวด","ถามลักษณะการปวด และความรุนแรง","ถามสิ่งที่ทำให้แย่ลง/ดีขึ้น และอาการร่วม"]},
+ dialogue:[
+  ["D","您肚子哪个部位疼？可以指给我看吗？","Nín dùzi nǎge bùwèi téng? Kěyǐ zhǐ gěi wǒ kàn ma?","ปวดท้องบริเวณไหนครับ ชี้ให้ดูได้ไหม"],
+  ["P","这里，右下边。","Zhèlǐ, yòu xiàbian.","ตรงนี้ค่ะ ด้านล่างขวา"],
+  ["D","是什么样的疼？胀痛、刺痛，还是隐痛？","Shì shénmeyàng de téng? Zhàngtòng, cìtòng, háishi yǐntòng?","ปวดแบบไหนครับ แน่นตึง แปล๊บๆ หรือตื้อๆ"],
+  ["P","一开始是隐痛，现在像刺痛一样。","Yì kāishǐ shì yǐntòng, xiànzài xiàng cìtòng yíyàng.","ตอนแรกปวดตื้อๆ ตอนนี้แปล๊บๆ เหมือนโดนแทง"],
+  ["D","疼得越来越厉害吗？","Téng de yuè lái yuè lìhai ma?","ปวดมากขึ้นเรื่อยๆ ไหมครับ"],
+  ["P","对，越来越剧烈了。","Duì, yuè lái yuè jùliè le.","ใช่ค่ะ รุนแรงขึ้นเรื่อยๆ"],
+  ["D","什么情况下会加重？什么情况下会缓解？","Shénme qíngkuàng xià huì jiāzhòng? Shénme qíngkuàng xià huì huǎnjiě?","ทำอะไรแล้วปวดมากขึ้น ทำอะไรแล้วทุเลาลง"],
+  ["P","走路的时候更疼，躺着不动会好一点。","Zǒulù de shíhou gèng téng, tǎngzhe bú dòng huì hǎo yìdiǎn.","เดินแล้วปวดมากขึ้น นอนนิ่งๆ จะดีขึ้นหน่อย"],
+  ["D","有没有伴有恶心、呕吐？","Yǒu méiyǒu bànyǒu ěxīn, ǒutù?","มีคลื่นไส้ อาเจียนร่วมด้วยไหมครับ"],
+  ["P","有点恶心，昨天吐了一次。","Yǒudiǎn ěxīn, zuótiān tù le yí cì.","คลื่นไส้นิดหน่อย เมื่อวานอาเจียนไปหนึ่งครั้ง"]],
+ vocab:[
+  ["部位","bùwèi","ตำแหน่ง / บริเวณ","哪个部位疼？","Nǎge bùwèi téng?","ปวดบริเวณไหน"],
+  ["胀痛","zhàngtòng","ปวดแน่นตึง","我胃有点胀痛。","Wǒ wèi yǒudiǎn zhàngtòng.","กระเพาะปวดแน่นนิดหน่อย",["隐痛","刺痛"]],
+  ["刺痛","cìtòng","ปวดแปล๊บ เหมือนเข็มแทง","胸口有刺痛的感觉。","Xiōngkǒu yǒu cìtòng de gǎnjué.","รู้สึกปวดแปล๊บที่หน้าอก",["隐痛","胀痛"]],
+  ["隐痛","yǐntòng","ปวดตื้อๆ","肚子一直隐痛。","Dùzi yìzhí yǐntòng.","ปวดท้องตื้อๆ ตลอด",["刺痛","胀痛"]],
+  ["剧烈","jùliè","รุนแรง","疼得很剧烈。","Téng de hěn jùliè.","ปวดรุนแรงมาก"],
+  ["加重","jiāzhòng","แย่ลง / หนักขึ้น","吃饭以后会加重吗？","Chīfàn yǐhòu huì jiāzhòng ma?","กินข้าวแล้วปวดมากขึ้นไหม",["缓解"]],
+  ["缓解","huǎnjiě","บรรเทา / ทุเลา","休息以后能缓解吗？","Xiūxi yǐhòu néng huǎnjiě ma?","พักแล้วทุเลาไหม",["加重"]],
+  ["伴有","bànyǒu","มี...ร่วมด้วย","有没有伴有发烧？","Yǒu méiyǒu bànyǒu fāshāo?","มีไข้ร่วมด้วยไหม"],
+  ["恶心","ěxīn","คลื่นไส้","您恶心吗？","Nín ěxīn ma?","คลื่นไส้ไหมครับ",["呕吐"]],
+  ["呕吐","ǒutù","อาเจียน","呕吐了几次？","Ǒutù le jǐ cì?","อาเจียนไปกี่ครั้ง",["恶心"]],
+  ["越来越","yuè lái yuè","...ขึ้นเรื่อยๆ","疼得越来越厉害。","Téng de yuè lái yuè lìhai.","ปวดมากขึ้นเรื่อยๆ"]],
+ tip:"<b>越来越 + คำคุณศัพท์</b> = “...ขึ้นเรื่อยๆ” (ไวยากรณ์ HSK4) ใช้ถามการดำเนินโรคได้ทันที เช่น 越来越疼 越来越严重 ส่วนการเลือกลักษณะการปวด ให้ถามแบบ A、B，还是 C？ คนไข้จะเลือกตอบง่ายกว่าคำถามปลายเปิด",
+ reading:{title:"右下腹疼痛",sents:[
+  ["一位四十岁的女病人右下腹疼了两天。","Yí wèi sìshí suì de nǚ bìngrén yòu xiàfù téng le liǎng tiān.","ผู้ป่วยหญิงอายุ 40 ปี ปวดท้องน้อยขวามา 2 วัน"],
+  ["开始的时候是隐痛，后来疼得越来越剧烈。","Kāishǐ de shíhou shì yǐntòng, hòulái téng de yuè lái yuè jùliè.","ตอนแรกปวดตื้อๆ ต่อมาปวดรุนแรงขึ้นเรื่อยๆ"],
+  ["走路时疼痛加重，躺下休息可以稍微缓解。","Zǒulù shí téngtòng jiāzhòng, tǎngxià xiūxi kěyǐ shāowēi huǎnjiě.","เวลาเดินจะปวดมากขึ้น นอนพักจะทุเลาลงเล็กน้อย"],
+  ["她还伴有恶心，呕吐过一次。","Tā hái bànyǒu ěxīn, ǒutù guo yí cì.","มีคลื่นไส้ร่วมด้วย และอาเจียนไปหนึ่งครั้ง"],
+  ["医生怀疑是阑尾炎，马上给她安排了检查。","Yīshēng huáiyí shì lánwěiyán, mǎshàng gěi tā ānpái le jiǎnchá.","แพทย์สงสัยไส้ติ่งอักเสบ จึงส่งตรวจทันที"]],
+  qs:[["什么情况下疼痛加重？","ปวดมากขึ้นตอนไหน",["走路时","吃饭后","睡觉时"],0],
+      ["医生怀疑是什么病？","แพทย์สงสัยโรคอะไร",["胃炎","阑尾炎","感冒"],1]]},
+ build:[["ปวดแบบไหนครับ",["是","什么样","的","疼"]],
+        ["มีคลื่นไส้ร่วมด้วยไหม",["有没有","伴有","恶心"]]],
+ write:{p:"ถามว่าทำอะไรแล้วปวดมากขึ้น และทำอะไรแล้วทุเลาลง",a:"什么情况下会加重？什么情况下会缓解？",apy:"Shénme qíngkuàng xià huì jiāzhòng? Shénme qíngkuàng xià huì huǎnjiě?"}},
+
+{id:"l3",num:"03",sec:"伴随症状",tag:"系统回顾",title:"อาการร่วมตามระบบ",
+ hook:{when:"OPD · 10:05",story:"ชายอายุ 62 ปี บอกสั้นๆ ว่า “累” (เหนื่อย) คำเดียวนี้อาจเป็นหัวใจล้มเหลว โรคปอด โลหิตจาง หรือไทรอยด์ คุณต้องไล่ถามอาการร่วมทีละระบบ ให้คนไข้ตอบแค่ 有 หรือ 没有",ask:"ถามภาษาจีนว่า “นอกจากเหนื่อย มีอาการอะไรอีกไหม” อย่างไร",goals:["ถามอาการระบบหายใจ: ไอ เสมหะ หอบ","ถามอาการหัวใจ: แน่นหน้าอก","ถามอาการทั่วไป: ไข้ ความอยากอาหาร น้ำหนัก"]},
+ dialogue:[
+  ["D","除了累，还有别的不舒服吗？","Chúle lèi, hái yǒu bié de bù shūfu ma?","นอกจากเหนื่อย มีอะไรไม่สบายอีกไหมครับ"],
+  ["P","走路快一点就气短。","Zǒulù kuài yìdiǎn jiù qìduǎn.","เดินเร็วนิดเดียวก็หอบ"],
+  ["D","有没有胸闷？","Yǒu méiyǒu xiōngmèn?","แน่นหน้าอกไหมครับ"],
+  ["P","有时候胸闷，晚上躺平更难受。","Yǒushíhou xiōngmèn, wǎnshang tǎngpíng gèng nánshòu.","บางทีก็แน่น กลางคืนนอนราบยิ่งอึดอัด"],
+  ["D","咳嗽吗？有痰吗？","Késou ma? Yǒu tán ma?","ไอไหม มีเสมหะไหมครับ"],
+  ["P","有点咳嗽，痰是白色的。","Yǒudiǎn késou, tán shì báisè de.","ไอนิดหน่อย เสมหะสีขาว"],
+  ["D","发烧吗？","Fāshāo ma?","มีไข้ไหมครับ"],
+  ["P","不发烧。","Bù fāshāo.","ไม่มีไข้"],
+  ["D","最近食欲怎么样？体重有变化吗？","Zuìjìn shíyù zěnmeyàng? Tǐzhòng yǒu biànhuà ma?","ช่วงนี้กินได้ไหม น้ำหนักเปลี่ยนไหมครับ"],
+  ["P","吃得少了，但是体重好像增加了，脚也肿了。","Chī de shǎo le, dànshì tǐzhòng hǎoxiàng zēngjiā le, jiǎo yě zhǒng le.","กินน้อยลง แต่น้ำหนักเหมือนจะขึ้น เท้าก็บวม"]],
+ vocab:[
+  ["发烧","fāshāo","มีไข้","您发烧吗？","Nín fāshāo ma?","มีไข้ไหม"],
+  ["咳嗽","késou","ไอ","咳嗽多久了？","Késou duō jiǔ le?","ไอมานานเท่าไหร่แล้ว"],
+  ["痰","tán","เสมหะ","痰是什么颜色的？","Tán shì shénme yánsè de?","เสมหะสีอะไร"],
+  ["头晕","tóuyūn","เวียนหัว / มึนงง","站起来的时候头晕吗？","Zhàn qǐlái de shíhou tóuyūn ma?","ลุกขึ้นยืนแล้วเวียนหัวไหม"],
+  ["胸闷","xiōngmèn","แน่นหน้าอก","有没有胸闷？","Yǒu méiyǒu xiōngmèn?","แน่นหน้าอกไหม"],
+  ["气短","qìduǎn","หอบ / หายใจไม่อิ่ม","爬楼梯会气短吗？","Pá lóutī huì qìduǎn ma?","ขึ้นบันไดแล้วหอบไหม",["头晕","乏力"]],
+  ["腹泻","fùxiè","ท้องเสีย","一天腹泻几次？","Yì tiān fùxiè jǐ cì?","ท้องเสียวันละกี่ครั้ง",["便秘"]],
+  ["便秘","biànmì","ท้องผูก","最近有便秘吗？","Zuìjìn yǒu biànmì ma?","ช่วงนี้ท้องผูกไหม",["腹泻","发烧","胸闷","头晕"]],
+  ["乏力","fálì","อ่อนเพลีย ไม่มีแรง","全身乏力。","Quánshēn fálì.","อ่อนเพลียทั้งตัว",["头晕"]],
+  ["食欲","shíyù","ความอยากอาหาร","食欲怎么样？","Shíyù zěnmeyàng?","ความอยากอาหารเป็นอย่างไร",["体重"]],
+  ["体重","tǐzhòng","น้ำหนักตัว","体重有变化吗？","Tǐzhòng yǒu biànhuà ma?","น้ำหนักเปลี่ยนไหม",["食欲"]]],
+ tip:"<b>คำถามแบบ ใช่/ไม่ใช่ มีสองแบบ</b> คือ A吗？ (发烧吗？) กับ A不A / 有没有A (发不发烧？ 有没有胸闷？) แบบที่สองฟังเป็นกลางกว่า เหมาะกับการไล่ถามทีละระบบ คนไข้ตอบสั้นๆ ว่า 有 / 没有 หรือ 发烧 / 不发烧",
+ reading:{title:"总是觉得累",sents:[
+  ["王先生六十二岁，最近一个月总是觉得乏力。","Wáng xiānsheng liùshí'èr suì, zuìjìn yí ge yuè zǒngshì juéde fálì.","คุณหวัง อายุ 62 ปี เดือนที่ผ่านมารู้สึกอ่อนเพลียตลอด"],
+  ["他爬两层楼就气短，晚上躺平的时候胸闷。","Tā pá liǎng céng lóu jiù qìduǎn, wǎnshang tǎngpíng de shíhou xiōngmèn.","ขึ้นบันไดสองชั้นก็หอบ กลางคืนนอนราบแล้วแน่นหน้าอก"],
+  ["他没有发烧，但是有点咳嗽，痰是白色的。","Tā méiyǒu fāshāo, dànshì yǒudiǎn késou, tán shì báisè de.","ไม่มีไข้ แต่ไอเล็กน้อย เสมหะสีขาว"],
+  ["虽然食欲不好，可是体重增加了三公斤，两只脚也肿了。","Suīrán shíyù bù hǎo, kěshì tǐzhòng zēngjiā le sān gōngjīn, liǎng zhī jiǎo yě zhǒng le.","แม้เบื่ออาหาร แต่น้ำหนักขึ้น 3 กิโล และเท้าทั้งสองข้างบวม"],
+  ["医生认为需要检查心脏。","Yīshēng rènwéi xūyào jiǎnchá xīnzàng.","แพทย์เห็นว่าต้องตรวจหัวใจ"]],
+  qs:[["王先生爬几层楼就气短？","ขึ้นบันไดกี่ชั้นก็หอบ",["一层","两层","五层"],1],
+      ["他的体重怎么了？","น้ำหนักของเขาเป็นอย่างไร",["减少了","增加了","没有变化"],1]]},
+ build:[["มีอาการอื่นอีกไหมครับ",["还有","别的","症状","吗"]],
+        ["ขึ้นบันไดแล้วหอบไหม",["爬楼梯","会","气短","吗"]]],
+ write:{p:"ถามเรื่องไข้ ไอ เสมหะ และสีของเสมหะ",a:"您发烧吗？咳嗽吗？有痰吗？痰是什么颜色的？",apy:"Nín fāshāo ma? Késou ma? Yǒu tán ma? Tán shì shénme yánsè de?"}},
+
+{id:"l4",num:"04",sec:"既往史",tag:"过去病史",title:"ประวัติการเจ็บป่วยในอดีต",
+ hook:{when:"OPD · 14:30",story:"คนไข้จีนหลายคนจะไม่พูดถึงโรคประจำตัวเองถ้าหมอไม่ถาม เพราะคิดว่า “วันนี้มาเรื่องไอ ไม่เกี่ยวกับเบาหวาน” หมอต้องถามเองให้ครบ ทั้งโรคเรื้อรัง การนอนโรงพยาบาล การผ่าตัด และโรคติดต่อ",ask:"คำว่า “เคยเป็น (โรค)” ภาษาจีนใช้คำไหน",goals:["ถามโรคประจำตัวด้วย 得过","ถามว่าคุมโรคได้ดีแค่ไหน","ถามประวัติผ่าตัด นอน รพ. และโรคติดต่อ"]},
+ dialogue:[
+  ["D","您以前得过什么病吗？","Nín yǐqián déguo shénme bìng ma?","ก่อนหน้านี้เคยป่วยเป็นโรคอะไรไหมครับ"],
+  ["P","我有高血压，十年了。","Wǒ yǒu gāoxuèyā, shí nián le.","ผมเป็นความดันสูงมาสิบปีแล้ว"],
+  ["D","血压控制得怎么样？","Xuèyā kòngzhì de zěnmeyàng?","คุมความดันได้ดีแค่ไหนครับ"],
+  ["P","还可以，一般一百三左右。","Hái kěyǐ, yìbān yìbǎi sān zuǒyòu.","ก็ดีครับ ปกติประมาณ 130"],
+  ["D","有没有糖尿病、心脏病？","Yǒu méiyǒu tángniàobìng, xīnzàngbìng?","มีเบาหวาน โรคหัวใจไหมครับ"],
+  ["P","糖尿病有，心脏病没有。","Tángniàobìng yǒu, xīnzàngbìng méiyǒu.","เบาหวานมี โรคหัวใจไม่มี"],
+  ["D","住过院吗？做过手术吗？","Zhùguo yuàn ma? Zuòguo shǒushù ma?","เคยนอนโรงพยาบาลไหม เคยผ่าตัดไหมครับ"],
+  ["P","五年前做过胆囊手术。","Wǔ nián qián zuòguo dǎnnáng shǒushù.","ห้าปีก่อนเคยผ่าตัดถุงน้ำดี"],
+  ["D","有没有乙肝、结核这些传染病？","Yǒu méiyǒu yǐgān, jiéhé zhèxiē chuánrǎnbìng?","มีโรคติดต่ออย่างไวรัสตับอักเสบบี วัณโรคไหมครับ"],
+  ["P","没有。","Méiyǒu.","ไม่มีครับ"]],
+ vocab:[
+  ["得过","déguo","เคยเป็น (โรค)","您得过肺炎吗？","Nín déguo fèiyán ma?","เคยเป็นปอดอักเสบไหม"],
+  ["高血压","gāoxuèyā","ความดันโลหิตสูง","我有高血压。","Wǒ yǒu gāoxuèyā.","ผมเป็นความดันสูง",["糖尿病","心脏病","慢性病"]],
+  ["糖尿病","tángniàobìng","เบาหวาน","您有糖尿病吗？","Nín yǒu tángniàobìng ma?","เป็นเบาหวานไหม",["高血压","心脏病","慢性病","乙肝","传染病"]],
+  ["心脏病","xīnzàngbìng","โรคหัวใจ","您有没有心脏病？","Nín yǒu méiyǒu xīnzàngbìng?","มีโรคหัวใจไหม",["高血压","糖尿病","慢性病","乙肝","传染病"]],
+  ["慢性病","mànxìngbìng","โรคเรื้อรัง","您有什么慢性病吗？","Nín yǒu shénme mànxìngbìng ma?","มีโรคเรื้อรังอะไรไหม",["高血压","糖尿病","心脏病","传染病"]],
+  ["控制","kòngzhì","ควบคุม","血糖控制得好吗？","Xuètáng kòngzhì de hǎo ma?","คุมน้ำตาลได้ดีไหม"],
+  ["住院","zhùyuàn","นอนโรงพยาบาล","上次住院是什么时候？","Shàng cì zhùyuàn shì shénme shíhou?","นอน รพ. ครั้งล่าสุดเมื่อไหร่"],
+  ["手术","shǒushù","การผ่าตัด","您做过手术吗？","Nín zuòguo shǒushù ma?","เคยผ่าตัดไหม"],
+  ["传染病","chuánrǎnbìng","โรคติดต่อ","有没有传染病？","Yǒu méiyǒu chuánrǎnbìng?","มีโรคติดต่อไหม",["慢性病","心脏病","高血压","糖尿病"]],
+  ["乙肝","yǐgān","ไวรัสตับอักเสบบี","您有乙肝吗？","Nín yǒu yǐgān ma?","เป็นไวรัสตับอักเสบบีไหม",["糖尿病","心脏病","高血压","结核"]],
+  ["结核","jiéhé","วัณโรค","以前得过结核吗？","Yǐqián déguo jiéhé ma?","เคยเป็นวัณโรคไหม",["乙肝","肺炎"]]],
+ tip:"<b>กริยา + 过</b> บอกประสบการณ์ “เคย...” ถ้ากริยามีกรรมติดอยู่ 过 จะแทรกกลาง: 住<u>过</u>院 做<u>过</u>手术 得<u>过</u>结核 ปฏิเสธด้วย 没(有)...过 เช่น 没住过院",
+ reading:{title:"李阿姨的既往史",sents:[
+  ["李阿姨今年七十岁，有十五年的高血压和八年的糖尿病。","Lǐ āyí jīnnián qīshí suì, yǒu shíwǔ nián de gāoxuèyā hé bā nián de tángniàobìng.","ป้าหลี่ อายุ 70 ปี เป็นความดันสูงมา 15 ปี และเบาหวาน 8 ปี"],
+  ["她说血压控制得不错，但是血糖有时候很高。","Tā shuō xuèyā kòngzhì de búcuò, dànshì xuètáng yǒushíhou hěn gāo.","เธอบอกว่าคุมความดันได้ดี แต่น้ำตาลบางครั้งสูงมาก"],
+  ["三年前她因为肺炎住过一次院。","Sān nián qián tā yīnwèi fèiyán zhùguo yí cì yuàn.","สามปีก่อนเคยนอน รพ. หนึ่งครั้งเพราะปอดอักเสบ"],
+  ["她没有做过手术，也没有得过乙肝和结核。","Tā méiyǒu zuòguo shǒushù, yě méiyǒu déguo yǐgān hé jiéhé.","ไม่เคยผ่าตัด และไม่เคยเป็นไวรัสตับอักเสบบีหรือวัณโรค"],
+  ["医生把这些既往史都写进了病历。","Yīshēng bǎ zhèxiē jìwǎngshǐ dōu xiějìn le bìnglì.","แพทย์บันทึกประวัติอดีตทั้งหมดลงเวชระเบียน"]],
+  qs:[["李阿姨有几种慢性病？","ป้าหลี่มีโรคเรื้อรังกี่โรค",["一种","两种","三种"],1],
+      ["她为什么住过院？","เคยนอน รพ. เพราะอะไร",["做手术","肺炎","结核"],1]]},
+ build:[["เคยผ่าตัดไหมครับ",["您","做过","手术","吗"]],
+        ["คุมความดันได้ดีแค่ไหน",["血压","控制","得","怎么样"]]],
+ write:{p:"ถามโรคประจำตัว 3 โรค (ความดัน เบาหวาน หัวใจ) และประวัติผ่าตัด",a:"您有没有高血压、糖尿病、心脏病？以前做过手术吗？",apy:"Nín yǒu méiyǒu gāoxuèyā, tángniàobìng, xīnzàngbìng? Yǐqián zuòguo shǒushù ma?"}},
+
+{id:"l5",num:"05",sec:"过敏史",tag:"药物 · 食物",title:"ประวัติแพ้ยา แพ้อาหาร",
+ hook:{when:"ห้องตรวจ · ก่อนสั่งยา",story:"คุณกำลังจะสั่ง amoxicillin ให้คนไข้คออักเสบ คำถามเดียวที่ห้ามลืมคือ “แพ้ยาไหม” แต่คนไข้ตอบว่า “不知道” (ไม่รู้) คุณต้องถามต่อว่าเคยกินยาแล้วมีผื่น คัน บวม หรือหายใจไม่ออกไหม",ask:"ภาษาจีนพูดว่า “แพ้ยาอะไรไหม” อย่างไร (สังเกตคำบุพบท 对)",goals:["ถามแพ้ยาด้วยโครงสร้าง 对…过敏","ถามว่าแพ้แล้วมีอาการอะไร","ถามแพ้อาหาร และบอกว่าจะบันทึกไว้"]},
+ dialogue:[
+  ["D","您对什么药物过敏吗？","Nín duì shénme yàowù guòmǐn ma?","แพ้ยาอะไรไหมครับ"],
+  ["P","我对青霉素过敏。","Wǒ duì qīngméisù guòmǐn.","ผมแพ้เพนิซิลลิน"],
+  ["D","过敏的时候有什么反应？","Guòmǐn de shíhou yǒu shénme fǎnyìng?","แพ้แล้วมีอาการอย่างไรครับ"],
+  ["P","全身起皮疹，特别痒。","Quánshēn qǐ pízhěn, tèbié yǎng.","ขึ้นผื่นทั้งตัว คันมาก"],
+  ["D","有没有嘴唇肿、呼吸困难？","Yǒu méiyǒu zuǐchún zhǒng, hūxī kùnnan?","ปากบวม หายใจลำบากไหมครับ"],
+  ["P","那次有点呼吸困难，去了急诊。","Nà cì yǒudiǎn hūxī kùnnan, qù le jízhěn.","ครั้งนั้นหายใจลำบากนิดหน่อย ต้องไปห้องฉุกเฉิน"],
+  ["D","这很重要，我会记录在病历上。对食物过敏吗？比如海鲜？","Zhè hěn zhòngyào, wǒ huì jìlù zài bìnglì shàng. Duì shíwù guòmǐn ma? Bǐrú hǎixiān?","เรื่องนี้สำคัญมาก ผมจะบันทึกไว้ในเวชระเบียน แพ้อาหารไหมครับ เช่นอาหารทะเล"],
+  ["P","食物不过敏。","Shíwù bú guòmǐn.","อาหารไม่แพ้ครับ"]],
+ vocab:[
+  ["过敏","guòmǐn","แพ้","您对什么过敏？","Nín duì shénme guòmǐn?","คุณแพ้อะไร"],
+  ["药物","yàowù","ยา (ทางการ)","有药物过敏吗？","Yǒu yàowù guòmǐn ma?","มีแพ้ยาไหม",["食物"]],
+  ["青霉素","qīngméisù","เพนิซิลลิน","我对青霉素过敏。","Wǒ duì qīngméisù guòmǐn.","ผมแพ้เพนิซิลลิน",["海鲜","食物","药物"]],
+  ["反应","fǎnyìng","ปฏิกิริยา / อาการที่เกิดขึ้น","有什么反应？","Yǒu shénme fǎnyìng?","มีอาการอย่างไร",["皮疹"]],
+  ["皮疹","pízhěn","ผื่น","身上起皮疹了。","Shēnshang qǐ pízhěn le.","ตัวขึ้นผื่น"],
+  ["痒","yǎng","คัน","痒不痒？","Yǎng bu yǎng?","คันไหม",["肿"]],
+  ["肿","zhǒng","บวม","眼睛肿了吗？","Yǎnjing zhǒng le ma?","ตาบวมไหม",["痒"]],
+  ["呼吸困难","hūxī kùnnan","หายใจลำบาก","有没有呼吸困难？","Yǒu méiyǒu hūxī kùnnan?","หายใจลำบากไหม",["皮疹","反应"]],
+  ["食物","shíwù","อาหาร","对食物过敏吗？","Duì shíwù guòmǐn ma?","แพ้อาหารไหม",["药物","海鲜","青霉素"]],
+  ["海鲜","hǎixiān","อาหารทะเล","我吃海鲜会过敏。","Wǒ chī hǎixiān huì guòmǐn.","ผมกินอาหารทะเลแล้วแพ้",["食物","药物"]],
+  ["记录","jìlù","บันทึก","我会记录在病历上。","Wǒ huì jìlù zài bìnglì shàng.","ผมจะบันทึกไว้ในเวชระเบียน"]],
+ tip:"<b>对 + สิ่งที่แพ้ + 过敏</b> เช่น 我对青霉素过敏 อย่าพูดว่า 我过敏青霉素 (ผิดลำดับ) ถ้าคนไข้ตอบ 不知道 ให้ถามต่อว่า 以前吃药以后有没有起皮疹？",
+ reading:{title:"开药以前",sents:[
+  ["一位年轻男病人发烧、嗓子疼，医生准备给他开抗生素。","Yí wèi niánqīng nán bìngrén fāshāo, sǎngzi téng, yīshēng zhǔnbèi gěi tā kāi kàngshēngsù.","ชายหนุ่มมีไข้ เจ็บคอ แพทย์เตรียมสั่งยาปฏิชีวนะ"],
+  ["开药以前，医生先问他有没有药物过敏。","Kāi yào yǐqián, yīshēng xiān wèn tā yǒu méiyǒu yàowù guòmǐn.","ก่อนสั่งยา แพทย์ถามก่อนว่าแพ้ยาไหม"],
+  ["病人说小时候打青霉素以后，全身起了皮疹，还有点呼吸困难。","Bìngrén shuō xiǎoshíhou dǎ qīngméisù yǐhòu, quánshēn qǐ le pízhěn, hái yǒudiǎn hūxī kùnnan.","คนไข้บอกว่าตอนเด็กฉีดเพนิซิลลินแล้วผื่นขึ้นทั้งตัว และหายใจลำบาก"],
+  ["医生马上把青霉素过敏记录在病历上，换了另一种药。","Yīshēng mǎshàng bǎ qīngméisù guòmǐn jìlù zài bìnglì shàng, huàn le lìng yì zhǒng yào.","แพทย์บันทึกการแพ้เพนิซิลลินทันที และเปลี่ยนเป็นยาตัวอื่น"]],
+  qs:[["病人对什么过敏？","คนไข้แพ้อะไร",["海鲜","青霉素","阿司匹林"],1],
+      ["医生最后怎么做？","สุดท้ายแพทย์ทำอย่างไร",["继续开青霉素","换了另一种药","不开药了"],1]]},
+ build:[["แพ้ยาอะไรไหมครับ",["您","对","什么","药物","过敏吗"]],
+        ["แพ้แล้วมีอาการอย่างไร",["过敏","的时候","有","什么","反应"]]],
+ write:{p:"ถามว่าแพ้ยาไหม และแพ้อาหารไหม (ยกตัวอย่างอาหารทะเล)",a:"您对什么药物过敏吗？对食物过敏吗？比如海鲜？",apy:"Nín duì shénme yàowù guòmǐn ma? Duì shíwù guòmǐn ma? Bǐrú hǎixiān?"}},
+
+{id:"l6",num:"06",sec:"用药史",tag:"剂量 · 频次",title:"ยาที่ใช้อยู่ปัจจุบัน",
+ hook:{when:"OPD · 11:20",story:"คนไข้หยิบถุงยาออกมาเต็มกระเป๋า ยาความดัน แอสไพริน ยาจีนต้ม และอาหารเสริมจากร้านขายยาที่เซินเจิ้น ฉลากเป็นภาษาจีนทั้งหมด คุณต้องถามว่ากินอะไร วันละกี่ครั้ง ครั้งละกี่เม็ด",ask:"“วันละกี่ครั้ง ครั้งละกี่เม็ด” พูดเป็นภาษาจีนอย่างไร",goals:["ถามชื่อยาที่กินอยู่","ถามความถี่และจำนวนเม็ด","ถามการหยุดยาเอง ยาจีน และอาหารเสริม"]},
+ dialogue:[
+  ["D","您现在在吃什么药？","Nín xiànzài zài chī shénme yào?","ตอนนี้กินยาอะไรอยู่บ้างครับ"],
+  ["P","我吃降压药，还有阿司匹林。","Wǒ chī jiàngyāyào, hái yǒu āsīpǐlín.","กินยาลดความดัน แล้วก็แอสไพริน"],
+  ["D","降压药一天吃几次？一次几片？","Jiàngyāyào yì tiān chī jǐ cì? Yí cì jǐ piàn?","ยาความดันกินวันละกี่ครั้ง ครั้งละกี่เม็ดครับ"],
+  ["P","一天一次，一次一片，早上吃。","Yì tiān yí cì, yí cì yí piàn, zǎoshang chī.","วันละครั้ง ครั้งละเม็ด กินตอนเช้า"],
+  ["D","有没有自己停过药？","Yǒu méiyǒu zìjǐ tíngguo yào?","เคยหยุดยาเองไหมครับ"],
+  ["P","上个月忘了吃几天。","Shàng ge yuè wàng le chī jǐ tiān.","เดือนที่แล้วลืมกินไปหลายวัน"],
+  ["D","吃这些药有没有什么副作用？","Chī zhèxiē yào yǒu méiyǒu shénme fùzuòyòng?","กินยาพวกนี้แล้วมีผลข้างเคียงอะไรไหม"],
+  ["P","好像没有。","Hǎoxiàng méiyǒu.","เหมือนจะไม่มีนะ"],
+  ["D","您吃中药或者保健品吗？","Nín chī zhōngyào huòzhě bǎojiànpǐn ma?","กินยาจีนหรืออาหารเสริมไหมครับ"],
+  ["P","我每天喝一点中药。","Wǒ měitiān hē yìdiǎn zhōngyào.","ดื่มยาจีนทุกวันนิดหน่อย"],
+  ["D","下次来的时候，请把药都带来给我看看。","Xià cì lái de shíhou, qǐng bǎ yào dōu dàilái gěi wǒ kànkan.","ครั้งหน้าช่วยเอายามาให้ผมดูทั้งหมดนะครับ"]],
+ vocab:[
+  ["吃药","chī yào","กินยา","您在吃药吗？","Nín zài chī yào ma?","ตอนนี้กินยาอยู่ไหม"],
+  ["降压药","jiàngyāyào","ยาลดความดัน","降压药吃了吗？","Jiàngyāyào chī le ma?","กินยาความดันแล้วหรือยัง",["阿司匹林","胰岛素","中药","保健品"]],
+  ["阿司匹林","āsīpǐlín","แอสไพริน","您吃阿司匹林吗？","Nín chī āsīpǐlín ma?","กินแอสไพรินไหม",["降压药","中药","保健品","吃药"]],
+  ["片","piàn","เม็ด (ลักษณนาม)","一次吃两片。","Yí cì chī liǎng piàn.","ครั้งละสองเม็ด",["次"]],
+  ["次","cì","ครั้ง","早晚各一次。","Zǎo wǎn gè yí cì.","เช้าเย็นอย่างละครั้ง",["片"]],
+  ["剂量","jìliàng","ขนาดยา","剂量是多少？","Jìliàng shì duōshao?","ขนาดยาเท่าไหร่"],
+  ["胰岛素","yídǎosù","อินซูลิน","您打胰岛素吗？","Nín dǎ yídǎosù ma?","ฉีดอินซูลินไหม"],
+  ["停药","tíng yào","หยุดยา","不要自己停药。","Búyào zìjǐ tíng yào.","อย่าหยุดยาเอง"],
+  ["副作用","fùzuòyòng","ผลข้างเคียง","有什么副作用吗？","Yǒu shénme fùzuòyòng ma?","มีผลข้างเคียงอะไรไหม"],
+  ["中药","zhōngyào","ยาจีน","您吃中药吗？","Nín chī zhōngyào ma?","กินยาจีนไหม",["降压药","阿司匹林","保健品","吃药"]],
+  ["保健品","bǎojiànpǐn","อาหารเสริม","您吃什么保健品？","Nín chī shénme bǎojiànpǐn?","กินอาหารเสริมอะไรบ้าง",["中药","降压药","阿司匹林","吃药"]]],
+ tip:"<b>一天 + จำนวน + 次，一次 + จำนวน + 片</b> = วันละ...ครั้ง ครั้งละ...เม็ด ประโยค <b>把</b> ใช้ขอให้คนไข้ทำบางอย่างกับของ: 请把药带来 (ช่วยเอายามา) 请把衣服解开 (ช่วยปลดเสื้อ ซึ่งจะได้ใช้ในโมดูลตรวจร่างกาย)",
+ reading:{title:"不能自己停药",sents:[
+  ["张先生有高血压和冠心病，每天吃三种药。","Zhāng xiānsheng yǒu gāoxuèyā hé guānxīnbìng, měitiān chī sān zhǒng yào.","คุณจางเป็นความดันสูงและหลอดเลือดหัวใจตีบ กินยาวันละสามชนิด"],
+  ["他早上吃一片降压药和一片阿司匹林，晚上吃一片降脂药。","Tā zǎoshang chī yí piàn jiàngyāyào hé yí piàn āsīpǐlín, wǎnshang chī yí piàn jiàngzhīyào.","เช้ากินยาความดันกับแอสไพรินอย่างละเม็ด กลางคืนกินยาลดไขมันหนึ่งเม็ด"],
+  ["上个月他觉得血压正常了，就自己停了药。","Shàng ge yuè tā juéde xuèyā zhèngcháng le, jiù zìjǐ tíng le yào.","เดือนที่แล้วเขารู้สึกว่าความดันปกติแล้ว จึงหยุดยาเอง"],
+  ["后来他头晕，血压又升高了。","Hòulái tā tóuyūn, xuèyā yòu shēnggāo le.","ต่อมาเขาเวียนหัว ความดันขึ้นสูงอีก"],
+  ["医生告诉他：降压药不能自己停，有问题要先问医生。","Yīshēng gàosu tā: jiàngyāyào bù néng zìjǐ tíng, yǒu wèntí yào xiān wèn yīshēng.","แพทย์บอกว่ายาความดันห้ามหยุดเอง มีปัญหาให้ถามแพทย์ก่อน"]],
+  qs:[["张先生每天吃几种药？","คุณจางกินยากี่ชนิด",["两种","三种","四种"],1],
+      ["他停药以后怎么了？","หลังหยุดยาเกิดอะไรขึ้น",["病好了","血压又升高了","过敏了"],1]]},
+ build:[["วันละกี่ครั้ง ครั้งละกี่เม็ด",["一天","吃","几次","一次","几片"]],
+        ["ครั้งหน้าช่วยเอายามาด้วยครับ",["下次","请","把药","带来"]]],
+ write:{p:"ถามว่ากินยาอะไรอยู่ และกินยาจีนหรืออาหารเสริมไหม",a:"您现在在吃什么药？您吃中药或者保健品吗？",apy:"Nín xiànzài zài chī shénme yào? Nín chī zhōngyào huòzhě bǎojiànpǐn ma?"}},
+
+{id:"l7",num:"07",sec:"家族史",tag:"遗传 · 家人",title:"ประวัติครอบครัว",
+ hook:{when:"OPD · 16:00",story:"ชายอายุ 38 ปี เจ็บหน้าอกเวลาออกกำลังกาย คุณเกือบคิดว่า “อายุยังน้อย ไม่น่าใช่หัวใจ” จนกระทั่งเขาบอกว่าพ่อเสียชีวิตด้วยหัวใจวายตอนอายุ 45",ask:"จะถามคนไข้อย่างสุภาพว่า “คุณพ่อเสียด้วยโรคอะไร” อย่างไร",goals:["ถามโรคของพ่อแม่และพี่น้อง","ใช้คำสุภาพ 去世 / 健在","ถามโรคที่ถ่ายทอดในครอบครัว"]},
+ dialogue:[
+  ["D","您家里人有什么病吗？比如父母、兄弟姐妹。","Nín jiālǐ rén yǒu shénme bìng ma? Bǐrú fùmǔ, xiōngdì jiěmèi.","คนในครอบครัวมีโรคอะไรไหมครับ เช่นพ่อแม่ พี่น้อง"],
+  ["P","我爸爸已经去世了。","Wǒ bàba yǐjīng qùshì le.","พ่อผมเสียแล้ว"],
+  ["D","不好意思，请问是因为什么病去世的？","Bù hǎoyìsi, qǐngwèn shì yīnwèi shénme bìng qùshì de?","ขอโทษนะครับ ขอทราบว่าท่านเสียด้วยโรคอะไร"],
+  ["P","心肌梗死，那时候才四十五岁。","Xīnjī gěngsǐ, nà shíhou cái sìshíwǔ suì.","หัวใจขาดเลือด ตอนนั้นอายุแค่ 45"],
+  ["D","您妈妈身体怎么样？","Nín māma shēntǐ zěnmeyàng?","คุณแม่สุขภาพเป็นอย่างไรครับ"],
+  ["P","她还健在，有糖尿病。","Tā hái jiànzài, yǒu tángniàobìng.","ท่านยังอยู่ เป็นเบาหวาน"],
+  ["D","家里有没有人得过癌症或者中风？","Jiālǐ yǒu méiyǒu rén déguo áizhèng huòzhě zhòngfēng?","ในครอบครัวมีใครเคยเป็นมะเร็งหรือหลอดเลือดสมองไหมครับ"],
+  ["P","我爷爷中风过。","Wǒ yéye zhòngfēng guo.","ปู่เคยเป็นอัมพาตจากหลอดเลือดสมอง"],
+  ["D","有没有遗传病？","Yǒu méiyǒu yíchuánbìng?","มีโรคทางพันธุกรรมไหมครับ"],
+  ["P","没听说过。","Méi tīngshuō guo.","ไม่เคยได้ยินครับ"]],
+ vocab:[
+  ["家里人","jiālǐ rén","คนในครอบครัว","家里人身体好吗？","Jiālǐ rén shēntǐ hǎo ma?","คนในบ้านสุขภาพดีไหม"],
+  ["父母","fùmǔ","พ่อแม่","您父母身体怎么样？","Nín fùmǔ shēntǐ zěnmeyàng?","พ่อแม่สุขภาพเป็นอย่างไร",["兄弟姐妹","家里人"]],
+  ["兄弟姐妹","xiōngdì jiěmèi","พี่น้อง","您有兄弟姐妹吗？","Nín yǒu xiōngdì jiěmèi ma?","มีพี่น้องไหม",["父母","家里人"]],
+  ["去世","qùshì","เสียชีวิต (สุภาพ)","他是什么时候去世的？","Tā shì shénme shíhou qùshì de?","ท่านเสียเมื่อไหร่",["健在"]],
+  ["健在","jiànzài","ยังมีชีวิตอยู่ (สุภาพ)","我妈妈还健在。","Wǒ māma hái jiànzài.","แม่ผมยังอยู่",["去世"]],
+  ["心肌梗死","xīnjī gěngsǐ","กล้ามเนื้อหัวใจตาย (MI)","他是心肌梗死去世的。","Tā shì xīnjī gěngsǐ qùshì de.","ท่านเสียด้วยหัวใจขาดเลือด",["中风","癌症"]],
+  ["中风","zhòngfēng","โรคหลอดเลือดสมอง (ภาษาพูด)","爷爷中风过。","Yéye zhòngfēng guo.","ปู่เคยเป็นหลอดเลือดสมอง",["去世","心肌梗死","癌症"]],
+  ["癌症","áizhèng","มะเร็ง","家里有人得过癌症吗？","Jiālǐ yǒu rén déguo áizhèng ma?","ในบ้านมีใครเคยเป็นมะเร็งไหม",["中风","心肌梗死"]],
+  ["遗传","yíchuán","ถ่ายทอดทางพันธุกรรม","这种病会遗传吗？","Zhè zhǒng bìng huì yíchuán ma?","โรคนี้ถ่ายทอดทางพันธุกรรมไหม"],
+  ["类似","lèisì","คล้ายกัน","家里有人有类似的症状吗？","Jiālǐ yǒu rén yǒu lèisì de zhèngzhuàng ma?","ในบ้านมีใครมีอาการคล้ายกันไหม"]],
+ tip:"<b>是…的</b> ใช้ถามรายละเอียดของเหตุการณ์ที่เกิดขึ้นแล้ว: 是因为什么病去世的？ 是什么时候去世的？ ก่อนถามเรื่องการเสียชีวิต ขึ้นต้นด้วย 不好意思，请问… จะนุ่มนวลขึ้นมาก",
+ reading:{title:"年轻也要注意",sents:[
+  ["刘先生三十八岁，最近运动的时候胸口疼。","Liú xiānsheng sānshíbā suì, zuìjìn yùndòng de shíhou xiōngkǒu téng.","คุณหลิว อายุ 38 ปี ช่วงนี้เจ็บหน้าอกเวลาออกกำลังกาย"],
+  ["他觉得自己还年轻，不可能是心脏病。","Tā juéde zìjǐ hái niánqīng, bù kěnéng shì xīnzàngbìng.","เขาคิดว่ายังหนุ่ม ไม่น่าจะเป็นโรคหัวใจ"],
+  ["医生问家族史的时候，他说父亲四十五岁时因为心肌梗死去世了。","Yīshēng wèn jiāzúshǐ de shíhou, tā shuō fùqin sìshíwǔ suì shí yīnwèi xīnjī gěngsǐ qùshì le.","เมื่อแพทย์ถามประวัติครอบครัว เขาบอกว่าพ่อเสียด้วยหัวใจขาดเลือดตอนอายุ 45"],
+  ["他的哥哥也有高血压和高血脂。","Tā de gēge yě yǒu gāoxuèyā hé gāoxuèzhī.","พี่ชายก็เป็นความดันสูงและไขมันสูง"],
+  ["医生说，这样的家族史很重要，需要马上做心电图。","Yīshēng shuō, zhèyàng de jiāzúshǐ hěn zhòngyào, xūyào mǎshàng zuò xīndiàntú.","แพทย์บอกว่าประวัติครอบครัวแบบนี้สำคัญมาก ต้องตรวจคลื่นไฟฟ้าหัวใจทันที"]],
+  qs:[["刘先生的父亲因为什么去世？","พ่อของคุณหลิวเสียด้วยอะไร",["癌症","中风","心肌梗死"],2],
+      ["医生让他做什么检查？","แพทย์ให้ตรวจอะไร",["心电图","胃镜","验血"],0]]},
+ build:[["คุณพ่อเสียด้วยโรคอะไรครับ",["您父亲","是","因为","什么病","去世的"]],
+        ["ในบ้านมีใครเคยเป็นมะเร็งไหม",["家里","有没有人","得过","癌症"]]],
+ write:{p:"ถามโรคในครอบครัว แล้วถามอย่างสุภาพว่าคุณพ่อเสียด้วยโรคอะไร",a:"您家里人有什么病吗？不好意思，请问您父亲是因为什么病去世的？",apy:"Nín jiālǐ rén yǒu shénme bìng ma? Bù hǎoyìsi, qǐngwèn nín fùqin shì yīnwèi shénme bìng qùshì de?"}},
+
+{id:"l8",num:"08",sec:"个人史",tag:"烟酒 · 职业",title:"ประวัติส่วนตัว บุหรี่ เหล้า อาชีพ",
+ hook:{when:"OPD · 09:10",story:"“สูบบุหรี่ไหมครับ” คนไข้ตอบ “抽一点” (สูบนิดหน่อย) แต่ “นิดหน่อย” ของเขาอาจเป็นวันละซอง หมอต้องถามให้ได้ตัวเลข วันละกี่มวน สูบมากี่ปี และงานที่ทำสัมผัสฝุ่นหรือสารเคมีไหม",ask:"ลักษณนามของบุหรี่ (มวน) ภาษาจีนใช้คำไหน",goals:["ถามบุหรี่ให้ได้ตัวเลข (根 / 年)","ถามเหล้า และอาชีพ","ถามการเดินทาง การนอน และประจำเดือน/ตั้งครรภ์"]},
+ dialogue:[
+  ["D","您抽烟吗？","Nín chōuyān ma?","สูบบุหรี่ไหมครับ"],
+  ["P","抽一点。","Chōu yìdiǎn.","สูบนิดหน่อย"],
+  ["D","一天抽几根？抽了多少年了？","Yì tiān chōu jǐ gēn? Chōu le duōshao nián le?","วันละกี่มวน สูบมากี่ปีแล้วครับ"],
+  ["P","一天一包吧，抽了二十年了。","Yì tiān yì bāo ba, chōu le èrshí nián le.","วันละซองมั้ง สูบมายี่สิบปีแล้ว"],
+  ["D","喝酒吗？一般喝多少？","Hē jiǔ ma? Yìbān hē duōshao?","ดื่มเหล้าไหม ปกติดื่มเท่าไหร่ครับ"],
+  ["P","周末喝一点啤酒。","Zhōumò hē yìdiǎn píjiǔ.","เสาร์อาทิตย์ดื่มเบียร์นิดหน่อย"],
+  ["D","您是做什么工作的？","Nín shì zuò shénme gōngzuò de?","ทำงานอะไรครับ"],
+  ["P","我在工厂工作，常常接触粉尘。","Wǒ zài gōngchǎng gōngzuò, chángcháng jiēchù fěnchén.","ทำงานในโรงงาน สัมผัสฝุ่นบ่อย"],
+  ["D","最近去过什么地方旅行吗？","Zuìjìn qùguo shénme dìfang lǚxíng ma?","ช่วงนี้เดินทางไปที่ไหนมาไหมครับ"],
+  ["P","上个星期从云南来的。","Shàng ge xīngqī cóng Yúnnán lái de.","อาทิตย์ที่แล้วเพิ่งมาจากยูนนาน"]],
+ vocab:[
+  ["抽烟","chōuyān","สูบบุหรี่","您抽烟吗？","Nín chōuyān ma?","สูบบุหรี่ไหม",["喝酒","运动"]],
+  ["根","gēn","มวน (ลักษณนามบุหรี่)","一天抽几根？","Yì tiān chōu jǐ gēn?","วันละกี่มวน",["片","次"]],
+  ["戒烟","jièyān","เลิกบุหรี่","您戒烟多久了？","Nín jièyān duō jiǔ le?","เลิกบุหรี่มานานเท่าไหร่แล้ว",["抽烟"]],
+  ["喝酒","hē jiǔ","ดื่มเหล้า","您喝酒吗？","Nín hē jiǔ ma?","ดื่มเหล้าไหม",["抽烟","运动"]],
+  ["职业","zhíyè","อาชีพ","您的职业是什么？","Nín de zhíyè shì shénme?","อาชีพของคุณคืออะไร"],
+  ["接触","jiēchù","สัมผัส","工作中接触化学品吗？","Gōngzuò zhōng jiēchù huàxuépǐn ma?","ที่ทำงานสัมผัสสารเคมีไหม"],
+  ["运动","yùndòng","ออกกำลังกาย","您平时运动吗？","Nín píngshí yùndòng ma?","ปกติออกกำลังกายไหม",["抽烟","喝酒","旅行"]],
+  ["睡眠","shuìmián","การนอนหลับ","睡眠怎么样？","Shuìmián zěnmeyàng?","นอนหลับเป็นอย่างไร"],
+  ["月经","yuèjīng","ประจำเดือน","月经规律吗？","Yuèjīng guīlǜ ma?","ประจำเดือนมาสม่ำเสมอไหม",["睡眠"]],
+  ["怀孕","huáiyùn","ตั้งครรภ์","有可能怀孕吗？","Yǒu kěnéng huáiyùn ma?","มีโอกาสตั้งครรภ์ไหม"],
+  ["旅行","lǚxíng","เดินทาง / ท่องเที่ยว","最近去哪里旅行了？","Zuìjìn qù nǎlǐ lǚxíng le?","ช่วงนี้ไปเที่ยวที่ไหนมา",["运动"]]],
+ tip:"<b>ลักษณนามที่ต้องใช้บ่อย</b>: 一根烟 (บุหรี่หนึ่งมวน) 一包烟 (หนึ่งซอง) 一瓶啤酒 (เบียร์หนึ่งขวด) 一杯 (หนึ่งแก้ว) ถาม “มากี่ปีแล้ว” ใช้ 抽了多少年了？ โดยมี 了 สองตัว แปลว่ายังสูบอยู่จนถึงตอนนี้",
+ reading:{title:"咳嗽两个月",sents:[
+  ["陈先生五十五岁，咳嗽两个月了。","Chén xiānsheng wǔshíwǔ suì, késou liǎng ge yuè le.","คุณเฉิน อายุ 55 ปี ไอมาสองเดือนแล้ว"],
+  ["他抽烟三十年，一天抽二十根，从来没有戒过。","Tā chōuyān sānshí nián, yì tiān chōu èrshí gēn, cónglái méiyǒu jièguo.","สูบบุหรี่มา 30 ปี วันละ 20 มวน ไม่เคยเลิกเลย"],
+  ["他的职业是矿工，工作中长期接触粉尘。","Tā de zhíyè shì kuànggōng, gōngzuò zhōng chángqī jiēchù fěnchén.","อาชีพคนงานเหมือง สัมผัสฝุ่นเป็นเวลานาน"],
+  ["最近他睡眠不好，体重也下降了五公斤。","Zuìjìn tā shuìmián bù hǎo, tǐzhòng yě xiàjiàng le wǔ gōngjīn.","ช่วงนี้นอนไม่ค่อยหลับ น้ำหนักลดลง 5 กิโล"],
+  ["医生觉得这些个人史很重要，给他安排了胸部CT。","Yīshēng juéde zhèxiē gèrénshǐ hěn zhòngyào, gěi tā ānpái le xiōngbù CT.","แพทย์เห็นว่าประวัติส่วนตัวเหล่านี้สำคัญ จึงส่ง CT ทรวงอก"]],
+  qs:[["陈先生一天抽几根烟？","คุณเฉินสูบวันละกี่มวน",["十根","二十根","三十根"],1],
+      ["他的职业是什么？","อาชีพของเขาคืออะไร",["老师","矿工","司机"],1]]},
+ build:[["วันละกี่มวนครับ",["一天","抽","几","根"]],
+        ["ทำงานอะไรครับ",["您","是","做","什么","工作的"]]],
+ write:{p:"ถามเรื่องบุหรี่ให้ได้ตัวเลข (มวน/ปี) และถามเรื่องเหล้า",a:"您抽烟吗？一天抽几根？抽了多少年了？喝酒吗？一般喝多少？",apy:"Nín chōuyān ma? Yì tiān chōu jǐ gēn? Chōu le duōshao nián le? Hē jiǔ ma? Yìbān hē duōshao?"}},
+
+{id:"l9",num:"09",sec:"综合问诊",tag:"病历书写",title:"ซักประวัติครบชุด + สรุปลงเวชระเบียน",review:true,
+ hook:{when:"OPD · ไม่มีล่าม",story:"วันนี้ไม่มีพยาบาลช่วยแปล หญิงชาวจีนอายุ 58 ปี ใจสั่น เหนื่อยง่ายมา 1 สัปดาห์ คุณมีเวลา 10 นาทีซักประวัติให้ครบทุกหัวข้อ ทวนข้อมูลกับคนไข้ แล้วสรุปลงเวชระเบียน",ask:"บทนี้ไม่มีคำศัพท์ใหม่มาก แต่รวมทุกอย่างจากบท 1–8 คุณจำได้แค่ไหน",goals:["ซักประวัติต่อเนื่องตั้งแต่อาการสำคัญจนถึงยา","ทวนข้อมูลกับคนไข้ (确认)","อ่านและเขียนเวชระเบียนภาษาจีน"]},
+ dialogue:[
+  ["D","您好，请坐。今天哪里不舒服？","Nín hǎo, qǐng zuò. Jīntiān nǎlǐ bù shūfu?","สวัสดีครับ เชิญนั่ง วันนี้ไม่สบายตรงไหนครับ"],
+  ["P","医生，我心慌，一个星期了。","Yīshēng, wǒ xīnhuāng, yí ge xīngqī le.","คุณหมอ ฉันใจสั่นมาอาทิตย์หนึ่งแล้ว"],
+  ["D","是一直心慌，还是偶尔？","Shì yìzhí xīnhuāng, háishi ǒu'ěr?","ใจสั่นตลอด หรือเป็นบางครั้งครับ"],
+  ["P","偶尔，一次几分钟，走路的时候更明显。","Ǒu'ěr, yí cì jǐ fēnzhōng, zǒulù de shíhou gèng míngxiǎn.","เป็นบางครั้ง ครั้งละไม่กี่นาที เดินแล้วเป็นชัดขึ้น"],
+  ["D","还伴有别的症状吗？比如胸闷、头晕？","Hái bànyǒu bié de zhèngzhuàng ma? Bǐrú xiōngmèn, tóuyūn?","มีอาการอื่นร่วมด้วยไหม เช่นแน่นหน้าอก เวียนหัว"],
+  ["P","有点胸闷，没有头晕。","Yǒudiǎn xiōngmèn, méiyǒu tóuyūn.","แน่นหน้าอกนิดหน่อย ไม่เวียนหัว"],
+  ["D","您以前得过什么病？对药物过敏吗？","Nín yǐqián déguo shénme bìng? Duì yàowù guòmǐn ma?","เคยเป็นโรคอะไรไหม แพ้ยาไหมครับ"],
+  ["P","有甲亢，三年了。不过敏。","Yǒu jiǎkàng, sān nián le. Bú guòmǐn.","เป็นไทรอยด์เป็นพิษมาสามปี ไม่แพ้ยา"],
+  ["D","现在在吃什么药？有没有自己停药？","Xiànzài zài chī shénme yào? Yǒu méiyǒu zìjǐ tíng yào?","ตอนนี้กินยาอะไร เคยหยุดยาเองไหมครับ"],
+  ["P","吃甲巯咪唑，上个月自己停了。","Chī jiǎqiúmīzuò, shàng ge yuè zìjǐ tíng le.","กินเมทิมาโซล เดือนที่แล้วหยุดเอง"],
+  ["D","好的，我确认一下：心慌一周，伴有胸闷，有甲亢病史，上个月自己停药，对吗？","Hǎo de, wǒ quèrèn yíxià: xīnhuāng yì zhōu, bànyǒu xiōngmèn, yǒu jiǎkàng bìngshǐ, shàng ge yuè zìjǐ tíng yào, duì ma?","ผมขอทวนนะครับ ใจสั่นหนึ่งสัปดาห์ มีแน่นหน้าอก มีประวัติไทรอยด์เป็นพิษ เดือนที่แล้วหยุดยาเอง ถูกต้องไหมครับ"],
+  ["P","对。","Duì.","ถูกค่ะ"],
+  ["D","还有什么要补充的吗？","Hái yǒu shénme yào bǔchōng de ma?","มีอะไรจะเพิ่มเติมไหมครับ"],
+  ["P","没有了。","Méiyǒu le.","ไม่มีแล้วค่ะ"],
+  ["D","明白了。请您放心，我们先做个检查，谢谢您的配合。","Míngbai le. Qǐng nín fàngxīn, wǒmen xiān zuò ge jiǎnchá, xièxie nín de pèihé.","เข้าใจแล้วครับ ไม่ต้องกังวลนะครับ เราจะตรวจก่อน ขอบคุณที่ให้ความร่วมมือ"]],
+ vocab:[
+  ["心慌","xīnhuāng","ใจสั่น","您心慌吗？","Nín xīnhuāng ma?","ใจสั่นไหม"],
+  ["甲亢","jiǎkàng","ไทรอยด์เป็นพิษ","她有甲亢。","Tā yǒu jiǎkàng.","เธอเป็นไทรอยด์เป็นพิษ"],
+  ["病历","bìnglì","เวชระเบียน","我写在病历上。","Wǒ xiě zài bìnglì shàng.","ผมจะเขียนไว้ในเวชระเบียน",["病史"]],
+  ["病史","bìngshǐ","ประวัติการเจ็บป่วย","您有甲亢病史吗？","Nín yǒu jiǎkàng bìngshǐ ma?","มีประวัติไทรอยด์เป็นพิษไหม",["病历"]],
+  ["确认","quèrèn","ยืนยัน / ทวนให้แน่ใจ","我确认一下。","Wǒ quèrèn yíxià.","ผมขอทวนหน่อยนะครับ"],
+  ["补充","bǔchōng","เพิ่มเติม","还有要补充的吗？","Hái yǒu yào bǔchōng de ma?","มีอะไรจะเพิ่มเติมไหม"],
+  ["放心","fàngxīn","วางใจ / ไม่ต้องกังวล","请您放心。","Qǐng nín fàngxīn.","ไม่ต้องกังวลนะครับ"],
+  ["检查","jiǎnchá","ตรวจ","我们先做个检查。","Wǒmen xiān zuò ge jiǎnchá.","เราจะตรวจก่อน"],
+  ["配合","pèihé","ให้ความร่วมมือ","谢谢您的配合。","Xièxie nín de pèihé.","ขอบคุณที่ให้ความร่วมมือ"]],
+ tip:"<b>ภาษาเวชระเบียนเป็นภาษาเขียน</b>: 无 = ไม่มี (แทน 没有) 自行 = ด้วยตนเอง (แทน 自己) 活动后 = หลังออกแรง หัวข้อเรียงตามลำดับ 主诉 → 现病史 → 既往史 → 过敏史 → 用药史 → 家族史 → 个人史 ตรงกับบท 1–8 ที่เรียนมา",
+ reading:{title:"病历记录",sents:[
+  ["患者女，五十八岁。","Huànzhě nǚ, wǔshíbā suì.","ผู้ป่วยหญิง อายุ 58 ปี"],
+  ["主诉：心慌一周。","Zhǔsù: xīnhuāng yì zhōu.","อาการสำคัญ: ใจสั่น 1 สัปดาห์"],
+  ["现病史：一周前开始偶尔心慌，每次几分钟，活动后加重，伴有胸闷，无头晕。","Xiànbìngshǐ: yì zhōu qián kāishǐ ǒu'ěr xīnhuāng, měi cì jǐ fēnzhōng, huódòng hòu jiāzhòng, bànyǒu xiōngmèn, wú tóuyūn.","ประวัติปัจจุบัน: 1 สัปดาห์ก่อนเริ่มใจสั่นเป็นพักๆ ครั้งละไม่กี่นาที เป็นมากขึ้นหลังออกแรง มีแน่นหน้าอก ไม่มีเวียนศีรษะ"],
+  ["既往史：甲亢三年，一个月前自行停药。","Jìwǎngshǐ: jiǎkàng sān nián, yí ge yuè qián zìxíng tíng yào.","ประวัติอดีต: ไทรอยด์เป็นพิษ 3 ปี หยุดยาเองเมื่อ 1 เดือนก่อน"],
+  ["过敏史：无药物及食物过敏。","Guòmǐnshǐ: wú yàowù jí shíwù guòmǐn.","ประวัติแพ้: ไม่มีแพ้ยาและอาหาร"],
+  ["个人史：不抽烟，不喝酒。","Gèrénshǐ: bù chōuyān, bù hē jiǔ.","ประวัติส่วนตัว: ไม่สูบบุหรี่ ไม่ดื่มเหล้า"]],
+  qs:[["患者心慌多久了？","ผู้ป่วยใจสั่นมานานเท่าไหร่",["一天","一周","一个月"],1],
+      ["什么情况下心慌加重？","ใจสั่นมากขึ้นเมื่อไหร่",["活动后","吃饭后","睡觉时"],0],
+      ["病历里的“无”是什么意思？","คำว่า 无 ในเวชระเบียนแปลว่าอะไร",["มี","ไม่มี","ไม่ทราบ"],1]]},
+ build:[["ผมขอทวนหน่อยนะครับ",["我","确认","一下"]],
+        ["มีอะไรจะเพิ่มเติมไหมครับ",["还有","什么","要","补充的","吗"]]],
+ write:{p:"เขียนเวชระเบียนของคนไข้บทที่ 1 (ปวดหัว 3 วัน ปวดตลอด กลางคืนหนักขึ้น เป็นครั้งแรก) ให้มี 主诉 และ 现病史",a:"主诉：头痛三天。现病史：三天前开始头痛，一直疼，晚上加重，以前无类似发作。",apy:"Zhǔsù: tóutòng sān tiān. Xiànbìngshǐ: sān tiān qián kāishǐ tóutòng, yìzhí téng, wǎnshang jiāzhòng, yǐqián wú lèisì fāzuò."}},
+{id:"l10",mod:2,num:"10",sec:"检查准备",tag:"体位 · 配合",title:"เริ่มตรวจ: ขออนุญาต จัดท่า ขอความร่วมมือ",
+ hook:{when:"ห้องตรวจ · หลังซักประวัติ",story:"ซักประวัติเสร็จ ถึงเวลาตรวจร่างกาย คนไข้หญิงจีนวัย 30 นั่งเกร็ง ไม่แน่ใจว่าต้องทำอะไร ถ้าคุณสื่อสารได้แค่ภาษามือ การตรวจจะช้าและอึดอัดทั้งสองฝ่าย ประโยคสั้นๆ ไม่กี่ประโยคช่วยให้คนไข้ผ่อนคลายและให้ความร่วมมือ",ask:"จะขออนุญาตตรวจ และบอกให้นอนลงอย่างสุภาพ เป็นภาษาจีนอย่างไร",goals:["ขออนุญาตก่อนตรวจ","บอกท่า: นอนหงาย นอนตะแคง ลุกนั่ง","ขอให้เลิกเสื้อ ผ่อนคลาย และบอกถ้าเจ็บ"]},
+ dialogue:[
+  ["D","现在我给您做一下检查，可以吗？","Xiànzài wǒ gěi nín zuò yíxià jiǎnchá, kěyǐ ma?","ตอนนี้ผมขอตรวจร่างกายหน่อยนะครับ ได้ไหมครับ"],
+  ["P","可以。","Kěyǐ.","ได้ค่ะ"],
+  ["D","请您躺到床上，平躺。","Qǐng nín tǎng dào chuáng shang, píngtǎng.","เชิญนอนบนเตียงครับ นอนหงายราบ"],
+  ["P","鞋要脱吗？","Xié yào tuō ma?","ต้องถอดรองเท้าไหมคะ"],
+  ["D","要，请把鞋脱了。再把上衣撩起来一点。","Yào, qǐng bǎ xié tuō le. Zài bǎ shàngyī liāo qǐlái yìdiǎn.","ถอดครับ แล้วช่วยเลิกเสื้อขึ้นนิดหนึ่งครับ"],
+  ["P","这样可以吗？","Zhèyàng kěyǐ ma?","แบบนี้ได้ไหมคะ"],
+  ["D","很好。别紧张，放松。","Hěn hǎo. Bié jǐnzhāng, fàngsōng.","ดีมากครับ ไม่ต้องเกร็ง ผ่อนคลายนะครับ"],
+  ["D","我的手可能有点凉。如果疼，请马上告诉我。","Wǒ de shǒu kěnéng yǒudiǎn liáng. Rúguǒ téng, qǐng mǎshàng gàosu wǒ.","มือผมอาจเย็นหน่อยนะครับ ถ้าเจ็บบอกผมทันที"],
+  ["P","好的。","Hǎo de.","ได้ค่ะ"],
+  ["D","现在请向左侧躺……好，请慢慢坐起来。","Xiànzài qǐng xiàng zuǒ cètǎng…… hǎo, qǐng mànmān zuò qǐlái.","ทีนี้นอนตะแคงซ้ายครับ... ดีครับ ค่อยๆ ลุกขึ้นนั่งได้เลย"]],
+ vocab:[
+  ["检查","jiǎnchá","ตรวจ","我给您检查一下。","Wǒ gěi nín jiǎnchá yíxià.","ผมขอตรวจหน่อยนะครับ"],
+  ["躺","tǎng","นอน (เอนตัวลง)","请您躺下。","Qǐng nín tǎngxià.","เชิญนอนลงครับ",["平躺","侧躺"]],
+  ["平躺","píngtǎng","นอนหงายราบ","请平躺在床上。","Qǐng píngtǎng zài chuáng shang.","นอนหงายบนเตียงครับ",["侧躺","躺"]],
+  ["侧躺","cètǎng","นอนตะแคง","请向左侧躺。","Qǐng xiàng zuǒ cètǎng.","นอนตะแคงซ้ายครับ",["平躺","躺"]],
+  ["坐起来","zuò qǐlái","ลุกขึ้นนั่ง","请慢慢坐起来。","Qǐng mànmān zuò qǐlái.","ค่อยๆ ลุกขึ้นนั่งครับ"],
+  ["脱","tuō","ถอด","请把鞋脱了。","Qǐng bǎ xié tuō le.","ช่วยถอดรองเท้าครับ"],
+  ["撩起来","liāo qǐlái","เลิกขึ้น (เสื้อ)","请把上衣撩起来。","Qǐng bǎ shàngyī liāo qǐlái.","ช่วยเลิกเสื้อขึ้นครับ"],
+  ["放松","fàngsōng","ผ่อนคลาย","请放松，别紧张。","Qǐng fàngsōng, bié jǐnzhāng.","ผ่อนคลายนะครับ ไม่ต้องเกร็ง",["紧张"]],
+  ["紧张","jǐnzhāng","ตึงเครียด / เกร็ง","别紧张。","Bié jǐnzhāng.","ไม่ต้องกังวลครับ",["放松"]],
+  ["凉","liáng","เย็น","我的手有点凉。","Wǒ de shǒu yǒudiǎn liáng.","มือผมเย็นนิดหน่อย"],
+  ["马上","mǎshàng","ทันที","疼的话请马上告诉我。","Téng dehuà qǐng mǎshàng gàosu wǒ.","ถ้าเจ็บบอกผมทันทีนะครับ"],
+  ["告诉","gàosu","บอก","请告诉我。","Qǐng gàosu wǒ.","บอกผมนะครับ"]],
+ tip:"<b>请 + 把 + สิ่งของ + กริยา + ส่วนเสริม</b> คือรูปประโยคหลักของคำสั่งตรวจ: 请把鞋脱了 请把上衣撩起来 请把袖子卷起来 ส่วน <b>กริยา + 起来 / 下</b> บอกทิศทาง: 坐起来 (ลุกขึ้นนั่ง) 躺下 (นอนลง) ขึ้นต้นด้วย 请您 และลงท้ายด้วย 好吗？ / 可以吗？ จะสุภาพเสมอ",
+ reading:{title:"检查以前说什么",sents:[
+  ["很多中国病人第一次在国外看病，会觉得紧张。","Hěn duō Zhōngguó bìngrén dì-yī cì zài guówài kànbìng, huì juéde jǐnzhāng.","คนไข้จีนหลายคนมาหาหมอต่างประเทศครั้งแรกจะรู้สึกกังวล"],
+  ["检查以前，医生最好先问：“我给您检查一下，可以吗？”","Jiǎnchá yǐqián, yīshēng zuìhǎo xiān wèn: “Wǒ gěi nín jiǎnchá yíxià, kěyǐ ma?”","ก่อนตรวจ แพทย์ควรถามก่อนว่า “ขอตรวจหน่อยนะครับ ได้ไหม”"],
+  ["然后告诉病人要怎么做，比如平躺、侧躺或者坐起来。","Ránhòu gàosu bìngrén yào zěnme zuò, bǐrú píngtǎng, cètǎng huòzhě zuò qǐlái.","จากนั้นบอกคนไข้ว่าต้องทำอย่างไร เช่น นอนหงาย นอนตะแคง หรือลุกนั่ง"],
+  ["如果手或者听诊器比较凉，也可以先说一声。","Rúguǒ shǒu huòzhě tīngzhěnqì bǐjiào liáng, yě kěyǐ xiān shuō yì shēng.","ถ้ามือหรือหูฟังเย็น ก็บอกคนไข้ก่อนได้"],
+  ["这样病人会放松很多，检查也更顺利。","Zhèyàng bìngrén huì fàngsōng hěn duō, jiǎnchá yě gèng shùnlì.","แบบนี้คนไข้จะผ่อนคลายขึ้นมาก การตรวจก็ราบรื่นขึ้น"]],
+  qs:[["检查以前，医生最好先做什么？","ก่อนตรวจ หมอควรทำอะไรก่อน",["问病人可不可以","马上开药","让病人回家"],0],
+      ["这样做以后，病人会怎么样？","ทำแบบนี้แล้วคนไข้จะเป็นอย่างไร",["更紧张","放松很多","不想检查"],1]]},
+ build:[["ผมขอตรวจหน่อยนะครับ ได้ไหม",["我","给您","检查一下","可以吗"]],
+        ["ช่วยเลิกเสื้อขึ้นนิดหนึ่งครับ",["请","把上衣","撩起来","一点"]]],
+ write:{p:"ขออนุญาตตรวจ บอกให้นอนหงาย และบอกว่าถ้าเจ็บให้บอกทันที",a:"我给您检查一下，可以吗？请您平躺。如果疼，请马上告诉我。",apy:"Wǒ gěi nín jiǎnchá yíxià, kěyǐ ma? Qǐng nín píngtǎng. Rúguǒ téng, qǐng mǎshàng gàosu wǒ."}},
+
+{id:"l11",mod:2,num:"11",sec:"生命体征",tag:"血压 · 体温",title:"วัดสัญญาณชีพ และบอกผลเป็นตัวเลข",
+ hook:{when:"จุดคัดกรอง · 08:30",story:"พยาบาลคัดกรองติดงาน วันนี้คุณต้องวัดสัญญาณชีพเอง คนไข้จีนสูงอายุถามทันทีว่า “ความดันฉันเท่าไหร่” คุณต้องบอกตัวเลขเป็นภาษาจีน และบอกได้ว่าสูงไป ต่ำไป หรือปกติ",ask:"ความดัน 150/95 ภาษาจีนพูดว่าอย่างไร",goals:["บอกว่าจะวัดอะไร: ความดัน อุณหภูมิ ชีพจร","สั่งท่าระหว่างวัด","บอกผลเป็นตัวเลข และสูง/ต่ำ/ปกติ"]},
+ dialogue:[
+  ["D","我先给您量一下血压。请把袖子卷起来。","Wǒ xiān gěi nín liáng yíxià xuèyā. Qǐng bǎ xiùzi juǎn qǐlái.","ขอวัดความดันก่อนนะครับ ช่วยพับแขนเสื้อขึ้นครับ"],
+  ["P","左手还是右手？","Zuǒshǒu háishi yòushǒu?","แขนซ้ายหรือขวาคะ"],
+  ["D","左手。手臂放平，先别说话。","Zuǒshǒu. Shǒubì fàngpíng, xiān bié shuōhuà.","แขนซ้ายครับ วางแขนราบ อย่าเพิ่งพูดนะครับ"],
+  ["P","医生，多少？","Yīshēng, duōshao?","คุณหมอ เท่าไหร่คะ"],
+  ["D","高压一百五，低压九十五，有点偏高。","Gāoyā yìbǎi wǔ, dīyā jiǔshíwǔ, yǒudiǎn piāngāo.","ตัวบน 150 ตัวล่าง 95 ค่อนข้างสูงครับ"],
+  ["D","再量一下体温。请把体温计夹在腋下。","Zài liáng yíxià tǐwēn. Qǐng bǎ tǐwēnjì jiā zài yèxià.","วัดอุณหภูมิด้วยนะครับ ช่วยหนีบปรอทไว้ใต้รักแร้"],
+  ["P","我发烧吗？","Wǒ fāshāo ma?","ฉันมีไข้ไหมคะ"],
+  ["D","三十七度二，基本正常。","Sānshíqī dù èr, jīběn zhèngcháng.","37.2 องศา ถือว่าปกติครับ"],
+  ["D","脉搏每分钟九十八次，血氧百分之九十七。","Màibó měi fēnzhōng jiǔshíbā cì, xuèyǎng bǎi fēn zhī jiǔshíqī.","ชีพจร 98 ครั้งต่อนาที ออกซิเจนในเลือด 97 เปอร์เซ็นต์"],
+  ["P","心跳有点快吗？","Xīntiào yǒudiǎn kuài ma?","หัวใจเต้นเร็วไปไหมคะ"],
+  ["D","稍微快一点，等一下我们再测一次。","Shāowēi kuài yìdiǎn, děng yíxià wǒmen zài cè yí cì.","เร็วไปนิดหน่อย เดี๋ยวเราวัดซ้ำอีกครั้งครับ"]],
+ vocab:[
+  ["量","liáng","วัด","我给您量一下血压。","Wǒ gěi nín liáng yíxià xuèyā.","ผมขอวัดความดันนะครับ",["测"]],
+  ["测","cè","ตรวจวัด","我们再测一次。","Wǒmen zài cè yí cì.","เราวัดอีกครั้งนะครับ",["量"]],
+  ["血压","xuèyā","ความดันโลหิต","您的血压有点高。","Nín de xuèyā yǒudiǎn gāo.","ความดันของคุณค่อนข้างสูง",["体温","脉搏","心跳"]],
+  ["体温","tǐwēn","อุณหภูมิร่างกาย","量一下体温。","Liáng yíxià tǐwēn.","วัดอุณหภูมิหน่อยครับ",["血压","脉搏"]],
+  ["脉搏","màibó","ชีพจร","脉搏每分钟八十次。","Màibó měi fēnzhōng bāshí cì.","ชีพจร 80 ครั้งต่อนาที",["心跳","血压","体温"]],
+  ["心跳","xīntiào","หัวใจเต้น","心跳有点快。","Xīntiào yǒudiǎn kuài.","หัวใจเต้นเร็วนิดหน่อย",["脉搏","血压"]],
+  ["血氧","xuèyǎng","ออกซิเจนในเลือด","血氧百分之九十七。","Xuèyǎng bǎi fēn zhī jiǔshíqī.","ออกซิเจน 97 เปอร์เซ็นต์"],
+  ["袖子","xiùzi","แขนเสื้อ","请把袖子卷起来。","Qǐng bǎ xiùzi juǎn qǐlái.","ช่วยพับแขนเสื้อขึ้นครับ"],
+  ["腋下","yèxià","ใต้รักแร้","把体温计夹在腋下。","Bǎ tǐwēnjì jiā zài yèxià.","หนีบปรอทไว้ใต้รักแร้"],
+  ["偏高","piāngāo","ค่อนข้างสูง","血压偏高。","Xuèyā piāngāo.","ความดันค่อนข้างสูง",["偏低"]],
+  ["偏低","piāndī","ค่อนข้างต่ำ","血氧偏低。","Xuèyǎng piāndī.","ออกซิเจนค่อนข้างต่ำ",["偏高"]],
+  ["正常","zhèngcháng","ปกติ","体温正常。","Tǐwēn zhèngcháng.","อุณหภูมิปกติ"]],
+ tip:"<b>อ่านตัวเลขสัญญาณชีพ</b>: ความดันใช้ 高压 (ตัวบน) / 低压 (ตัวล่าง) เช่น 150/95 = 高压一百五，低压九十五 อุณหภูมิ 37.2 = 三十七度二 เปอร์เซ็นต์ใช้ 百分之 + ตัวเลข เช่น 97% = 百分之九十七 ส่วน <b>偏 + คำคุณศัพท์</b> = ค่อนข้าง... ใช้บอกผลอย่างนุ่มนวล: 偏高 偏低 偏快",
+ reading:{title:"复查血压",sents:[
+  ["一位六十五岁的男病人来复查高血压。","Yí wèi liùshíwǔ suì de nán bìngrén lái fùchá gāoxuèyā.","ชายอายุ 65 ปี มาติดตามโรคความดันสูง"],
+  ["护士给他量了血压，高压一百六，低压一百。","Hùshi gěi tā liáng le xuèyā, gāoyā yìbǎi liù, dīyā yìbǎi.","พยาบาลวัดความดันได้ 160/100"],
+  ["他的体温三十六度八，脉搏每分钟七十六次，都正常。","Tā de tǐwēn sānshíliù dù bā, màibó měi fēnzhōng qīshíliù cì, dōu zhèngcháng.","อุณหภูมิ 36.8 ชีพจร 76 ครั้งต่อนาที ปกติทั้งคู่"],
+  ["医生让他休息十分钟以后再测一次血压。","Yīshēng ràng tā xiūxi shí fēnzhōng yǐhòu zài cè yí cì xuèyā.","แพทย์ให้พัก 10 นาทีแล้ววัดความดันซ้ำ"],
+  ["第二次还是偏高，医生决定调整降压药。","Dì-èr cì háishi piāngāo, yīshēng juédìng tiáozhěng jiàngyāyào.","ครั้งที่สองยังสูงอยู่ แพทย์จึงปรับยาลดความดัน"]],
+  qs:[["病人的低压是多少？","ความดันตัวล่างเท่าไหร่",["九十","一百","一百六"],1],
+      ["医生最后决定做什么？","สุดท้ายแพทย์ตัดสินใจทำอะไร",["调整降压药","让他住院","不用吃药了"],0]]},
+ build:[["ขอวัดความดันหน่อยนะครับ",["我","给您","量一下","血压"]],
+        ["ช่วยหนีบปรอทไว้ใต้รักแร้",["请","把体温计","夹在","腋下"]]],
+ write:{p:"บอกคนไข้ว่าความดัน 140/90 ค่อนข้างสูง ส่วนอุณหภูมิ 36.5 ปกติ",a:"您的血压高压一百四，低压九十，有点偏高。体温三十六度五，正常。",apy:"Nín de xuèyā gāoyā yìbǎi sì, dīyā jiǔshí, yǒudiǎn piāngāo. Tǐwēn sānshíliù dù wǔ, zhèngcháng."}},
+
+{id:"l12",mod:2,num:"12",sec:"头颈部检查",tag:"口腔 · 眼 · 颈",title:"ตรวจคอ ตา และต่อมน้ำเหลือง",
+ hook:{when:"OPD · 10:40",story:"นักศึกษาจีนอายุ 20 ปี เจ็บคอ มีไข้ 3 วัน คุณต้องดูในคอ คลำต่อมน้ำเหลือง และตรวจการกลอกตา คำสั่งเหล่านี้ต้องสั้น ชัด และพูดได้คล่องเหมือนพูดภาษาไทย",ask:"“อ้าปาก แลบลิ้น พูดว่าอา” ภาษาจีนพูดอย่างไร",goals:["สั่งอ้าปาก แลบลิ้น และดูคอ","คลำต่อมน้ำเหลือง และถามว่ากลืนเจ็บไหม","สั่งให้มองตามนิ้ว"]},
+ dialogue:[
+  ["D","请张开嘴，说“啊”。","Qǐng zhāngkāi zuǐ, shuō “ā”.","อ้าปากครับ แล้วพูดว่า “อา”"],
+  ["P","啊——","Ā——","อา..."],
+  ["D","舌头再伸出来一点。嗯，扁桃体有点红肿。","Shétou zài shēn chūlái yìdiǎn. Ńg, biǎntáotǐ yǒudiǎn hóngzhǒng.","แลบลิ้นออกมาอีกนิดครับ อืม ทอนซิลบวมแดงนิดหน่อย"],
+  ["P","难怪吞东西很疼。","Nánguài tūn dōngxi hěn téng.","มิน่ากลืนอะไรก็เจ็บ"],
+  ["D","吞咽的时候疼得厉害吗？","Tūnyàn de shíhou téng de lìhai ma?","กลืนแล้วเจ็บมากไหมครับ"],
+  ["P","喝水都疼。","Hē shuǐ dōu téng.","ดื่มน้ำก็เจ็บครับ"],
+  ["D","我摸一下您脖子的淋巴结。这里按着疼吗？","Wǒ mō yíxià nín bózi de línbājié. Zhèlǐ ànzhe téng ma?","ขอคลำต่อมน้ำเหลืองที่คอนะครับ ตรงนี้กดแล้วเจ็บไหม"],
+  ["P","有一点。","Yǒu yìdiǎn.","นิดหน่อยครับ"],
+  ["D","请咽一下口水。","Qǐng yàn yíxià kǒushuǐ.","ช่วยกลืนน้ำลายหน่อยครับ"],
+  ["D","好，现在眼睛看着我的手指，头不要动。","Hǎo, xiànzài yǎnjing kànzhe wǒ de shǒuzhǐ, tóu búyào dòng.","ดีครับ ตอนนี้มองนิ้วผม หัวไม่ต้องขยับ"],
+  ["P","这样吗？","Zhèyàng ma?","แบบนี้ไหมครับ"],
+  ["D","对，跟着我的手指看。往上看，往下看。","Duì, gēnzhe wǒ de shǒuzhǐ kàn. Wǎng shàng kàn, wǎng xià kàn.","ใช่ครับ มองตามนิ้วผม มองขึ้น มองลง"]],
+ vocab:[
+  ["张开","zhāngkāi","อ้า / เปิด","请张开嘴。","Qǐng zhāngkāi zuǐ.","อ้าปากครับ"],
+  ["嘴","zuǐ","ปาก","请把嘴张大。","Qǐng bǎ zuǐ zhāngdà.","อ้าปากกว้างๆ ครับ",["舌头"]],
+  ["舌头","shétou","ลิ้น","舌头伸出来。","Shétou shēn chūlái.","แลบลิ้นออกมา",["嘴"]],
+  ["伸出来","shēn chūlái","ยื่นออกมา","请把舌头伸出来。","Qǐng bǎ shétou shēn chūlái.","ช่วยแลบลิ้นออกมาครับ"],
+  ["喉咙","hóulóng","ลำคอ (ด้านใน)","喉咙疼吗？","Hóulóng téng ma?","เจ็บคอไหม",["脖子"]],
+  ["脖子","bózi","คอ (ด้านนอก)","脖子上有肿块吗？","Bózi shang yǒu zhǒngkuài ma?","ที่คอมีก้อนไหม",["喉咙"]],
+  ["扁桃体","biǎntáotǐ","ต่อมทอนซิล","扁桃体红肿。","Biǎntáotǐ hóngzhǒng.","ทอนซิลบวมแดง",["淋巴结","甲状腺"]],
+  ["淋巴结","línbājié","ต่อมน้ำเหลือง","我摸一下淋巴结。","Wǒ mō yíxià línbājié.","ขอคลำต่อมน้ำเหลืองนะครับ",["扁桃体","甲状腺"]],
+  ["甲状腺","jiǎzhuàngxiàn","ต่อมไทรอยด์","我检查一下甲状腺。","Wǒ jiǎnchá yíxià jiǎzhuàngxiàn.","ขอตรวจต่อมไทรอยด์นะครับ",["扁桃体","淋巴结"]],
+  ["吞咽","tūnyàn","กลืน","吞咽困难吗？","Tūnyàn kùnnan ma?","กลืนลำบากไหม"],
+  ["摸","mō","คลำ / แตะ","我摸一下这里。","Wǒ mō yíxià zhèlǐ.","ขอคลำตรงนี้นะครับ"],
+  ["手指","shǒuzhǐ","นิ้วมือ","眼睛看着我的手指。","Yǎnjing kànzhe wǒ de shǒuzhǐ.","มองนิ้วผมนะครับ"]],
+ tip:"<b>喉咙 กับ 脖子</b> คนไทยแปลว่า “คอ” ทั้งคู่ แต่ 喉咙 คือคอด้านใน (เจ็บคอ = 喉咙疼 หรือ 嗓子疼) ส่วน 脖子 คือคอด้านนอก (มีก้อนที่คอ = 脖子上有肿块) <b>กริยา + 着</b> บอกให้ทำค้างไว้: 看着我的手指 (มองนิ้วผมค้างไว้) 按着疼吗？ (กดค้างไว้แล้วเจ็บไหม)",
+ reading:{title:"嗓子疼的留学生",sents:[
+  ["一个二十岁的中国留学生发烧三天，嗓子很疼。","Yí ge èrshí suì de Zhōngguó liúxuéshēng fāshāo sān tiān, sǎngzi hěn téng.","นักศึกษาจีนอายุ 20 ปี มีไข้ 3 วัน เจ็บคอมาก"],
+  ["医生让他张开嘴，看到两边的扁桃体都红肿了，上面还有白色的东西。","Yīshēng ràng tā zhāngkāi zuǐ, kàndào liǎngbiān de biǎntáotǐ dōu hóngzhǒng le, shàngmiàn hái yǒu báisè de dōngxi.","แพทย์ให้อ้าปาก เห็นทอนซิลบวมแดงทั้งสองข้าง มีจุดขาวด้วย"],
+  ["医生又摸了他脖子两边的淋巴结，有点大，按着疼。","Yīshēng yòu mō le tā bózi liǎngbiān de línbājié, yǒudiǎn dà, ànzhe téng.","แพทย์คลำต่อมน้ำเหลืองที่คอสองข้าง โตเล็กน้อยและกดเจ็บ"],
+  ["他吞咽困难，连喝水都疼。","Tā tūnyàn kùnnan, lián hē shuǐ dōu téng.","เขากลืนลำบาก แม้แต่ดื่มน้ำก็เจ็บ"],
+  ["医生考虑是急性扁桃体炎。","Yīshēng kǎolǜ shì jíxìng biǎntáotǐyán.","แพทย์คิดว่าเป็นทอนซิลอักเสบเฉียบพลัน"]],
+  qs:[["医生在扁桃体上看到了什么？","แพทย์เห็นอะไรบนทอนซิล",["白色的东西","血","什么都没有"],0],
+      ["医生考虑是什么病？","แพทย์คิดว่าเป็นโรคอะไร",["感冒","急性扁桃体炎","甲亢"],1]]},
+ build:[["อ้าปาก แล้วพูดว่า อา",["请","张开嘴","说“啊”"]],
+        ["มองนิ้วผมนะครับ หัวไม่ต้องขยับ",["眼睛","看着","我的手指","头","不要动"]]],
+ write:{p:"สั่งให้แลบลิ้น แล้วถามว่ากลืนแล้วเจ็บไหม",a:"请把舌头伸出来。吞咽的时候疼吗？",apy:"Qǐng bǎ shétou shēn chūlái. Tūnyàn de shíhou téng ma?"}},
+
+{id:"l13",mod:2,num:"13",sec:"心肺听诊",tag:"呼吸 · 心音",title:"ฟังหัวใจและปอด",
+ hook:{when:"OPD · 15:20",story:"ชายอายุ 70 ปี หอบ ไอมีเสมหะ คุณวางหูฟังที่หลังเขา แต่เขาหายใจตื้นๆ และพูดไม่หยุด จนฟังเสียงปอดไม่ออก คุณต้องบอกให้เขาเงียบสักครู่ แล้วหายใจลึกๆ ทางปาก",ask:"“หายใจเข้าลึกๆ ... หายใจออก” ภาษาจีนพูดอย่างไร",goals:["สั่งหายใจเข้า หายใจออก และกลั้นหายใจ","สั่งให้หันหลัง และงดพูด","บอกผลที่ฟังได้ด้วยคำง่ายๆ"]},
+ dialogue:[
+  ["D","我用听诊器听一下您的心脏和肺。可能有点凉。","Wǒ yòng tīngzhěnqì tīng yíxià nín de xīnzàng hé fèi. Kěnéng yǒudiǎn liáng.","ขอฟังหัวใจและปอดด้วยหูฟังนะครับ อาจเย็นหน่อย"],
+  ["P","好。","Hǎo.","ครับ"],
+  ["D","请先不要说话。","Qǐng xiān búyào shuōhuà.","ช่วยงดพูดสักครู่นะครับ"],
+  ["D","请转过身去，我听一下后背。","Qǐng zhuǎnguò shēn qù, wǒ tīng yíxià hòubèi.","หันหลังครับ ขอฟังด้านหลัง"],
+  ["D","用嘴深呼吸。吸气……呼气……再来一次。","Yòng zuǐ shēn hūxī. Xīqì…… hūqì…… zài lái yí cì.","หายใจลึกๆ ทางปากครับ หายใจเข้า... หายใจออก... อีกครั้งครับ"],
+  ["P","我一深呼吸就想咳嗽。","Wǒ yì shēn hūxī jiù xiǎng késou.","พอหายใจลึกทีไรก็อยากไอ"],
+  ["D","没关系，咳嗽一声给我听听。","Méi guānxi, késou yì shēng gěi wǒ tīngting.","ไม่เป็นไรครับ ไอให้ฟังสักครั้ง"],
+  ["D","吸一口气，屏住，不要呼吸……好，可以了。","Xī yì kǒu qì, bǐngzhù, búyào hūxī…… hǎo, kěyǐ le.","สูดหายใจเข้า กลั้นไว้ อย่าเพิ่งหายใจ... โอเค หายใจได้แล้วครับ"],
+  ["P","医生，我的肺怎么样？","Yīshēng, wǒ de fèi zěnmeyàng?","คุณหมอ ปอดผมเป็นยังไงบ้าง"],
+  ["D","右下肺有一些啰音。心跳有点快，但是心律齐，没听到杂音。","Yòu xià fèi yǒu yìxiē luóyīn. Xīntiào yǒudiǎn kuài, dànshì xīnlǜ qí, méi tīngdào záyīn.","ปอดล่างขวามีเสียงกรอบแกรบบ้าง หัวใจเต้นเร็วนิดหน่อยแต่จังหวะสม่ำเสมอ ไม่ได้ยินเสียงฟู่ครับ"]],
+ vocab:[
+  ["听诊器","tīngzhěnqì","หูฟังแพทย์","我用听诊器听一下。","Wǒ yòng tīngzhěnqì tīng yíxià.","ขอฟังด้วยหูฟังนะครับ"],
+  ["听","tīng","ฟัง","我听一下您的肺。","Wǒ tīng yíxià nín de fèi.","ขอฟังปอดหน่อยนะครับ"],
+  ["深呼吸","shēn hūxī","หายใจลึกๆ","请深呼吸。","Qǐng shēn hūxī.","หายใจลึกๆ ครับ"],
+  ["吸气","xīqì","หายใจเข้า","慢慢吸气。","Mànmān xīqì.","ค่อยๆ หายใจเข้า",["呼气"]],
+  ["呼气","hūqì","หายใจออก","慢慢呼气。","Mànmān hūqì.","ค่อยๆ หายใจออก",["吸气"]],
+  ["屏住","bǐngzhù","กลั้นไว้","屏住呼吸。","Bǐngzhù hūxī.","กลั้นหายใจ"],
+  ["转过身","zhuǎnguò shēn","หันตัว / หันหลัง","请转过身去。","Qǐng zhuǎnguò shēn qù.","หันหลังครับ"],
+  ["后背","hòubèi","หลัง","我听一下后背。","Wǒ tīng yíxià hòubèi.","ขอฟังด้านหลังนะครับ",["胸口"]],
+  ["胸口","xiōngkǒu","หน้าอก","胸口疼吗？","Xiōngkǒu téng ma?","เจ็บหน้าอกไหม",["后背"]],
+  ["啰音","luóyīn","เสียงกรอบแกรบในปอด (crackles)","右下肺有啰音。","Yòu xià fèi yǒu luóyīn.","ปอดล่างขวามีเสียง crackles",["杂音"]],
+  ["杂音","záyīn","เสียงฟู่ของหัวใจ (murmur)","心脏有杂音吗？","Xīnzàng yǒu záyīn ma?","หัวใจมีเสียงฟู่ไหม",["啰音"]],
+  ["心律","xīnlǜ","จังหวะการเต้นของหัวใจ","心律齐。","Xīnlǜ qí.","จังหวะหัวใจสม่ำเสมอ",["心跳"]]],
+ tip:"<b>心律 กับ 心率</b> ออกเสียง xīnlǜ เหมือนกัน แต่ 心律 = จังหวะ (rhythm) ส่วน 心率 = อัตรา (rate) ในเวชระเบียนเขียนว่า 心律齐 = จังหวะสม่ำเสมอ <b>一…就…</b> = “พอ...ก็...” เช่น 一深呼吸就咳嗽 (พอหายใจลึกก็ไอ) คนไข้ใช้รูปนี้บอกสิ่งที่กระตุ้นอาการบ่อยมาก",
+ reading:{title:"肺炎还是心衰？",sents:[
+  ["一位七十岁的老人气短、咳嗽一个星期。","Yí wèi qīshí suì de lǎorén qìduǎn, késou yí ge xīngqī.","ผู้สูงอายุ 70 ปี หอบและไอมาหนึ่งสัปดาห์"],
+  ["医生让他转过身，用听诊器听后背。","Yīshēng ràng tā zhuǎnguò shēn, yòng tīngzhěnqì tīng hòubèi.","แพทย์ให้หันหลัง แล้วใช้หูฟังฟังด้านหลัง"],
+  ["老人深呼吸的时候，医生听到右下肺有湿啰音。","Lǎorén shēn hūxī de shíhou, yīshēng tīngdào yòu xià fèi yǒu shī luóyīn.","ตอนหายใจลึก แพทย์ได้ยินเสียง crackles ที่ปอดล่างขวา"],
+  ["心脏听诊时，心率每分钟一百一十次，心律齐，没有杂音。","Xīnzàng tīngzhěn shí, xīnlǜ měi fēnzhōng yìbǎi yīshí cì, xīnlǜ qí, méiyǒu záyīn.","ฟังหัวใจได้อัตรา 110 ครั้งต่อนาที จังหวะสม่ำเสมอ ไม่มีเสียงฟู่"],
+  ["再加上发烧，医生首先考虑肺炎，安排了胸片检查。","Zài jiāshang fāshāo, yīshēng shǒuxiān kǎolǜ fèiyán, ānpái le xiōngpiàn jiǎnchá.","ประกอบกับมีไข้ แพทย์คิดถึงปอดอักเสบก่อน จึงส่งเอกซเรย์ทรวงอก"]],
+  qs:[["医生在哪里听到湿啰音？","ได้ยิน crackles ที่ไหน",["左上肺","右下肺","心脏"],1],
+      ["医生安排了什么检查？","แพทย์ส่งตรวจอะไร",["胸片","心电图","胃镜"],0]]},
+ build:[["หายใจลึกๆ ทางปากครับ",["请","用嘴","深呼吸"]],
+        ["สูดหายใจเข้า แล้วกลั้นไว้",["吸","一口气","然后","屏住"]]],
+ write:{p:"บอกว่าจะฟังปอด ให้คนไข้หันหลัง แล้วหายใจลึกๆ ทางปาก",a:"我听一下您的肺。请转过身去，用嘴深呼吸。",apy:"Wǒ tīng yíxià nín de fèi. Qǐng zhuǎnguò shēn qù, yòng zuǐ shēn hūxī."}},
+
+{id:"l14",mod:2,num:"14",sec:"腹部检查",tag:"触诊 · 压痛",title:"ตรวจท้อง: กดเจ็บ และเจ็บเมื่อปล่อยมือ",
+ hook:{when:"OPD · 13:40",story:"หญิงอายุ 40 ปี ปวดท้องน้อยขวา (คนไข้จากบทที่ 2) ถึงคราวตรวจท้อง ถ้าคนไข้เกร็งหน้าท้อง คุณจะคลำอะไรไม่ได้เลย และคุณต้องถามให้ได้ว่า “ตอนปล่อยมือเจ็บกว่าไหม”",ask:"“งอเข่า” และ “กดเจ็บ” ภาษาจีนพูดอย่างไร",goals:["จัดท่า: นอนหงาย งอเข่า ผ่อนคลายหน้าท้อง","ถามจุดที่เจ็บที่สุด แล้วเริ่มคลำจากจุดที่ไม่เจ็บ","ถามกดเจ็บ และเจ็บเมื่อปล่อยมือ"]},
+ dialogue:[
+  ["D","请平躺，两条腿弯起来。","Qǐng píngtǎng, liǎng tiáo tuǐ wān qǐlái.","นอนหงายครับ งอเข่าทั้งสองข้าง"],
+  ["D","肚子放松，用嘴慢慢呼吸。","Dùzi fàngsōng, yòng zuǐ mànmān hūxī.","ผ่อนคลายหน้าท้อง หายใจช้าๆ ทางปากครับ"],
+  ["D","哪里最疼？用一个手指指给我看。","Nǎlǐ zuì téng? Yòng yí ge shǒuzhǐ zhǐ gěi wǒ kàn.","ตรงไหนเจ็บที่สุดครับ ใช้นิ้วเดียวชี้ให้ดู"],
+  ["P","这里，右下边。","Zhèlǐ, yòu xiàbian.","ตรงนี้ค่ะ ด้านล่างขวา"],
+  ["D","好，我先从不疼的地方开始检查。","Hǎo, wǒ xiān cóng bù téng de dìfang kāishǐ jiǎnchá.","ครับ ผมจะเริ่มตรวจจากจุดที่ไม่เจ็บก่อน"],
+  ["D","我按这里，疼不疼？","Wǒ àn zhèlǐ, téng bu téng?","ผมกดตรงนี้ เจ็บไหมครับ"],
+  ["P","不疼。","Bù téng.","ไม่เจ็บค่ะ"],
+  ["D","那这里呢？","Nà zhèlǐ ne?","แล้วตรงนี้ล่ะครับ"],
+  ["P","啊，疼！","À, téng!","โอ๊ย เจ็บ!"],
+  ["D","我慢慢按下去，再突然松手。松手的时候更疼吗？","Wǒ mànmān àn xiàqù, zài tūrán sōngshǒu. Sōngshǒu de shíhou gèng téng ma?","ผมจะค่อยๆ กดลง แล้วปล่อยมือทันที ตอนปล่อยมือเจ็บกว่าไหมครับ"],
+  ["P","松手的时候更疼。","Sōngshǒu de shíhou gèng téng.","ตอนปล่อยมือเจ็บกว่าค่ะ"],
+  ["D","右下腹有压痛和反跳痛，我们需要马上做进一步检查。","Yòu xiàfù yǒu yātòng hé fǎntiàotòng, wǒmen xūyào mǎshàng zuò jìnyíbù jiǎnchá.","ท้องน้อยขวามีกดเจ็บและเจ็บเมื่อปล่อยมือ เราต้องส่งตรวจเพิ่มเติมทันทีครับ"]],
+ vocab:[
+  ["弯","wān","งอ","请把腿弯起来。","Qǐng bǎ tuǐ wān qǐlái.","งอขาขึ้นครับ",["伸直"]],
+  ["伸直","shēnzhí","เหยียดตรง","请把腿伸直。","Qǐng bǎ tuǐ shēnzhí.","เหยียดขาตรงครับ",["弯"]],
+  ["肚子","dùzi","ท้อง","肚子放松。","Dùzi fàngsōng.","ผ่อนคลายหน้าท้องครับ"],
+  ["按","àn","กด","我按这里，疼吗？","Wǒ àn zhèlǐ, téng ma?","ผมกดตรงนี้ เจ็บไหม",["摸"]],
+  ["压痛","yātòng","กดเจ็บ","右下腹有压痛。","Yòu xiàfù yǒu yātòng.","ท้องน้อยขวามีกดเจ็บ",["反跳痛"]],
+  ["反跳痛","fǎntiàotòng","เจ็บเมื่อปล่อยมือ (rebound)","有没有反跳痛？","Yǒu méiyǒu fǎntiàotòng?","มี rebound tenderness ไหม",["压痛"]],
+  ["松手","sōngshǒu","ปล่อยมือ","松手的时候更疼吗？","Sōngshǒu de shíhou gèng téng ma?","ตอนปล่อยมือเจ็บกว่าไหม"],
+  ["突然","tūrán","ทันที / กะทันหัน","我突然松手。","Wǒ tūrán sōngshǒu.","ผมปล่อยมือทันที"],
+  ["右下腹","yòu xiàfù","ท้องน้อยด้านขวา","右下腹疼。","Yòu xiàfù téng.","ปวดท้องน้อยขวา",["上腹部"]],
+  ["上腹部","shàng fùbù","ท้องส่วนบน / ลิ้นปี่","上腹部胀痛。","Shàng fùbù zhàngtòng.","ปวดแน่นบริเวณลิ้นปี่",["右下腹"]],
+  ["肝","gān","ตับ","我摸一下您的肝。","Wǒ mō yíxià nín de gān.","ขอคลำตับนะครับ",["脾"]],
+  ["脾","pí","ม้าม","脾没有肿大。","Pí méiyǒu zhǒngdà.","ม้ามไม่โต",["肝"]]],
+ tip:"<b>A不A？</b> (疼不疼？) ใช้ถามระหว่างกดได้ทันที ส่วน <b>那…呢？</b> = “แล้ว...ล่ะ” ใช้ตอนย้ายจุดตรวจ: 那这里呢？ คำที่ใช้บันทึกผลตรวจท้อง: 腹软 (ท้องนุ่ม) 无压痛 (ไม่มีกดเจ็บ) 肝脾未触及 (คลำตับม้ามไม่ได้)",
+ reading:{title:"阑尾炎的体征",sents:[
+  ["医生让病人平躺，两腿弯曲，肚子放松。","Yīshēng ràng bìngrén píngtǎng, liǎng tuǐ wānqū, dùzi fàngsōng.","แพทย์ให้คนไข้นอนหงาย งอเข่าทั้งสองข้าง และผ่อนคลายหน้าท้อง"],
+  ["他先从左下腹开始，慢慢按到右下腹。","Tā xiān cóng zuǒ xiàfù kāishǐ, mànmān àn dào yòu xiàfù.","เริ่มจากท้องน้อยซ้าย แล้วค่อยๆ กดไปถึงท้องน้อยขวา"],
+  ["按右下腹的时候，病人说很疼，这是压痛。","Àn yòu xiàfù de shíhou, bìngrén shuō hěn téng, zhè shì yātòng.","เมื่อกดท้องน้อยขวา คนไข้บอกว่าเจ็บมาก นี่คือกดเจ็บ"],
+  ["医生突然松手，病人疼得更厉害，这是反跳痛。","Yīshēng tūrán sōngshǒu, bìngrén téng de gèng lìhai, zhè shì fǎntiàotòng.","แพทย์ปล่อยมือทันที คนไข้เจ็บมากขึ้น นี่คือ rebound tenderness"],
+  ["有压痛和反跳痛，说明腹膜可能受到了刺激，需要请外科医生会诊。","Yǒu yātòng hé fǎntiàotòng, shuōmíng fùmó kěnéng shòudào le cìjī, xūyào qǐng wàikē yīshēng huìzhěn.","มีกดเจ็บและ rebound แสดงว่าเยื่อบุช่องท้องอาจถูกระคายเคือง ต้องปรึกษาศัลยแพทย์"]],
+  qs:[["医生从哪里开始按？","แพทย์เริ่มกดจากตรงไหน",["右下腹","左下腹","上腹部"],1],
+      ["突然松手以后更疼，叫什么？","ปล่อยมือทันทีแล้วเจ็บกว่า เรียกว่าอะไร",["压痛","反跳痛","胀痛"],1]]},
+ build:[["นอนหงาย งอเข่าทั้งสองข้าง",["请","平躺","两条腿","弯起来"]],
+        ["ผมกดตรงนี้ เจ็บไหม",["我","按","这里","疼不疼"]]],
+ write:{p:"ถามว่าเจ็บตรงไหนมากที่สุด แล้วบอกว่าจะเริ่มตรวจจากจุดที่ไม่เจ็บ",a:"哪里最疼？我先从不疼的地方开始检查。",apy:"Nǎlǐ zuì téng? Wǒ xiān cóng bù téng de dìfang kāishǐ jiǎnchá."}},
+
+{id:"l15",mod:2,num:"15",sec:"神经系统",tag:"肌力 · 感觉",title:"ตรวจระบบประสาท: ใบหน้า กำลัง ความรู้สึก",
+ hook:{when:"ห้องฉุกเฉิน · 07:50",story:"ชายจีนอายุ 66 ปี ตื่นมาแขนขวาอ่อนแรง พูดไม่ชัด ภรรยาพามาส่งห้องฉุกเฉิน Time is brain คุณต้องตรวจระบบประสาทให้เร็ว ทั้งให้ยิ้ม ยกแขน บีบมือ ยกขา และเช็กความรู้สึก",ask:"“บีบนิ้วผมแรงๆ” และ “ยกแขนสองข้างค้างไว้” ภาษาจีนพูดอย่างไร",goals:["ตรวจใบหน้า: ให้ยิ้ม ดูมุมปาก","ตรวจกำลัง: ยกแขน บีบมือ ยกขา ดันมือ","ตรวจความรู้สึก และการแตะนิ้ว-จมูก"]},
+ dialogue:[
+  ["D","您好，请看着我，笑一下。","Nín hǎo, qǐng kànzhe wǒ, xiào yíxià.","สวัสดีครับ มองผม แล้วยิ้มหน่อยครับ"],
+  ["P","这样吗？","Zhèyàng ma?","แบบนี้ไหม"],
+  ["D","嘴角有点歪。请把两只手抬起来，闭上眼睛，坚持十秒。","Zuǐjiǎo yǒudiǎn wāi. Qǐng bǎ liǎng zhī shǒu tái qǐlái, bìshang yǎnjing, jiānchí shí miǎo.","มุมปากเบี้ยวนิดหน่อย ยกแขนสองข้างขึ้น หลับตา ค้างไว้สิบวินาทีครับ"],
+  ["P","右手没力气。","Yòushǒu méi lìqi.","มือขวาไม่มีแรง"],
+  ["D","用力握紧我的手指，两只手一起。","Yònglì wòjǐn wǒ de shǒuzhǐ, liǎng zhī shǒu yìqǐ.","บีบนิ้วผมแรงๆ สองมือพร้อมกันครับ"],
+  ["D","现在抬起右腿，推我的手，用力！","Xiànzài tái qǐ yòutuǐ, tuī wǒ de shǒu, yònglì!","ตอนนี้ยกขาขวาขึ้น ดันมือผม แรงๆ ครับ"],
+  ["P","抬不起来。","Tái bu qǐlái.","ยกไม่ขึ้น"],
+  ["D","我碰一下，两边感觉一样吗？","Wǒ pèng yíxià, liǎngbiān gǎnjué yíyàng ma?","ผมแตะนะครับ สองข้างรู้สึกเท่ากันไหม"],
+  ["P","右边有点麻木。","Yòubian yǒudiǎn mámù.","ข้างขวาชาๆ"],
+  ["D","用左手的手指摸一下鼻子，再摸我的手指。","Yòng zuǒshǒu de shǒuzhǐ mō yíxià bízi, zài mō wǒ de shǒuzhǐ.","ใช้นิ้วมือซ้ายแตะจมูก แล้วแตะนิ้วผมครับ"],
+  ["D","好的。我们马上给您做头部CT。","Hǎo de. Wǒmen mǎshàng gěi nín zuò tóubù CT.","ดีครับ เราจะส่ง CT สมองให้ทันทีครับ"]],
+ vocab:[
+  ["笑","xiào","ยิ้ม / หัวเราะ","请笑一下。","Qǐng xiào yíxià.","ยิ้มหน่อยครับ"],
+  ["歪","wāi","เบี้ยว","嘴角歪了。","Zuǐjiǎo wāi le.","มุมปากเบี้ยว"],
+  ["抬","tái","ยก","请把手抬起来。","Qǐng bǎ shǒu tái qǐlái.","ยกมือขึ้นครับ",["推"]],
+  ["推","tuī","ดัน","用力推我的手。","Yònglì tuī wǒ de shǒu.","ดันมือผมแรงๆ",["抬","握紧"]],
+  ["握紧","wòjǐn","กำ / บีบแน่น","握紧我的手指。","Wòjǐn wǒ de shǒuzhǐ.","บีบนิ้วผมแน่นๆ",["推"]],
+  ["用力","yònglì","ออกแรง","再用力一点。","Zài yònglì yìdiǎn.","ออกแรงอีกนิดครับ"],
+  ["闭上","bìshang","หลับ (ตา) / ปิด","请闭上眼睛。","Qǐng bìshang yǎnjing.","หลับตาครับ"],
+  ["坚持","jiānchí","ค้างไว้ / อดทน","坚持十秒。","Jiānchí shí miǎo.","ค้างไว้สิบวินาที"],
+  ["力气","lìqi","แรง","右手没力气。","Yòushǒu méi lìqi.","มือขวาไม่มีแรง"],
+  ["感觉","gǎnjué","ความรู้สึก","两边感觉一样吗？","Liǎngbiān gǎnjué yíyàng ma?","สองข้างรู้สึกเท่ากันไหม"],
+  ["麻木","mámù","ชา","手脚麻木吗？","Shǒujiǎo mámù ma?","มือเท้าชาไหม"],
+  ["鼻子","bízi","จมูก","用手指摸鼻子。","Yòng shǒuzhǐ mō bízi.","ใช้นิ้วแตะจมูก"]],
+ tip:"<b>กริยา + 得/不 + 起来</b> บอกความสามารถ: 抬得起来 (ยกขึ้น) 抬不起来 (ยกไม่ขึ้น) คนไข้อ่อนแรงใช้ประโยคนี้บ่อย คำสั่งตรวจกำลังให้พูดสั้นและมีจังหวะ: 用力！再用力！好，放松。",
+ reading:{title:"时间就是大脑",sents:[
+  ["早上七点，王先生醒来发现右手右脚没力气，说话也不清楚。","Zǎoshang qī diǎn, Wáng xiānsheng xǐnglái fāxiàn yòushǒu yòujiǎo méi lìqi, shuōhuà yě bù qīngchu.","เจ็ดโมงเช้า คุณหวังตื่นมาพบว่ามือเท้าขวาไม่มีแรง พูดไม่ชัด"],
+  ["医生让他笑一下，发现右边嘴角歪了。","Yīshēng ràng tā xiào yíxià, fāxiàn yòubian zuǐjiǎo wāi le.","แพทย์ให้ยิ้ม พบว่ามุมปากขวาเบี้ยว"],
+  ["他闭上眼睛把两只手抬起来，右手很快就掉下来了。","Tā bìshang yǎnjing bǎ liǎng zhī shǒu tái qǐlái, yòushǒu hěn kuài jiù diào xiàlái le.","เมื่อหลับตายกแขนสองข้าง แขนขวาตกลงมาอย่างรวดเร็ว"],
+  ["他的右腿抬不起来，右边身体也有麻木的感觉。","Tā de yòutuǐ tái bu qǐlái, yòubian shēntǐ yě yǒu mámù de gǎnjué.","ขาขวายกไม่ขึ้น ร่างกายซีกขวาก็รู้สึกชา"],
+  ["医生马上启动卒中绿色通道，给他做了头部CT。","Yīshēng mǎshàng qǐdòng cùzhòng lǜsè tōngdào, gěi tā zuò le tóubù CT.","แพทย์เปิด stroke fast track ทันที และส่ง CT สมอง"]],
+  qs:[["王先生哪边没力气？","คุณหวังอ่อนแรงข้างไหน",["左边","右边","两边"],1],
+      ["医生启动了什么？","แพทย์เปิดระบบอะไร",["卒中绿色通道","手术室","住院手续"],0]]},
+ build:[["บีบนิ้วผมแรงๆ",["用力","握紧","我的","手指"]],
+        ["ยกแขนสองข้างขึ้น แล้วหลับตา",["请","把两只手","抬起来","闭上","眼睛"]]],
+ write:{p:"สั่งให้ยิ้ม ยกแขนสองข้างค้างไว้สิบวินาที และถามว่ามีอาการชาไหม",a:"请笑一下。请把两只手抬起来，坚持十秒。有没有麻木的感觉？",apy:"Qǐng xiào yíxià. Qǐng bǎ liǎng zhī shǒu tái qǐlái, jiānchí shí miǎo. Yǒu méiyǒu mámù de gǎnjué?"}},
+
+{id:"l16",mod:2,num:"16",sec:"综合体检",tag:"体检记录",title:"ตรวจร่างกายครบชุด + บันทึกผลตรวจ",review:true,
+ hook:{when:"OPD · ตรวจครบชุด",story:"คุณหวังจากบทที่ 3 (อายุ 62 ปี เหนื่อย หอบ เท้าบวม) กลับมาแล้ว คราวนี้คุณต้องตรวจร่างกายตั้งแต่ต้นจนจบเป็นภาษาจีน ตรวจขาบวม แล้วเขียนผลตรวจลงเวชระเบียน",ask:"จะบอกคนไข้ว่า “ตรวจเสร็จแล้ว ใส่เสื้อให้เรียบร้อยได้เลย” อย่างไร",goals:["ตรวจต่อเนื่อง: สัญญาณชีพ → หัวใจปอด → ท้อง → ขา","ตรวจบวมกดบุ๋มและบอกผล","ปิดการตรวจ และเขียนผลตรวจร่างกายภาษาจีน"]},
+ dialogue:[
+  ["D","王先生，今天我给您做个全面的检查，大概十分钟，可以吗？","Wáng xiānsheng, jīntiān wǒ gěi nín zuò ge quánmiàn de jiǎnchá, dàgài shí fēnzhōng, kěyǐ ma?","คุณหวังครับ วันนี้ผมขอตรวจร่างกายให้ครบ ประมาณสิบนาที ได้ไหมครับ"],
+  ["P","可以。","Kěyǐ.","ได้ครับ"],
+  ["D","血压一百四十五，九十。心率每分钟一百次，血氧百分之九十三，有点偏低。","Xuèyā yìbǎi sìshíwǔ, jiǔshí. Xīnlǜ měi fēnzhōng yìbǎi cì, xuèyǎng bǎi fēn zhī jiǔshísān, yǒudiǎn piāndī.","ความดัน 145/90 ชีพจร 100 ครั้งต่อนาที ออกซิเจน 93 เปอร์เซ็นต์ ค่อนข้างต่ำครับ"],
+  ["D","请坐起来，深呼吸……两边肺底都有湿啰音。","Qǐng zuò qǐlái, shēn hūxī…… liǎngbiān fèidǐ dōu yǒu shī luóyīn.","ลุกนั่งครับ หายใจลึกๆ... ฐานปอดทั้งสองข้างมีเสียง crackles"],
+  ["D","请平躺，肚子放松。我按的时候疼吗？","Qǐng píngtǎng, dùzi fàngsōng. Wǒ àn de shíhou téng ma?","นอนหงายครับ ผ่อนคลายหน้าท้อง ผมกดแล้วเจ็บไหมครับ"],
+  ["P","不疼，就是有点胀。","Bù téng, jiùshì yǒudiǎn zhàng.","ไม่เจ็บ แค่แน่นๆ ครับ"],
+  ["D","我按一下您的小腿……按下去有个坑，这是水肿。","Wǒ àn yíxià nín de xiǎotuǐ…… àn xiàqù yǒu ge kēng, zhè shì shuǐzhǒng.","ผมกดหน้าแข้งนะครับ... กดลงไปเป็นหลุม นี่คืออาการบวมน้ำครับ"],
+  ["P","严重吗？","Yánzhòng ma?","ร้ายแรงไหมครับ"],
+  ["D","需要进一步检查心脏。好了，检查结束了，您可以把衣服穿好。","Xūyào jìnyíbù jiǎnchá xīnzàng. Hǎo le, jiǎnchá jiéshù le, nín kěyǐ bǎ yīfu chuānhǎo.","ต้องตรวจหัวใจเพิ่มเติมครับ เอาล่ะ ตรวจเสร็จแล้ว ใส่เสื้อให้เรียบร้อยได้เลยครับ"],
+  ["P","谢谢医生。","Xièxie yīshēng.","ขอบคุณครับคุณหมอ"],
+  ["D","不客气，谢谢您的配合。","Bú kèqi, xièxie nín de pèihé.","ไม่เป็นไรครับ ขอบคุณที่ให้ความร่วมมือ"]],
+ vocab:[
+  ["全面","quánmiàn","ครบถ้วน / ทุกส่วน","做个全面的检查。","Zuò ge quánmiàn de jiǎnchá.","ตรวจให้ครบทุกส่วน"],
+  ["水肿","shuǐzhǒng","บวมน้ำ","双下肢水肿。","Shuāng xiàzhī shuǐzhǒng.","ขาสองข้างบวม"],
+  ["小腿","xiǎotuǐ","หน้าแข้ง / น่อง","我按一下您的小腿。","Wǒ àn yíxià nín de xiǎotuǐ.","ขอกดหน้าแข้งนะครับ"],
+  ["坑","kēng","หลุม (ภาษาพูด)","按下去有个坑。","Àn xiàqù yǒu ge kēng.","กดลงไปเป็นหลุม",["凹陷"]],
+  ["凹陷","āoxiàn","บุ๋ม (ศัพท์แพทย์)","这是凹陷性水肿。","Zhè shì āoxiànxìng shuǐzhǒng.","นี่คือบวมกดบุ๋ม",["坑"]],
+  ["湿啰音","shī luóyīn","เสียง crackles (wet)","两肺底有湿啰音。","Liǎng fèidǐ yǒu shī luóyīn.","ฐานปอดสองข้างมี crackles"],
+  ["神志清楚","shénzhì qīngchu","รู้สึกตัวดี","患者神志清楚。","Huànzhě shénzhì qīngchu.","ผู้ป่วยรู้สึกตัวดี"],
+  ["腹软","fù ruǎn","ท้องนุ่ม","腹软，无压痛。","Fù ruǎn, wú yātòng.","ท้องนุ่ม ไม่มีกดเจ็บ"],
+  ["未触及","wèi chùjí","คลำไม่ได้","肝脾未触及。","Gān pí wèi chùjí.","คลำตับม้ามไม่ได้",["未闻及"]],
+  ["未闻及","wèi wénjí","ฟังไม่พบ","未闻及杂音。","Wèi wénjí záyīn.","ฟังไม่พบเสียงฟู่",["未触及"]],
+  ["结束","jiéshù","สิ้นสุด / เสร็จ","检查结束了。","Jiǎnchá jiéshù le.","ตรวจเสร็จแล้ว"],
+  ["穿好","chuānhǎo","ใส่ให้เรียบร้อย","请把衣服穿好。","Qǐng bǎ yīfu chuānhǎo.","ใส่เสื้อให้เรียบร้อยครับ"]],
+ tip:"<b>ภาษาบันทึกผลตรวจร่างกาย (体格检查)</b> เป็นภาษาเขียนแบบย่อ: 神清 (รู้สึกตัวดี) 双肺呼吸音清 (เสียงหายใจปกติทั้งสองข้าง) 未闻及 (ฟังไม่พบ) 心律齐 (จังหวะสม่ำเสมอ) 腹软 (ท้องนุ่ม) 无压痛 (ไม่กดเจ็บ) 双下肢无水肿 (ขาสองข้างไม่บวม) คำว่า 未 คือรูปภาษาเขียนของ 没 ส่วนความดันในบันทึกอ่านด้วย 比 เช่น 145/90 = 一百四十五比九十",
+ reading:{title:"体格检查记录",sents:[
+  ["患者男，六十二岁，神志清楚。","Huànzhě nán, liùshí'èr suì, shénzhì qīngchu.","ผู้ป่วยชาย อายุ 62 ปี รู้สึกตัวดี"],
+  ["体温三十六度八，脉搏每分钟一百次，呼吸每分钟二十四次，血压一百四十五比九十毫米汞柱。","Tǐwēn sānshíliù dù bā, màibó měi fēnzhōng yìbǎi cì, hūxī měi fēnzhōng èrshísì cì, xuèyā yìbǎi sìshíwǔ bǐ jiǔshí háomǐ gǒngzhù.","T 36.8 °C, P 100 ครั้ง/นาที, RR 24 ครั้ง/นาที, BP 145/90 mmHg"],
+  ["双肺底可闻及湿啰音。","Shuāng fèidǐ kě wénjí shī luóyīn.","ฟังได้ยิน crackles ที่ฐานปอดทั้งสองข้าง"],
+  ["心律齐，各瓣膜听诊区未闻及杂音。","Xīnlǜ qí, gè bànmó tīngzhěnqū wèi wénjí záyīn.","จังหวะหัวใจสม่ำเสมอ ฟังไม่พบเสียงฟู่ทุกตำแหน่งลิ้นหัวใจ"],
+  ["腹软，无压痛及反跳痛，肝脾未触及。","Fù ruǎn, wú yātòng jí fǎntiàotòng, gān pí wèi chùjí.","ท้องนุ่ม ไม่มีกดเจ็บและ rebound คลำตับม้ามไม่ได้"],
+  ["双下肢凹陷性水肿。","Shuāng xiàzhī āoxiànxìng shuǐzhǒng.","ขาสองข้างบวมกดบุ๋ม"]],
+  qs:[["“未闻及杂音”是什么意思？","未闻及杂音 แปลว่าอะไร",["ได้ยินเสียงฟู่","ฟังไม่พบเสียงฟู่","ยังไม่ได้ฟัง"],1],
+      ["病人的腿怎么了？","ขาของคนไข้เป็นอย่างไร",["凹陷性水肿","正常","有压痛"],0],
+      ["哪里可以听到湿啰音？","ได้ยิน crackles ที่ไหน",["双肺底","心脏","腹部"],0]]},
+ build:[["ตรวจเสร็จแล้ว ใส่เสื้อให้เรียบร้อยได้เลยครับ",["检查","结束了","您可以","把衣服","穿好"]],
+        ["กดลงไปเป็นหลุม นี่คือบวมน้ำ",["按下去","有个坑","这是","水肿"]]],
+ write:{p:"เขียนผลตรวจท้องและขาแบบเวชระเบียน: ท้องนุ่ม ไม่มีกดเจ็บ คลำตับม้ามไม่ได้ ขาสองข้างไม่บวม",a:"腹软，无压痛，肝脾未触及，双下肢无水肿。",apy:"Fù ruǎn, wú yātòng, gān pí wèi chùjí, shuāng xiàzhī wú shuǐzhǒng."}}
+
+];
+
+LESSONS.forEach(l=>{if(!l.mod)l.mod=1});
+const MODULES = [
+ {mod:1,han:"问诊",th:"โมดูล 1 · การซักประวัติ"},
+ {mod:2,han:"体格检查",th:"โมดูล 2 · การตรวจร่างกาย"}
+];
+const FUTURE = [
+ {han:"诊断与解释",th:"โมดูล 3 · วินิจฉัยและอธิบายผล",d:"บอกผลตรวจ อธิบายโรค แผนการรักษา สั่งยา นัดติดตาม"},
+ {han:"医患沟通",th:"โมดูล 4 · การสื่อสารกับผู้ป่วย",d:"ปลอบคนไข้ที่กังวล ขอความยินยอม แจ้งข่าวร้าย"}
+];
+
+const STEPS = [["hook","เปิดเคส"],["scene","สถานการณ์"],["vocab","คำศัพท์"],["drill","ฝึกจำ"],["read","บทอ่าน"],["write","แต่งประโยค"]];
+
+/* ================== STATE ================== */
+const KEY="mor-phut-jeen-v1";
+let progress={};
+try{progress=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){progress={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(progress))}catch(e){}}
+function lp(id){return progress[id]||(progress[id]={done:[]})}
+function markDone(id,step){const p=lp(id);if(!p.done.includes(step)){p.done.push(step);save()}}
+function isComplete(id){return STEPS.every(s=>lp(id).done.includes(s[0]))}
+
+const S={view:"home",lesson:null,step:"hook",showPy:true,showTh:true,slow:false};
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const W=v=>({zh:v[0],py:v[1],th:v[2],ex:v[3],exPy:v[4],exTh:v[5],no:v[6]||[]});
+const SPK='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+
+/* ================== SPEECH ================== */
+const TTS = "speechSynthesis" in window;
+let zhVoice=null;
+function pickVoice(){
+  if(!TTS)return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang)||/cmn/i.test(v.lang));
+  zhVoice=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>!/HK|TW/i.test(v.lang))||vs[0]||null;
+}
+if(TTS){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(S.view==="home")render()}}
+let speakToken=0;
+function speak(text,opt={}){
+  return new Promise(res=>{
+    if(!TTS){res();return}
+    const u=new SpeechSynthesisUtterance(text.replace(/[“”]/g,""));
+    u.lang="zh-CN"; if(zhVoice)u.voice=zhVoice;
+    u.rate=(opt.rate||(S.slow?.65:.9)); u.pitch=opt.pitch||1;
+    u.onend=res; u.onerror=res;
+    speechSynthesis.speak(u);
+  });
+}
+function stopSpeak(){speakToken++;if(TTS)speechSynthesis.cancel();document.querySelectorAll(".playing").forEach(e=>e.classList.remove("playing"))}
+async function playSeq(nodes,getText,getPitch){
+  stopSpeak();const t=++speakToken;
+  for(const n of nodes){
+    if(t!==speakToken)return;
+    n.classList.add("playing");n.scrollIntoView({block:"nearest",behavior:"smooth"});
+    await speak(getText(n),{pitch:getPitch?getPitch(n):1});
+    n.classList.remove("playing");
+    if(t!==speakToken)return;
+    await new Promise(r=>setTimeout(r,350));
+  }
+}
+
+/* ================== HOME ================== */
+function renderHome(){
+  const done=LESSONS.filter(l=>isComplete(l.id)).length;
+  const rowsFor=list=>list.map(l=>{
+    const p=lp(l.id),c=isComplete(l.id);
+    const right=c?'<span class="seal" aria-label="เรียนจบแล้ว">已<br>学</span>':`<span class="stat">${p.done.length}/6</span>`;
+    return `<button class="lrow" data-open="${l.id}">
+      <span class="num">病例 ${l.num}</span>
+      <span style="min-width:0"><span class="sec">${l.sec}</span> <span class="tag">${l.tag}</span><span class="t" style="display:block">${esc(l.title)}</span></span>
+      ${right}</button>`}).join("");
+  app.innerHTML=`
+  <header class="mast">
+    <div>
+      <div class="eyebrow">Medical Mandarin · HSK 4 · อายุรกรรม OPD</div>
+      <h1>医生说中文</h1>
+      <div class="th">หมอพูดจีน: ซักประวัติ ตรวจร่างกาย วินิจฉัย</div>
+      <p>วันละ 15–20 นาที หนึ่งบทเท่ากับหนึ่งหัวข้อในเวชระเบียน เปิดเคส ฟังบทสนทนา จำคำศัพท์จนครบ อ่านเคสจริง แล้วลองแต่งประโยคเอง</p>
+      ${TTS&&!zhVoice?'<div class="voice-note">เบราว์เซอร์นี้ยังไม่พบเสียงภาษาจีน ปุ่มฟังเสียงอาจเงียบ ลองเปิดใน Chrome / Safari หรือเพิ่มเสียง “Chinese (China)” ในการตั้งค่าระบบ</div>':""}
+      ${!TTS?'<div class="voice-note">เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง ใช้ได้ทุกฟีเจอร์ยกเว้นปุ่มฟัง</div>':""}
+    </div>
+    <div class="meter"><b>${done}/${LESSONS.length}</b>บทที่เรียนจบ</div>
+  </header>
+  ${MODULES.map(m=>{const list=LESSONS.filter(l=>l.mod===m.mod);const dn=list.filter(l=>isComplete(l.id)).length;return `<section class="module">
+    <div class="module-head"><span class="han">${m.han}</span><h2>${m.th}</h2><span class="tag">${list.length} บท · จบแล้ว ${dn}</span></div>
+    <div class="lessons">${rowsFor(list)}</div>
+  </section>`}).join("")}
+  <section class="module">
+    <div class="module-head"><h2>บทต่อไปในหลักสูตร</h2><span class="tag">กำลังเตรียม</span></div>
+    <div class="future">${FUTURE.map(f=>`<div><span class="han">${f.han}</span><b style="display:block;font-size:14px">${f.th}</b><small>${f.d}</small></div>`).join("")}</div>
+  </section>`;
+  app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openLesson(b.dataset.open));
+}
+
+function openLesson(id){
+  const p=lp(id);
+  S.view="lesson";S.lesson=LESSONS.find(l=>l.id===id);
+  const firstUndone=STEPS.find(s=>!p.done.includes(s[0]));
+  S.step=firstUndone?firstUndone[0]:"hook";
+  drill=null; render(); window.scrollTo(0,0);
+}
+
+/* ================== LESSON SHELL ================== */
+function renderLesson(){
+  const L=S.lesson,p=lp(L.id);
+  const tabs=STEPS.map((s,i)=>`<button class="step ${S.step===s[0]?"on":""} ${p.done.includes(s[0])?"done":""}" data-step="${s[0]}"><span class="n">${i+1}</span>${s[1]}</button>`).join("");
+  app.innerHTML=`
+  <div class="topbar">
+    <div class="topline"><button class="back" id="back">← บทเรียน</button>
+      <div class="ttl"><span class="han">${L.sec}</span><span>病例 ${L.num} · ${esc(L.title)}</span></div></div>
+    <nav class="steps" aria-label="ขั้นตอนบทเรียน">${tabs}</nav>
+  </div>
+  <section class="panel" id="panel"></section>`;
+  document.getElementById("back").onclick=()=>{stopSpeak();S.view="home";render();window.scrollTo(0,0)};
+  app.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>go(b.dataset.step));
+  const panel=document.getElementById("panel");
+  ({hook:pHook,scene:pScene,vocab:pVocab,drill:pDrill,read:pRead,write:pWrite})[S.step](panel,L);
+  const on=app.querySelector(".step.on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
+}
+function go(step){stopSpeak();S.step=step;render();window.scrollTo(0,0)}
+function nextBar(L,cur,label){
+  const i=STEPS.findIndex(s=>s[0]===cur);const nx=STEPS[i+1];
+  return `<div class="nextbar">${i>0?`<button class="btn ghost" data-go="${STEPS[i-1][0]}">← ${STEPS[i-1][1]}</button>`:"<span></span>"}
+  <button class="btn" data-next="${cur}">${label||(nx?`ต่อไป: ${nx[1]} →`:"จบบทเรียน ✓")}</button></div>`;
+}
+function wireNext(panel,L){
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  panel.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>{
+    markDone(L.id,b.dataset.next);
+    const i=STEPS.findIndex(s=>s[0]===b.dataset.next);
+    if(STEPS[i+1])go(STEPS[i+1][0]);else finishLesson(L);
+  });
+}
+function finishLesson(L){
+  stopSpeak();
+  const idx=LESSONS.indexOf(L),nx=LESSONS[idx+1];
+  const panel=document.getElementById("panel");
+  app.querySelectorAll(".step").forEach(e=>e.classList.remove("on"));
+  panel.innerHTML=`<div class="done-card">
+    ${isComplete(L.id)?'<div class="seal big stamp-in">已学</div>':""}
+    <h2>${isComplete(L.id)?"จบบท "+L.sec+" แล้ว":"ยังเหลือบางขั้นตอนในบทนี้"}</h2>
+    <p class="lead">${isComplete(L.id)?"คำศัพท์บทนี้จะกลับมาอีกครั้งในบททบทวนท้ายโมดูล":"กลับไปทำขั้นตอนที่ยังไม่มีเครื่องหมาย ✓ เพื่อปิดบท"}</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost" id="toHome">กลับหน้าบทเรียน</button>
+      ${nx?`<button class="btn seal-btn" id="toNext">บทต่อไป: ${nx.sec} →</button>`:""}
+    </div></div>`;
+  document.getElementById("toHome").onclick=()=>{S.view="home";render();window.scrollTo(0,0)};
+  if(nx)document.getElementById("toNext").onclick=()=>openLesson(nx.id);
+}
+
+/* ---------- 1 hook ---------- */
+function pHook(panel,L){
+  const h=L.hook;
+  panel.innerHTML=`
+  <div class="slip">
+    <div class="when">${esc(h.when)}</div>
+    <p class="story">${esc(h.story)}</p>
+    <div class="ask"><b>ลองคิดก่อน</b>${esc(h.ask)}</div>
+    <ul class="goals">${h.goals.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>
+  </div>
+  <p class="small" style="margin-top:12px">เป้าหมายของบทนี้: ทำทั้ง 3 ข้อด้านบนเป็นภาษาจีนได้ด้วยตัวเอง</p>
+  ${nextBar(L,"hook","เข้าห้องตรวจ →")}`;
+  wireNext(panel,L);
+}
+
+/* ---------- 2 scene ---------- */
+function toggles(){
+  return `<span class="toggle"><button id="tPy" class="${S.showPy?"on":""}">พินอิน</button><button id="tTh" class="${S.showTh?"on":""}">คำแปล</button></span>
+  <span class="toggle"><button id="tSp" class="${!S.slow?"on":""}">ปกติ</button><button id="tSl" class="${S.slow?"on":""}">ช้า</button></span>`;
+}
+function wireToggles(panel,box){
+  const apply=()=>{box.classList.toggle("hide-py",!S.showPy);box.classList.toggle("hide-th",!S.showTh)};
+  apply();
+  panel.querySelector("#tPy").onclick=e=>{S.showPy=!S.showPy;e.target.classList.toggle("on",S.showPy);apply()};
+  panel.querySelector("#tTh").onclick=e=>{S.showTh=!S.showTh;e.target.classList.toggle("on",S.showTh);apply()};
+  panel.querySelector("#tSp").onclick=()=>{S.slow=false;panel.querySelector("#tSp").classList.add("on");panel.querySelector("#tSl").classList.remove("on")};
+  panel.querySelector("#tSl").onclick=()=>{S.slow=true;panel.querySelector("#tSl").classList.add("on");panel.querySelector("#tSp").classList.remove("on")};
+}
+function pScene(panel,L){
+  panel.innerHTML=`
+  <h2>ในห้องตรวจ</h2>
+  <p class="lead">กดฟังทั้งบท หรือแตะทีละประโยค ฟังรอบแรกแบบปิดคำแปล แล้วค่อยเปิดดู</p>
+  <div class="player"><button class="btn seal-btn" id="playAll">${SPK} ฟังทั้งบทสนทนา</button><button class="btn ghost" id="stop">หยุด</button>${toggles()}</div>
+  <div class="dlg" id="dlg">${L.dialogue.map((d,i)=>`
+    <div class="line ${d[0]}"><span class="who">${d[0]==="D"?"医":"病"}</span>
+      <button class="bubble" data-i="${i}" data-who="${d[0]}"><span class="zh">${esc(d[1])}</span><span class="py">${esc(d[2])}</span><span class="th th-tr">${esc(d[3])}</span></button></div>`).join("")}</div>
+  <p class="small" style="margin-top:10px">医 = หมอ (คุณ) · 病 = คนไข้ · เสียงคนไข้ใช้ระดับเสียงต่างจากหมอเพื่อให้แยกได้</p>
+  ${nextBar(L,"scene")}`;
+  const box=panel.querySelector("#dlg");wireToggles(panel,box);
+  const bubbles=[...box.querySelectorAll(".bubble")];
+  const txt=n=>L.dialogue[+n.dataset.i][1], pitch=n=>n.dataset.who==="P"?1.35:.95;
+  bubbles.forEach(b=>b.onclick=()=>playSeq([b],txt,pitch));
+  panel.querySelector("#playAll").onclick=()=>playSeq(bubbles,txt,pitch);
+  panel.querySelector("#stop").onclick=stopSpeak;
+  wireNext(panel,L);
+}
+
+/* ---------- 3 vocab ---------- */
+function pVocab(panel,L){
+  const vs=L.vocab.map(W);
+  panel.innerHTML=`
+  <h2>คำศัพท์ ${vs.length} คำ</h2>
+  <p class="lead">แตะ ${SPK} เพื่อฟังคำและตัวอย่างประโยค อ่านผ่านหนึ่งรอบแล้วไปฝึกจำ ระบบจะถามซ้ำจนจำได้ครบ</p>
+  <div class="vlist">${vs.map((w,i)=>`
+    <div class="vrow">
+      <div class="w"><button class="spk" data-say="${esc(w.zh)}" aria-label="ฟัง ${esc(w.zh)}">${SPK}</button><div><span class="zh">${esc(w.zh)}</span><div class="py">${esc(w.py)}</div></div></div>
+      <div class="mean">${esc(w.th)}</div>
+      <div class="ex"><button class="spk" style="float:left;margin-right:8px" data-say="${esc(w.ex)}" aria-label="ฟังตัวอย่าง">${SPK}</button><span class="zh">${esc(w.ex)}</span><small>${esc(w.exPy)}</small><small>${esc(w.exTh)}</small></div>
+    </div>`).join("")}</div>
+  <div class="tip">${L.tip}</div>
+  ${nextBar(L,"vocab","เริ่มฝึกจำ →")}`;
+  panel.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{stopSpeak();speak(b.dataset.say)});
+  wireNext(panel,L);
+}
+
+/* ---------- 4 drill (Duolingo-style) ---------- */
+let drill=null;
+function allWords(){return LESSONS.flatMap(l=>l.vocab.map(W))}
+function buildDrill(L){
+  let words=L.vocab.map(W);
+  if(L.review){
+    const others=shuffle(LESSONS.filter(l=>l!==L&&l.mod===L.mod).flatMap(l=>l.vocab.map(v=>Object.assign(W(v),{from:l.id})))).slice(0,9);
+    words=words.concat(others);
+  }
+  const qs=[];
+  words.forEach((w,i)=>{
+    const recog=TTS&&zhVoice&&Math.random()<.45?"listen":"zh2th";
+    const prod=Math.random()<.5?"th2zh":"blank";
+    qs.push({w,type:recog,id:i+"a"});
+    qs.push({w,type:prod,id:i+"b"});
+  });
+  // spread: recognition first half-ish, production later
+  const a=shuffle(qs.filter(q=>q.id.endsWith("a"))), b=shuffle(qs.filter(q=>q.id.endsWith("b")));
+  const queue=[];const half=Math.ceil(a.length/2);
+  queue.push(...a.slice(0,half));
+  const rest=shuffle(a.slice(half).concat(b.slice(0,half)));queue.push(...rest,...b.slice(half));
+  return {L,words,queue,total:qs.length,cleared:new Set(),wrong:{},answered:false,cur:null};
+}
+function distractors(q,pool){
+  const w=q.w,key=q.type==="zh2th"?"th":"zh";
+  const cands=shuffle(pool.filter(x=>x.zh!==w.zh&&x[key]!==w[key]&&!w.no.includes(x.zh)&&!(x.no||[]).includes(w.zh)));
+  const out=[];for(const c of cands){if(!out.some(o=>o[key]===c[key]))out.push(c);if(out.length===3)break}
+  return shuffle(out.concat([w]));
+}
+function pDrill(panel,L){
+  if(!drill||drill.L!==L)drill=buildDrill(L);
+  const d=drill;
+  if(d.cur&&d.cur.done)d.cur=null;
+  if(!d.queue.length)return drillDone(panel,L);
+  const q=d.cur||(d.cur=d.queue[0]);
+  if(!q.opts){const pool=d.words.length>=6?d.words:d.words.concat(allWords());q.opts=distractors(q,pool)}
+  const pct=Math.round(d.cleared.size/d.total*100);
+  let prompt="",sub="",typeLabel="";
+  const w=q.w;
+  if(q.type==="zh2th"){typeLabel="จีน → ไทย · คำนี้แปลว่าอะไร";prompt=`<div class="qprompt zh">${esc(w.zh)}</div>`;sub=`<div class="qsub">${esc(w.py)}</div>`}
+  if(q.type==="listen"){typeLabel="ฟังแล้วเลือกคำที่ได้ยิน";prompt=`<button class="bigspk" id="qsay" aria-label="ฟังอีกครั้ง">${SPK.replace('class="ic"','class="ic" style="width:34px;height:34px"')}</button>`;sub=`<div class="qsub">แตะลำโพงเพื่อฟังซ้ำ</div>`}
+  if(q.type==="th2zh"){typeLabel="ไทย → จีน · เลือกคำภาษาจีน";prompt=`<div class="qprompt">${esc(w.th)}</div>`}
+  if(q.type==="blank"){typeLabel="เติมคำในช่องว่าง";const parts=w.ex.split(w.zh);prompt=`<div class="qprompt zh" style="font-size:24px">${parts.map(esc).join('<span class="blank"></span>')}</div>`;sub=`<div class="qsub">${esc(w.exTh)}</div>`}
+  const showZh=q.type!=="zh2th";
+  panel.innerHTML=`
+  <div class="dbar"><button class="back" id="quit" aria-label="กลับไปคำศัพท์">✕</button><div class="track"><i style="width:${pct}%"></i></div><span class="dcount">${d.cleared.size}/${d.total}</span></div>
+  <div class="qcard">
+    <div class="qtype">${typeLabel}</div>${prompt}${sub}
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-o="${i}">${showZh?`<span class="zh">${esc(o.zh)}</span>${q.type==="listen"?"":`<div class="py">${esc(o.py)}</div>`}`:esc(o.th)}</button>`).join("")}</div>
+    <div id="fb"></div>
+  </div>
+  <p class="small" style="margin-top:10px">ตอบผิด ข้อนั้นจะวนกลับมาอีกจนกว่าจะตอบถูก</p>`;
+  panel.querySelector("#quit").onclick=()=>go("vocab");
+  if(q.type==="listen"){const s=()=>{stopSpeak();speak(w.zh)};panel.querySelector("#qsay").onclick=s;setTimeout(s,250)}
+  panel.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(panel,L,+b.dataset.o));
+}
+function answer(panel,L,i){
+  const d=drill,q=d.cur;if(q.done)return;q.done=true;
+  const ok=q.opts[i].zh===q.w.zh;
+  const btns=panel.querySelectorAll("[data-o]");
+  btns.forEach((b,j)=>{b.disabled=true;if(q.opts[j].zh===q.w.zh)b.classList.add("ok");else if(j===i)b.classList.add("bad")});
+  d.queue.shift();
+  if(ok){d.cleared.add(q.id)}
+  else{d.wrong[q.w.zh]=(d.wrong[q.w.zh]||0)+1;
+    const again={w:q.w,type:q.type,id:q.id};
+    d.queue.splice(Math.min(d.queue.length,3),0,again)}
+  const w=q.w;
+  panel.querySelector("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><div class="msg"><b>${ok?["ถูกต้อง!","เยี่ยม","ใช่เลย","แม่นมาก"][Math.floor(Math.random()*4)]:"ยังไม่ใช่ เดี๋ยวจะถามอีกครั้ง"}</b>
+    <span><span class="zh">${esc(w.zh)}</span> ${esc(w.py)} · ${esc(w.th)}</span></div><button class="btn ${ok?"":"seal-btn"}" id="cont">ต่อไป</button></div>`;
+  speak(w.zh);
+  const c=panel.querySelector("#cont");c.focus();
+  c.onclick=()=>{d.cur=null;stopSpeak();pDrill(panel,L)};
+  panel.querySelector(".track i").style.width=Math.round(d.cleared.size/d.total*100)+"%";
+  panel.querySelector(".dcount").textContent=d.cleared.size+"/"+d.total;
+}
+function drillDone(panel,L){
+  markDone(L.id,"drill");
+  const weak=Object.entries(drill.wrong).sort((a,b)=>b[1]-a[1]);
+  const p=lp(L.id);p.lastWrong=weak.length;save();
+  app.querySelectorAll(".step").forEach(b=>{if(b.dataset.step==="drill")b.classList.add("done")});
+  panel.innerHTML=`<div class="done-card">
+    <div class="seal big stamp-in">记住</div>
+    <h2>จำได้ครบ ${drill.total} ข้อ</h2>
+    <p class="lead">${weak.length?"คำที่ตอบผิดระหว่างทาง ทบทวนอีกรอบก่อนนอน:":"ไม่ผิดเลยสักข้อ"}</p>
+    ${weak.length?`<div class="weak">${weak.map(([z,n])=>`<span class="zh">${esc(z)} <small class="py">×${n}</small></span>`).join("")}</div>`:""}
+    <div class="row" style="justify-content:center;margin-top:20px">
+      <button class="btn ghost" id="again">ฝึกอีกรอบ</button>
+      <button class="btn" id="nx">ต่อไป: บทอ่าน →</button></div></div>`;
+  panel.querySelector("#again").onclick=()=>{drill=buildDrill(L);pDrill(panel,L)};
+  panel.querySelector("#nx").onclick=()=>go("read");
+}
+
+/* ---------- 5 reading ---------- */
+function pRead(panel,L){
+  const R=L.reading;
+  panel.innerHTML=`
+  <h2>อ่านเคสจริง</h2>
+  <p class="lead">ลองอ่านแบบปิดพินอินและคำแปลก่อน แตะประโยคเพื่อฟัง แล้วตอบคำถามท้ายเรื่อง</p>
+  <div class="player"><button class="btn seal-btn" id="playAll">${SPK} ฟังทั้งเรื่อง</button><button class="btn ghost" id="stop">หยุด</button>${toggles()}</div>
+  <article class="article" id="art"><h3>${esc(R.title)}</h3>
+    ${R.sents.map((s,i)=>`<button class="sent" data-i="${i}"><span class="zh">${esc(s[0])}</span><span class="py">${esc(s[1])}</span><span class="th-tr">${esc(s[2])}</span></button>`).join("")}
+  </article>
+  <div class="cq"><h3>คำถามท้ายเรื่อง</h3>
+    ${R.qs.map((q,qi)=>`<div class="cqitem" data-q="${qi}"><div class="q"><span class="zh">${esc(q[0])}</span> <span class="small">${esc(q[1])}</span></div>
+      <div class="opts" style="margin-top:8px">${q[2].map((o,oi)=>`<button class="opt" data-oi="${oi}"><span class="zh" style="font-size:17px">${esc(o)}</span></button>`).join("")}</div></div>`).join("")}
+  </div>
+  ${nextBar(L,"read")}`;
+  const art=panel.querySelector("#art");
+  wireToggles(panel,art);
+  const sents=[...art.querySelectorAll(".sent")];
+  const txt=n=>R.sents[+n.dataset.i][0];
+  sents.forEach(s=>s.onclick=()=>playSeq([s],txt));
+  panel.querySelector("#playAll").onclick=()=>playSeq(sents,txt);
+  panel.querySelector("#stop").onclick=stopSpeak;
+  panel.querySelectorAll(".cqitem").forEach(item=>{
+    const q=R.qs[+item.dataset.q];
+    item.querySelectorAll("[data-oi]").forEach(b=>b.onclick=()=>{
+      const ok=+b.dataset.oi===q[3];
+      item.querySelectorAll("[data-oi]").forEach(x=>x.classList.remove("ok","bad"));
+      b.classList.add(ok?"ok":"bad");
+      if(ok)item.querySelectorAll("[data-oi]").forEach(x=>x.disabled=true);
+    });
+  });
+  wireNext(panel,L);
+}
+
+/* ---------- 6 write ---------- */
+const norm=s=>s.replace(/[，。？！、：；,.?!:;\s“”]/g,"");
+function pWrite(panel,L){
+  panel.innerHTML=`
+  <h2>แต่งประโยค</h2>
+  <p class="lead">เรียงคำให้เป็นประโยคที่หมอใช้จริง แล้วลองเขียนเองโดยไม่มีตัวช่วย</p>
+  ${L.build.map((b,bi)=>`<div class="build" data-b="${bi}">
+    <div class="p">${esc(b[0])}</div>
+    <div class="slot" aria-label="คำตอบ"></div>
+    <div class="pool">${shuffle(b[1].map((t,ti)=>({t,ti}))).map(x=>`<button class="tile" data-t="${x.ti}">${esc(x.t)}</button>`).join("")}</div>
+    <div class="row"><button class="btn ghost" data-act="clear">ล้าง</button><button class="btn" data-act="check">ตรวจคำตอบ</button></div>
+    <div class="bres"></div></div>`).join("")}
+  <div class="build">
+    <div class="eyebrow" style="margin-bottom:4px">เขียนเอง</div>
+    <div class="p">${esc(L.write.p)}</div>
+    <textarea id="free-${L.id}" placeholder="พิมพ์ภาษาจีนที่นี่…" style="margin-top:10px"></textarea>
+    <div class="row"><button class="btn ghost" id="copy">คัดลอกไปให้อาจารย์ตรวจ</button><button class="btn" id="reveal">ดูตัวอย่างคำตอบ</button><span class="small" id="copied"></span></div>
+    <div class="model" id="model" hidden><span class="zh">${esc(L.write.a)}</span><div class="py">${esc(L.write.apy)}</div>
+      <button class="spk" style="margin-top:6px" id="sayModel" aria-label="ฟังตัวอย่าง">${SPK}</button></div>
+  </div>
+  <p class="small">คำตอบของคุณไม่จำเป็นต้องตรงกับตัวอย่าง กดคัดลอกแล้ววางในแชทกับอาจารย์ เพื่อให้ช่วยตรวจไวยากรณ์และความเป็นธรรมชาติ</p>
+  ${nextBar(L,"write")}`;
+  panel.querySelectorAll(".build[data-b]").forEach(box=>{
+    const b=L.build[+box.dataset.b],slot=box.querySelector(".slot"),res=box.querySelector(".bres");
+    box.querySelectorAll(".pool .tile").forEach(t=>t.onclick=()=>{
+      if(t.classList.contains("used"))return;t.classList.add("used");
+      const c=document.createElement("button");c.className="tile";c.textContent=t.textContent;c.dataset.t=t.dataset.t;
+      c.onclick=()=>{c.remove();t.classList.remove("used");res.textContent=""};slot.appendChild(c);speak(t.textContent,{rate:1});
+    });
+    box.querySelector('[data-act="clear"]').onclick=()=>{slot.innerHTML="";box.querySelectorAll(".pool .tile").forEach(t=>t.classList.remove("used"));res.textContent=""};
+    box.querySelector('[data-act="check"]').onclick=()=>{
+      const got=[...slot.children].map(c=>c.textContent).join(""),want=b[1].join("");
+      if(!got){res.className="bres bad";res.textContent="แตะคำด้านล่างเพื่อเรียงประโยคก่อน";return}
+      if(norm(got)===norm(want)){res.className="bres ok";res.innerHTML=`ถูกต้อง · <span class="zh">${esc(want)}</span>`;speak(want)}
+      else{res.className="bres bad";res.textContent="ลำดับยังไม่ถูก ลองสลับใหม่อีกครั้ง"}
+    };
+  });
+  const ta=panel.querySelector("textarea");
+  panel.querySelector("#reveal").onclick=()=>{panel.querySelector("#model").hidden=false};
+  panel.querySelector("#sayModel").onclick=()=>{stopSpeak();speak(L.write.a)};
+  panel.querySelector("#copy").onclick=()=>{
+    const t=`ช่วยตรวจประโยคนี้ให้หน่อยครับ (บท ${L.sec}: ${L.write.p})\n${ta.value.trim()||"(ยังไม่ได้เขียน)"}`;
+    const msg=panel.querySelector("#copied");
+    const fallback=()=>{ta.focus();ta.select();msg.textContent="กด Ctrl/⌘+C เพื่อคัดลอกข้อความที่เลือก"};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{msg.textContent="คัดลอกแล้ว วางในแชทได้เลย"},fallback)}else fallback();
+  };
+  wireNext(panel,L);
+}
+
+/* ================== BOOT ================== */
+function render(){if(S.view==="home")renderHome();else renderLesson()}
+render();
+</script>
+
+</body></html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>พม่าในห้องตรวจ</title>
+<meta name="claude:search" content="เว็บแอปสอนภาษาพม่าพื้นฐานสำหรับแพทย์ไทย Burmese phrasebook for a Thai outpatient clinic: tap a body map to build questions, search OPD phrases with Thai readings, show large cards to patients, study basic grammar, sounds and numbers, and take quizzes. Magenta and turquoise with a woven wave pattern.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Padauk:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f0a14);--ink:light-dark(#2a0b18,#fbe9f0);--soft:light-dark(#fce4ed,#3a1424);--main:#a80f4c;--read:light-dark(#a80f4c,#ff9dc0);--mute:light-dark(#6d4555,#d3a9b9);--line:light-dark(#efc3d3,#5c2a3e);--teal:light-dark(#00737a,#5fd6d6);--on:light-dark(#fff,#08282a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
+[lang=my]{font-family:Padauk,"Noto Sans Myanmar","Myanmar Text",sans-serif;line-height:1.75}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 14px}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:600}
+.cmp{color:var(--teal);min-height:44px;display:inline-flex;align-items:center;padding:0 6px;font-size:14px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1,h2,h3,p{margin:0}h2{font-size:28px;line-height:1.25}h3{font-size:19px;line-height:1.4}
+.wrap{max-width:1160px;margin:auto;padding:0 16px}.row{display:flex;flex-wrap:wrap;gap:8px}.r{color:var(--read);font-weight:600}.m{color:var(--mute);font-size:14px}
+section[hidden]{display:none}main section{padding-block:28px 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<script src="../shell.js" data-color="#6f0a32"></script>
+<style>
+header{background:var(--main);color:#fff}header .wrap{padding-block:18px 10px}h1{font-size:34px;line-height:1.15}
+.wave{display:block;width:100%;height:22px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;border:0;border-radius:0;padding:10px 12px;border-bottom:4px solid transparent}nav button[aria-pressed=true]{background:none;color:var(--read);border-color:var(--main)}
+</style>
+<header><div class="wrap"><h1>พม่าในห้องตรวจ</h1><p>ไวยากรณ์พื้นฐานและประโยคที่ใช้ตรวจคนไข้ OPD</p></div>
+<svg class="wave" aria-hidden="true"><defs><pattern id="w" width="44" height="22" patternUnits="userSpaceOnUse"><path d="M0 16Q11 -4 22 10T44 16" fill="none" stroke="#5fd6d6" stroke-width="3"/><path d="M0 22Q11 2 22 16T44 22" fill="none" stroke="#ffb3cf" stroke-width="3"/></pattern></defs><rect width="100%" height="22" fill="url(#w)"/></svg></header>
+<nav aria-label="บทเรียน"><div class="wrap" id="nav"></div></nav>
+<main class="wrap">
+
+<style>
+.build{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start}
+#body{width:100%;max-height:540px;background:var(--soft);border-radius:8px}#body .skin{fill:light-dark(#f2b7a0,#c98a74)}#body .cloth{fill:var(--main)}#body .sh{fill:#5fd6d6}
+#body g[data-p]{cursor:pointer}#body g[data-p] .d{fill:#fff;stroke:#00737a;stroke-width:3}#body g.on .d{fill:#00737a;stroke:#fff}
+.out{border-block:1px solid var(--line);padding-block:14px;margin-block:18px}.out .big{font-size:38px;font-weight:700}.lab{font-weight:600;margin:14px 0 6px}
+.parts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+@media(max-width:620px){.build{grid-template-columns:minmax(0,1fr);gap:16px}#body{max-height:330px}.out .big{font-size:31px}}
+</style>
+<section id="s-ask"><div class="build">
+<svg id="body" viewBox="0 0 300 520" role="group" aria-label="แผนที่ร่างกาย แตะจุดเพื่อเลือกอวัยวะ">
+<path class="skin" d="M136 88h28v34h-28zM104 130L78 190 62 282a11 11 0 0 0 22 6l22-90zM196 130L222 190 238 282a11 11 0 0 1-22 6l-22-90zM113 370h31l-4 118h-24zM156 370h31l-3 118h-24zM114 484h27v14h-37zM159 484h27l10 14h-37z"/>
+<ellipse class="skin" cx="150" cy="58" rx="32" ry="40"/><path d="M117 58Q112 12 150 14T183 58Q174 34 150 34T117 58" fill="#2a0b18"/>
+<path class="sh" d="M134 110Q150 126 166 110L200 124 214 184 192 192V258H108V192L86 184 100 124z"/><path class="cloth" d="M108 254H192L200 420H100z"/><path d="M104 300Q115 288 126 300T148 300 170 300 198 300M102 340Q113 328 124 340T146 340 168 340 199 340M101 380Q112 368 123 380T145 380 167 380 200 380" fill="none" stroke="#ffb3cf" stroke-width="3"/>
+<g id="dots"></g></svg>
+<div><h2>แตะจุดที่จะถาม แล้วประกอบประโยค</h2>
+<p class="lab">ส่วนของร่างกาย</p><div class="row" id="bp"></div>
+<p class="lab">อาการ</p><div class="row" id="bv"></div>
+<p class="lab">ท้ายประโยค</p><div class="row" id="be"></div>
+<div class="out" aria-live="polite" id="bo"></div>
+<p class="m">โครงประโยคพม่า: ส่วนร่างกาย + อาการ + คำลงท้าย คำลงท้ายเป็นตัวบอกว่าถาม บอกเล่า หรือปฏิเสธ</p></div></div></section>
+
+<style>
+.bar{display:flex;gap:8px;margin-block:14px}.bar input{flex:1;min-height:46px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px}
+.grp{margin-top:30px}.grp h3{background:var(--soft);padding:8px 14px;border-radius:8px}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px;border-bottom:1px solid var(--line)}.ph .my{font-size:25px;font-weight:700}
+.ph .act{display:flex;flex-wrap:wrap;gap:6px;align-content:center;justify-content:flex-end}.ph button{padding:6px 11px;font-size:14px}
+@media(min-width:900px){.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+@media(max-width:520px){.ph{grid-template-columns:minmax(0,1fr)}.ph .act{justify-content:flex-start}}
+</style>
+<section id="s-opd" hidden><h2>ประโยค OPD</h2><p>กด “ยื่นให้ดู” เพื่อขยายข้อความพม่าเต็มจอให้คนไข้อ่าน หรือ “เทียบเสียง” เพื่อเปิดประโยคนั้นใน Google Translate</p>
+<div class="bar"><input id="q" type="search" placeholder="ค้นหา เช่น ไข้, แพ้ยา, หายใจ" aria-label="ค้นหาประโยค"></div><div class="row" id="gf"></div>
+<div id="pl"></div>
+<p class="m" style="margin-top:24px">ใช้ซักประวัติเบื้องต้นได้ แต่การขอ consent แจ้งผลสำคัญ และอธิบายขนาดยา ควรใช้ล่าม แล้วให้คนไข้พูดทวน</p></section>
+
+<style>
+.les{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:10px 32px;padding-block:26px;border-bottom:1px solid var(--line)}.les .pat{color:var(--teal);font-weight:700;font-size:18px;margin-top:6px}
+.ex{padding:8px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.ex .my{font-size:22px;font-weight:700}.ex button{align-self:center;font-size:14px}
+@media(max-width:700px){.les{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="s-gram" hidden><h2>ไวยากรณ์ 9 เรื่องที่พอให้ถามคนไข้ได้</h2><p>กริยาอยู่ท้ายเสมอ แล้วเติมคำลงท้าย เรียนตามลำดับได้เลย</p><div id="gl"></div></section>
+
+<style>
+.tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-block:18px}.tones div{background:var(--soft);border-radius:8px;padding:14px}.tones .my{font-size:40px;font-weight:700}.tones svg{display:block;width:100%;height:54px}.tones path{fill:none;stroke:var(--teal);stroke-width:5;stroke-linecap:round}
+.cons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 20px}.cons div{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}.cons .my{font-size:30px;width:48px;flex:none}
+.rules{padding-left:20px;max-width:70ch}.rules li{margin-block:8px}
+@media(max-width:700px){.tones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="s-sound" hidden><h2>เสียงและคำอ่านที่ใช้ในแอปนี้</h2>
+<div class="tones" id="tn"></div>
+<h3>อ่านคำอ่านไทยอย่างไร</h3><ul class="rules">
+<li><b class="r">ก / ก์ ท้ายพยางค์</b> คือหยุดลมที่คอทันที ไม่ออกเสียง ก เต็ม เช่น <span lang="my">ရက်</span> แย็ก (วัน)</li>
+<li><b class="r">ง / ง์ ท้ายพยางค์</b> คือเสียงขึ้นจมูก ไม่ปิดเป็น ง ชัดแบบไทย เช่น <span lang="my">ခေါင်း</span> เก้าง์ (หัว)</li>
+<li><b class="r">หฺ นำหน้า</b> คือพ่นลมทางจมูกก่อน ไม่ได้อ่านเสียงจัตวา เช่น <span lang="my">မှာ</span> หฺมา (ที่)</li>
+<li><b class="r">ต จาก <span lang="my">သ</span></b> ปลายลิ้นแตะฟันบน คล้าย th ใน think เช่น <span lang="my">သွေး</span> ตเว้ (เลือด)</li>
+<li>พยัญชนะกลางคำมักกลายเป็นเสียงก้อง เช่น <span lang="my">ပါ</span> เขียน ปา แต่มักอ่าน บา และ <span lang="my">တယ်</span> มักอ่าน แด หลังเสียงกัก (ก ท้าย) จึงอ่าน แต</li></ul>
+<h3 style="margin-top:24px">พยัญชนะที่เจอบ่อย</h3><div class="cons" id="cn"></div>
+<h3 style="margin-top:28px">เรียกตัวเองและเรียกคนไข้</h3><div id="pr"></div></section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;margin-block:14px}.nums button{padding:8px}.nums [lang=my]{font-size:28px;display:block;line-height:1.4}
+</style>
+<section id="s-num" hidden><h2>ตัวเลขและระยะเวลา</h2><p>เลือกเลขกับหน่วย ได้คำตอบของ “เป็นมากี่วันแล้ว” และวิธีบอกจำนวนยา</p>
+<div class="nums" id="nn"></div><div class="row" id="nu"></div><div class="out" id="no" aria-live="polite"></div>
+<p class="m">พม่าวางเลขไว้หน้าลักษณนามเหมือนจีน (<span lang="my">သုံးရက်</span> = 三天) เลข 1, 2, 7 จะเสียงกร่อนเมื่อมีหน่วยตาม เช่น ติก → ตะ</p></section>
+
+<style>
+.quiz{max-width:720px}.ask{background:var(--soft);border-radius:8px;padding:26px 18px;margin-block:16px;text-align:center}.ask .my{font-size:32px;font-weight:700}
+.opts{display:grid;gap:8px}.opts button{text-align:left;padding:10px 16px}.opts .ok{background:var(--teal);color:var(--on);border-color:var(--teal)}.opts .no{background:var(--main);color:#fff}.opts .no .r,.opts .ok .r{color:inherit}
+.prog{height:8px;background:var(--soft);border-radius:4px}.prog i{display:block;height:8px;border-radius:4px;background:var(--teal)}
+</style>
+<section id="s-quiz" hidden><div class="quiz"><h2>ฝึกฟังและจำ</h2><p>รอบละ 10 ข้อ ข้อที่ผิดจะถูกถามบ่อยขึ้นในรอบต่อไป</p>
+<div class="row" id="qm" style="margin-block:14px"></div><div class="row" id="qd"></div><div id="qz"></div></div></section>
+</main>
+
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#fff;color:#2a0b18}dialog .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:24px;text-align:center}
+dialog .big{font-size:clamp(38px,9vw,84px);font-weight:700;line-height:1.6}dialog button{background:#fff;color:#2a0b18;border-color:#a80f4c}dialog .row{justify-content:center}dialog .ans button{font-size:24px;padding:10px 22px}dialog .ans button.on{background:#00737a;color:#fff}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;max-width:90vw;z-index:9}#toast:empty{display:none}
+footer{background:var(--main);color:#fff;padding:22px 0}footer p{max-width:80ch;font-size:14px}
+</style>
+<dialog id="dlg" aria-label="ข้อความสำหรับคนไข้"><div class="in"><p id="dt"></p><p class="big" lang="my" id="dm"></p><div class="row ans" id="da"></div><div class="row"><button id="ds">ฟังเสียง</button><button id="dc">ปิด</button></div></div></dialog>
+<div id="toast" role="status"></div>
+<footer><div class="wrap"><p>คำศัพท์อาการและอวัยวะส่วนหนึ่งเทียบกับชุดภาษาพม่าทางการแพทย์ของ DLIFLC ส่วนประโยคเต็มและคำอ่านไทยเรียบเรียงโดย Claude คำอ่านตรวจเทียบกับตัวสะกดพม่าแล้ว แต่ยังไม่ผ่านการตรวจจากเจ้าของภาษา ควรให้ล่ามหรือเจ้าหน้าที่ชาวเมียนมาอ่านทวนก่อนใช้จริง เสียงอ่านเป็นเสียงสังเคราะห์ อาจเพี้ยนได้</p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),my=t=>`<span lang="my" class="my">${t}</span>`;
+let mem={};try{mem=JSON.parse(localStorage.getItem('mm-opd'))||{}}catch{}
+mem.star??={};mem.miss??={};const save=()=>{try{localStorage.setItem('mm-opd',JSON.stringify(mem))}catch{}};
+let tm;const toast=t=>{$('toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',3500)};
+let tts=null;try{window.claude?.use?.('tts').then(t=>tts=t).catch(()=>{})}catch{}
+let told=0;const src=t=>{if(!told++)toast(t)};
+const say=t=>{const s=window.speechSynthesis,v=s?.getVoices().find(v=>/^my/i.test(v.lang));
+ if(v){s.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.8;s.speak(u);src('เสียงภาษาพม่าของเครื่อง: '+v.name)}
+ else if(tts){src('เครื่องนี้ไม่มีเสียงพม่า จึงใช้เสียง Claude ซึ่งอาจอ่านผิด ให้ยึดคำอ่านไทย');tts.speak(t,{language:'my',rate:.8}).catch(e=>{if(!/stop|replac|cancel/i.test(e?.code||''))toast('เล่นเสียงไม่ได้ตอนนี้ ใช้คำอ่านไทยแทนก่อน')})}
+ else toast('เครื่องนี้ยังไม่มีเสียงภาษาพม่า ใช้คำอ่านไทยแทนก่อน')};
+window.speechSynthesis?.getVoices();
+const gl=t=>`<a class="cmp" target="_blank" rel="noopener" href="https://translate.google.com/?sl=my&tl=th&op=translate&text=${encodeURIComponent(t)}">เทียบเสียง</a>`;
+const sb=t=>`<button data-say="${t}">ฟัง</button>`;
+
+/* tabs */
+const tabs=[['ask','ถามอาการ'],['opd','ประโยค OPD'],['gram','ไวยากรณ์'],['sound','เสียง'],['num','ตัวเลข'],['quiz','ฝึก']];
+$('nav').innerHTML=tabs.map(([k,t])=>`<button data-tab="${k}">${t}</button>`).join('');
+const route=()=>{const h=location.hash.slice(1),k=tabs.some(t=>t[0]===h)?h:'ask';tabs.forEach(([t])=>$('s-'+t).hidden=t!==k);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k))};
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+
+const wrapMy=s=>s.replace(/[\u1000-\u109f]+/g,x=>`<span lang="my">${x}</span>`);
+/* builder */
+const P=[['ခေါင်း','เก้าง์','หัว',150,28],['မျက်စိ','มแย็กซิ','ตา',138,56],['နား','น้า','หู',183,62],['လည်ချောင်း','แลเจ้าง์','คอหอย',150,104],['ပခုံး','ปะโค้ง','ไหล่',101,134],['ရင်ဘတ်','ยิงบัก','หน้าอก',150,158],['ဗိုက်','ไบก์','ท้อง',150,222],['ခါး','ค้า','เอว/หลังส่วนล่าง',190,250],['လက်','แล็ก','มือ/แขน',228,268],['ဒူး','ดู้','เข่า',126,396],['ခြေထောက်','ชีเดาก์','ขา/เท้า',172,470]];
+const V=[['နာ','นา','เจ็บ/ปวด'],['ယောင်','เยาง์','บวม'],['ထုံ','โทง','ชา'],['ယား','ย้า','คัน']];
+const E=[['ถาม: …ไหม',(m,r,t)=>[m+'လား',r+'ล้า',t+'ไหม?'],'လား ล้า = ไหม'],['บอกเล่า',(m,r,t)=>[m+'တယ်',r+'แด',t],'တယ် แด = จบประโยคบอกเล่า'],['กำลัง…อยู่',(m,r,t)=>[m+'နေတယ်',r+'เนแด',t+'อยู่'],'နေတယ် เนแด = กำลัง…อยู่'],['ปฏิเสธ: ไม่…',(m,r,t)=>['မ'+m+'ဘူး','มะ'+r+'บู้','ไม่'+t.replace('/',' หรือไม่')],'မ…ဘူး มะ…บู้ = ไม่…']];
+const b={p:6,v:0,e:0};
+$('dots').innerHTML=P.map((p,i)=>`<g data-p="${i}"><circle cx="${p[3]}" cy="${p[4]}" r="17" fill="transparent"/><circle class="d" cx="${p[3]}" cy="${p[4]}" r="7"/><title>${p[2]}</title></g>`).join('');
+const chips=(a,k,f)=>a.map((x,i)=>`<button data-b="${k}${i}" aria-pressed="${b[k]===i}">${f(x)}</button>`).join('');
+const build=()=>{const p=P[b.p],v=V[b.v],e=E[b.e],x=e[1](v[0],v[1],v[2]),m=p[0]+' '+x[0]+(b.e?'':'။');
+$('bp').innerHTML=chips(P,'p',x=>x[2]);$('bv').innerHTML=chips(V,'v',x=>x[2]);$('be').innerHTML=chips(E,'e',x=>x[0]);
+document.querySelectorAll('#dots g').forEach((g,i)=>g.classList.toggle('on',i===b.p));
+$('bo').innerHTML=`<p class="big" lang="my">${m}</p><p class="r" style="font-size:20px">${p[1]} ${x[1]}</p><p>${p[2]}: ${x[2]}</p><div class="parts m"><span><span lang="my">${p[0]}</span> ${p[1]} = ${p[2]}</span><span><span lang="my">${v[0]}</span> ${v[1]} = ${v[2]}</span><span>${e[2]}</span></div><div class="row" style="margin-top:12px">${sb(m)}${gl(m)}<button data-show="${m}" data-th="${p[2]}: ${x[2]}">ยื่นให้ดู</button></div>`};
+build();
+
+/* phrases: thai | burmese | reading | gloss */
+const G=[
+['ทักทาย','hi',`สวัสดี|မင်္ဂလာပါ|มิงกะลาบา|คำทักทายสุภาพ ใช้ได้ทุกเวลา
+ผมเป็นหมอ|ကျွန်တော် ဆရာဝန်ပါ|จะนอ ซะยาวูงบา|ကျွန်တော် ผม · ဆရာဝန် หมอ
+เชิญนั่ง|ထိုင်ပါ|ไทง์บา|ထိုင် นั่ง · ပါ สุภาพ
+ชื่ออะไร|နာမည် ဘယ်လိုခေါ်လဲ|นาแม แบโลคอแล้|နာမည် ชื่อ · ခေါ် เรียก
+อายุเท่าไร|အသက် ဘယ်လောက်လဲ|อะแต็ก แบเลาก์แล้|အသက် อายุ · ဘယ်လောက် เท่าไร
+วันนี้มาหาหมอเรื่องอะไร|ဒီနေ့ ဘာဖြစ်လို့ လာပြတာလဲ|ดีเนะ บาพยิกโละ ลาปยะดาแล้|ဒီနေ့ วันนี้ · ဘာဖြစ်လို့ เพราะอะไร · လာပြ มาให้ตรวจ
+พูดไทยได้ไหม?|ထိုင်းလို ပြောတတ်လား|ไท้ง์โล ปย้อตักล้า|ပြော พูด · တတ် ทำเป็น
+ช่วยพูดช้า ๆ|ဖြည်းဖြည်း ပြောပါ|พเย้บเย้ ปย้อบา|ဖြည်းဖြည်း ช้า ๆ
+ช่วยพูดอีกครั้ง|ထပ်ပြောပါဦး|ทักปย้อบาโอ้ง|ထပ် ซ้ำ
+ผมไม่เข้าใจ|နားမလည်ဘူး|น้ามะแลบู้|နားလည် เข้าใจ · မ…ဘူး ไม่
+มีล่ามไหม?|စကားပြန် ရှိလား|ซะกะบยาง ชิล้า|စကားပြန် ล่าม · ရှိ มี`],
+['ซักอาการปวด','pain',`เจ็บตรงไหน|ဘယ်နေရာ နာလဲ|แบเนยา นาแล้|ဘယ်နေရာ ที่ไหน · နာ เจ็บ
+ช่วยเอามือชี้ให้ดู|လက်နဲ့ ထောက်ပြပါ|แล็กแนะ เทาก์ปยะบา|လက်နဲ့ ด้วยมือ · ထောက်ပြ ชี้ให้ดู
+เริ่มเป็นเมื่อไร|ဘယ်တုန်းက စဖြစ်တာလဲ|แบโด้งกะ ซะพยิกตาแล้|ဘယ်တုန်းက เมื่อไร (อดีต) · စ เริ่ม
+เป็นมากี่วันแล้ว|ဘယ်နှစ်ရက် ရှိပြီလဲ|แบหฺนะแย็ก ชิบีแล้|ဘယ်နှစ် กี่ · ရက် วัน · ပြီ แล้ว
+เจ็บแบบไหน|ဘယ်လို နာတာလဲ|แบโล นาดาแล้|ဘယ်လို อย่างไร
+เจ็บตลอดเวลาไหม?|အမြဲတမ်း နာနေတာလား|อะมแย้ด้าง นาเนดาล้า|အမြဲတမ်း ตลอด
+เจ็บเป็นพัก ๆ ไหม?|တစ်ခါတစ်လေမှ နာတာလား|ตะคาตะเลหฺมะ นาดาล้า|တစ်ခါတစ်လေ บางครั้ง
+ปวดร้าวไปที่อื่นไหม?|တခြားနေရာကို ပျံ့သွားလား|ตะช้าเนยาโก ปยั๊งตว้าล้า|တခြား อื่น · ပျံ့ แผ่ไป
+ทำอะไรแล้วเจ็บมากขึ้น|ဘာလုပ်ရင် ပိုနာလဲ|บาโลกยิง โปนาแล้|လုပ် ทำ · ရင် ถ้า · ပို มากขึ้น
+ทำอะไรแล้วดีขึ้น|ဘာလုပ်ရင် သက်သာလဲ|บาโลกยิง แต็กตาแล้|သက်သာ ทุเลา
+จาก 0 ถึง 10 เจ็บเท่าไร|သုညကနေ ဆယ်အထိ ဘယ်လောက် နာလဲ|โตงญะกะเน แซอะทิ แบเลาก์ นาแล้|ကနေ จาก · အထိ จนถึง`],
+['ทบทวนอาการ','ros',`มีไข้ไหม?|ဖျားလား|พย้าล้า|ဖျား เป็นไข้
+หนาวสั่นไหม?|ချမ်းတုန်လား|ช้างโตงล้า|ချမ်း หนาว · တုန် สั่น
+ไอไหม?|ချောင်းဆိုးလား|เช้าง์โซ้ล้า|ချောင်းဆိုး ไอ
+มีเสมหะไหม?|သလိပ် ပါလား|ตะเลก ปาล้า|သလိပ် เสมหะ · ပါ มีปน
+มีเลือดปนไหม?|သွေး ပါလား|ตเว้ ปาล้า|သွေး เลือด
+น้ำมูกไหลไหม?|နှာရည် ယိုလား|หฺนาเย โยล้า|နှာရည် น้ำมูก · ယို ไหล
+เจ็บคอไหม?|လည်ချောင်း နာလား|แลเจ้าง์ นาล้า|လည်ချောင်း คอหอย
+หายใจไม่อิ่มไหม?|အသက်ရှူ ကျပ်လား|อะแต็กชู จักล้า|အသက်ရှူ หายใจ · ကျပ် แน่น/ติดขัด
+แน่นหน้าอกไหม?|ရင်ဘတ် အောင့်လား|ยิงบัก เอ๊าง์ล้า|အောင့် ปวดจุกแน่น
+ใจสั่นไหม?|ရင်တုန်လား|ยิงโตงล้า|ရင် อก · တုန် สั่น
+ปวดหัวไหม?|ခေါင်းကိုက်လား|เก้าง์ไกก์ล้า|ခေါင်း หัว · ကိုက် ปวด (เดิมแปลว่ากัด)
+เวียนหัวไหม?|ခေါင်းမူးလား|เก้าง์มู้ล้า|မူး เวียน
+ปวดท้องไหม?|ဗိုက်နာလား|ไบก์นาล้า|ဗိုက် ท้อง
+คลื่นไส้ไหม?|ပျို့လား|ปโยะล้า|ပျို့ คลื่นไส้
+อาเจียนไหม?|အန်လား|อางล้า|အန် อาเจียน
+ท้องเสียไหม?|ဝမ်းလျှောလား|วุ้งช้อล้า|ဝမ်း ท้อง/อุจจาระ
+วันละกี่ครั้ง|တစ်နေ့ ဘယ်နှစ်ကြိမ်လဲ|ตะเนะ แบหฺนะเจงแล้|တစ်နေ့ หนึ่งวัน · ကြိမ် ครั้ง
+ท้องผูกไหม?|ဝမ်းချုပ်လား|วุ้งโชกล้า|ချုပ် อั้น/ติด
+ถ่ายดำไหม?|ဝမ်းအမည်း သွားလား|วุ้งอะแม้ ตว้าล้า|အမည်း สีดำ
+ปัสสาวะแสบไหม?|ဆီးသွားရင် ပူလား|ซี้ตว้ายิง ปูล้า|ဆီးသွား ปัสสาวะ · ပူ ร้อน/แสบ
+ปัสสาวะบ่อยไหม?|ဆီး ခဏခဏ သွားလား|ซี้ คะนะคะนะ ตว้าล้า|ခဏခဏ บ่อย ๆ
+กินอาหารได้ไหม?|အစားအသောက် ဝင်လား|อะซ้าอะเตาก์ วิงล้า|အစားအသောက် อาหาร · ဝင် เข้า (กินลง)
+นอนหลับไหม?|အိပ်လို့ ရလား|เอกโละ ยะล้า|အိပ် นอน · လို့ရ ทำได้
+น้ำหนักลดไหม?|ကိုယ်အလေးချိန် ကျလား|โกอะเล้เจง จะล้า|ကျ ตก/ลด
+ขาบวมไหม?|ခြေထောက် ယောင်လား|ชีเดาก์ เยาง์ล้า|ယောင် บวม
+คันไหม?|ယားလား|ย้าล้า|ယား คัน
+ชาไหม?|ထုံလား|โทงล้า|ထုံ ชา`],
+['ประวัติเดิม ยา แพ้ยา','pmh',`มีโรคประจำตัวไหม?|ရောဂါအခံ ရှိလား|ย้อกาอะคาง ชิล้า|ရောဂါ โรค · အခံ ที่มีอยู่เดิม
+เป็นเบาหวานไหม?|ဆီးချို ရှိလား|ซี้โจ ชิล้า|ဆီး ปัสสาวะ · ချို หวาน
+เป็นความดันสูงไหม?|သွေးတိုး ရှိလား|ตเว้โต้ ชิล้า|သွေး เลือด · တိုး เพิ่ม
+แพ้ยาไหม?|ဆေးမတည့်တာ ရှိလား|เซ้มะแตะดา ชิล้า|ဆေး ยา · မတည့် ไม่ถูกกัน (แพ้)
+แพ้ยาอะไร|ဘာဆေးနဲ့ မတည့်တာလဲ|บาเซ้แนะ มะแตะดาแล้|ဘာဆေး ยาอะไร · နဲ့ กับ
+แพ้อาหารไหม?|အစားအစာ မတည့်တာ ရှိလား|อะซ้าอะซา มะแตะดา ชิล้า|အစားအစာ อาหาร
+มียาที่กินอยู่ไหม?|သောက်နေတဲ့ ဆေး ရှိလား|เตาก์เนแดะ เซ้ ชิล้า|သောက် ดื่ม/กินยา · တဲ့ ที่
+เอายามาด้วยไหม?|ဆေး ယူလာလား|เซ้ ยูลาล้า|ယူလာ เอามา
+เคยผ่าตัดไหม?|ခွဲစိတ်ဖူးလား|คแว้เซกพู้ล้า|ခွဲစိတ် ผ่าตัด · ဖူး เคย
+เคยนอนโรงพยาบาลไหม?|ဆေးရုံ တက်ဖူးလား|เซ้โยง แต็กพู้ล้า|ဆေးရုံတက် นอนโรงพยาบาล
+สูบบุหรี่ไหม?|ဆေးလိပ် သောက်လား|เซ้เลก เตาก์ล้า|ဆေးလိပ် บุหรี่
+ดื่มเหล้าไหม?|အရက် သောက်လား|อะแย็ก เตาก์ล้า|အရက် เหล้า
+ท้องอยู่ไหม?|ကိုယ်ဝန် ရှိလား|โกวูง ชิล้า|ကိုယ်ဝန် ครรภ์
+ให้นมลูกอยู่ไหม?|ကလေး နို့တိုက်နေလား|คะเล้ โนะไตก์เนล้า|နို့ นม · တိုက် ป้อน
+ประจำเดือนครั้งสุดท้ายเมื่อไร|နောက်ဆုံး ရာသီ ဘယ်တုန်းက လာလဲ|เนาก์โซ้ง ยาดี แบโด้งกะ ลาแล้|နောက်ဆုံး สุดท้าย · ရာသီ ประจำเดือน
+ในครอบครัวมีใครเป็นโรคนี้ไหม?|မိသားစုထဲမှာ ဒီရောဂါ ရှိလား|มิด้าซุแด้หฺมา ดีย้อกา ชิล้า|မိသားစု ครอบครัว · ထဲမှာ ใน`],
+['ตรวจร่างกาย','pe',`ขอตรวจหน่อยนะ|စမ်းသပ်ကြည့်ပါမယ်|ซ้างตักจิบาแม|စမ်းသပ် ตรวจ · မယ် จะ
+ช่วยเปิดเสื้อขึ้น|အင်္ကျီ လှန်ပေးပါ|อิ้งจี หฺลางเป้บา|အင်္ကျီ เสื้อ · လှန် เลิกขึ้น
+นอนลง|လှဲပေးပါ|แหฺล้เป้บา|လှဲ เอนนอน
+ลุกนั่ง|ထထိုင်ပါ|ทะไทง์บา|ထ ลุก · ထိုင် นั่ง
+อ้าปาก|ပါးစပ် ဟပါ|ปะซัก ฮะบา|ပါးစပ် ปาก · ဟ อ้า
+แลบลิ้น|လျှာ ထုတ်ပါ|ชา โทกปา|လျှာ ลิ้น · ထုတ် เอาออก
+หายใจเข้าลึก ๆ|အသက် ပြင်းပြင်း ရှူပါ|อะแต็ก ปยิ้งบยิ้ง ชูบา|ပြင်းပြင်း แรง ๆ · ရှူ สูดหายใจ
+กลั้นหายใจไว้|အသက် အောင့်ထားပါ|อะแต็ก เอ๊าง์ท้าบา|အောင့်ထား กลั้นไว้
+หายใจออก|အသက် ရှူထုတ်ပါ|อะแต็ก ชูโทกปา|ရှူထုတ် หายใจออก
+กดตรงนี้เจ็บไหม?|ဒီနေရာ နှိပ်ရင် နာလား|ดีเนยา หฺเนกยิง นาล้า|နှိပ် กด · ရင် ถ้า/เมื่อ
+ปล่อยมือแล้วเจ็บกว่าไหม?|လွှတ်လိုက်ရင် ပိုနာလား|หฺลุกไลก์ยิง โปนาล้า|လွှတ် ปล่อย · ပို กว่า
+ทำตัวสบาย ๆ ไม่ต้องเกร็ง|ကိုယ်ကို လျှော့ထားပါ|โกโก เชาะท้าบา|လျှော့ ผ่อนคลาย
+งอเข่า|ဒူး ကွေးပါ|ดู้ กเว้บา|ဒူး เข่า · ကွေး งอ
+ยกขา|ခြေထောက် မြှောက်ပါ|ชีเดาก์ หฺมเยาก์ปา|မြှောက် ยกขึ้น
+มองตรงนี้|ဒီကို ကြည့်ပါ|ดีโก จิบา|ကြည့် มอง`],
+['ด่วน / สงสัย stroke','er',`ปกติดีครั้งสุดท้ายตอนไหน|နောက်ဆုံး ကောင်းနေတာ ဘယ်အချိန်ကလဲ|เนาก์โซ้ง เก้าง์เนดา แบอะเชงกะแล้|ကောင်း ดี · အချိန် เวลา
+ยิ้มให้ดูหน่อย|ပြုံးပြပါ|ปโย้งปยะบา|ပြုံး ยิ้ม · ပြ ให้ดู
+ยกมือสองข้าง|လက်နှစ်ဖက် မြှောက်ပါ|แล็กหฺนะแพ็ก หฺมเยาก์ปา|နှစ်ဖက် สองข้าง
+กำมือผมแน่น ๆ|ကျွန်တော့်လက်ကို တင်းတင်း ဆုပ်ပါ|จะนอะแล็กโก ติ้งดิ้ง โซกปา|ဆုပ် กำ · တင်းတင်း แน่น ๆ
+แขนขาอ่อนแรงไหม?|ခြေလက် အားနည်းလား|ชีแล็ก อ้าแน้ล้า|အား แรง · နည်း น้อย
+พูดลำบากไหม?|စကားပြောရ ခက်လား|ซะก้าปย้อยะ แค็กล้า|ခက် ยาก
+หมดสติไปไหม?|သတိလစ်သွားလား|ดะดิลิกตว้าล้า|သတိ สติ · လစ် หลุดไป
+กินยาละลายลิ่มเลือดอยู่ไหม?|သွေးကျဲဆေး သောက်နေလား|ตเว้แจ้เซ้ เตาก์เนล้า|သွေးကျဲဆေး ยาทำให้เลือดเหลว`],
+['แผนการรักษาและยา','plan',`ต้องเจาะเลือดตรวจ|သွေး စစ်ရမယ်|ตเว้ ซิกยะแม|စစ် ตรวจ · ရမယ် ต้อง
+ต้องตรวจปัสสาวะ|ဆီး စစ်ရမယ်|ซี้ ซิกยะแม|ဆီး ปัสสาวะ
+ต้องเอกซเรย์|ဓာတ်မှန် ရိုက်ရမယ်|ดักหฺมาง ไยก์ยะแม|ဓာတ်မှန် เอกซเรย์
+ต้องฉีดยา|ဆေးထိုးရမယ်|เซ้โท้ยะแม|ထိုး แทง/ฉีด
+ต้องนอนโรงพยาบาล|ဆေးရုံ တက်ရမယ်|เซ้โยง แต็กยะแม|တက် ขึ้น/เข้า
+กินยานี้|ဒီဆေး သောက်ပါ|ดีเซ้ เตาก์ปา|ဒီ นี้ · သောက် กิน (ยา)
+ครั้งละ 1 เม็ด|တစ်ခါကို တစ်လုံး|ตะคาโก ตะโล้ง|လုံး ลักษณนามของเม็ดกลม
+วันละ 3 ครั้ง|တစ်နေ့ သုံးကြိမ်|ตะเนะ โต้งเจง|သုံး สาม · ကြိမ် ครั้ง
+ก่อนอาหาร|အစာ မစားခင်|อะซา มะซ้ากิง|မ…ခင် ก่อนที่จะ
+หลังอาหาร|အစာ စားပြီး|อะซา ซ้าปี้|ပြီး เสร็จ/หลังจาก
+เช้า กลางวัน เย็น|မနက် နေ့လယ် ညနေ|มะแน็ก เนะแล ญะเน|ညနေ คือเย็น · ည คือกลางคืน
+ก่อนนอน|အိပ်ခါနီး|เอกคานี้|ခါနီး ใกล้จะ
+กินยาให้หมด|ဆေးကုန်အောင် သောက်ပါ|เซ้โกงเอาง์ เตาก์ปา|ကုန် หมด · အောင် จนกระทั่ง
+สัปดาห์หน้ามาตรวจอีก|နောက်တစ်ပတ် ပြန်လာပါ|เนาก์ตะปัก ปยางลาบา|နောက် ถัดไป · ပြန်လာ กลับมา
+ถ้าไม่ดีขึ้นให้รีบกลับมา|မသက်သာရင် ချက်ချင်း ပြန်လာပါ|มะแต็กตายิง แช็กชิ้ง ปยางลาบา|ချက်ချင်း ทันที
+ไม่ต้องกังวล|မစိုးရိမ်ပါနဲ့|มะโซ้เยงบาแนะ|စိုးရိမ် กังวล · မ…နဲ့ อย่า`],
+['คำตอบที่คนไข้พูดบ่อย','ans',`ใช่ / ครับ ค่ะ|ဟုတ်ကဲ့|โฮกแก๊ะ|บางครั้งแปลแค่ว่า “ฟังอยู่” ควรถามซ้ำ
+ไม่ใช่|မဟုတ်ဘူး|มะโฮกพู้|ဟုတ် ใช่
+มี|ရှိတယ်|ชิแด|ရှိ มี
+ไม่มี|မရှိဘူး|มะชิบู้|ตอบคำถาม ရှိလား
+เจ็บ|နာတယ်|นาแด|ตอบคำถาม နာလား
+ไม่เจ็บ|မနာဘူး|มะนาบู้|မ…ဘူး ไม่
+นิดหน่อย|နည်းနည်း|แน้แน้|နည်း น้อย พูดซ้ำสองครั้ง
+มาก|အရမ်း|อะย้าง|အရမ်းနာတယ် = เจ็บมาก
+ไม่รู้|မသိဘူး|มะติบู้|သိ รู้
+จุกแน่น|အောင့်တယ်|เอ๊าง์แด|พบบ่อยกับอกและท้อง
+แสบร้อน|ပူတယ်|ปูแด|ပူ ร้อน
+เจ็บแปลบเหมือนถูกแทง|စူးတယ်|ซู้แด|စူး แหลมแทง
+ปวดเมื่อย/ปวดตุบ|ကိုက်တယ်|ไกก์แต|ใช้กับหัว ฟัน กล้ามเนื้อ
+เมื่อวาน|မနေ့က|มะเนะกะ|က บอกอดีต
+เมื่อคืน|ညက|ญะกะ|ည กลางคืน
+หนึ่งสัปดาห์แล้ว|တစ်ပတ် ရှိပြီ|ตะปัก ชิบี|ပြီ แล้ว
+ดีขึ้นแล้ว|သက်သာတယ်|แต็กตาแด|သက်သာ ทุเลา`]];
+const L=[];G.forEach(g=>{g[2].split('\n').forEach(l=>{const [t,m,r,x]=l.split('|');L.push({t,m,r,x,g:g[1]})})});
+let gf='all';
+const list=()=>{const q=$('q').value.trim().toLowerCase();
+$('gf').innerHTML=[['ทั้งหมด','all'],['ที่ติดดาว','star'],...G].map(g=>`<button data-g="${g[1]}" aria-pressed="${gf===g[1]}">${g[0]}</button>`).join('');
+const h=G.map(g=>{const a=L.filter(p=>p.g===g[1]&&(gf==='all'||gf===p.g||gf==='star'&&mem.star[p.m])&&(!q||(p.t+p.m+p.r+p.x).toLowerCase().includes(q)));
+return a.length?`<div class="grp"><h3>${g[0]}</h3><div class="list">${a.map(p=>`<div class="ph"><div><p>${p.t}</p><p>${my(p.m)}</p><p class="r">${p.r}</p><p class="m">${wrapMy(p.x)}</p></div><div class="act">${sb(p.m)}${gl(p.m)}<button data-show="${p.m}" data-th="${p.t}">ยื่นให้ดู</button><button data-star="${p.m}" aria-pressed="${!!mem.star[p.m]}">ติดดาว</button></div></div>`).join('')}</div></div>`:''}).join('');
+$('pl').innerHTML=h||`<p style="padding:30px 0">${gf==='star'&&!q?'ยังไม่มีประโยคติดดาว กด “ติดดาว” ที่ประโยคที่ใช้บ่อย':'ไม่พบประโยคนี้ ลองคำที่สั้นลง'}</p>`};
+list();$('q').addEventListener('input',()=>{gf=gf==='star'?gf:'all';list()});
+
+/* grammar */
+const R=[
+['กริยาอยู่ท้ายประโยค','ประธาน + กรรม + กริยา + คำลงท้าย','ต่างจากไทยและจีนที่กริยามาก่อนกรรม ประธานละได้บ่อยเมื่อรู้กันอยู่แล้ว',['ကျွန်တော် ဆေး သောက်တယ်|จะนอ เซ้ เตาก์แต|ผมกินยา (ผม-ยา-กิน)','လူနာ ဗိုက်နာတယ်|ลูนา ไบก์นาแด|คนไข้ปวดท้อง']],
+['คำลงท้ายบอกเวลา','…တယ် / …မယ် / …ပြီ / …နေတယ် / …ဖူးတယ်','တယ် ปัจจุบันหรืออดีต, မယ် จะ, ပြီ แล้ว (คล้าย 了), နေတယ် กำลัง (คล้าย 在), ဖူး เคย (คล้าย 过)',['ဖျားတယ်|พย้าแด|มีไข้','ဆေးပေးမယ်|เซ้เป้แม|จะให้ยา','သက်သာပြီ|แต็กตาบี|ทุเลาแล้ว','ချောင်းဆိုးနေတယ်|เช้าง์โซ้เนแด|กำลังไออยู่','ခွဲစိတ်ဖူးတယ်|คแว้เซกพู้แด|เคยผ่าตัด']],
+['ปฏิเสธ: ประกบหน้าหลัง','မ + กริยา + ဘူး','ตัด တယ် ออก แล้วใส่ မ หน้ากริยา ဘူး ท้าย ถ้าเป็นกริยาผสมแบบ คำนาม+กริยา ให้แทรก မ ตรงกลาง',['မဖျားဘူး|มะพย้าบู้|ไม่มีไข้','ခေါင်းမကိုက်ဘူး|เก้าง์มะไกก์พู้|ไม่ปวดหัว','အိပ်လို့ မရဘူး|เอกโละ มะยะบู้|นอนไม่หลับ']],
+['คำถามสองแบบ','ใช่ไหม → လား · คำถามคำ → လဲ','လား เท่ากับ 吗 ส่วน လဲ ใช้เมื่อมีคำถามอยู่แล้ว เช่น อะไร ที่ไหน เท่าไร สองคำนี้สลับกันไม่ได้',['နာလား|นาล้า|เจ็บไหม','ဘယ်နေရာ နာလဲ|แบเนยา นาแล้|เจ็บตรงไหน','ဘာဖြစ်တာလဲ|บาพยิกตาแล้|เป็นอะไรมา','ဘယ်သူလဲ|แบดูแล้|ใคร']],
+['ขอให้ทำ และห้ามทำ','กริยา + ပါ · မ + กริยา + ပါနဲ့','ပါ ทำให้สุภาพ เติม ပေး ก่อน ပါ จะนุ่มขึ้นเป็น “ช่วย…ให้หน่อย”',['ထိုင်ပါ|ไทง์บา|เชิญนั่ง','လှဲပေးပါ|แหฺล้เป้บา|ช่วยนอนลง','မလှုပ်ပါနဲ့|มะหฺโลกปาแนะ|อย่าขยับ','အစာ မစားပါနဲ့|อะซา มะซ้าบาแนะ|อย่ากินอาหาร']],
+['คำช่วยวางหลังคำนาม','မှာ ที่ · ကို ถึง/กรรม · က จาก/ประธาน · နဲ့ กับ, ด้วย','ไทยวางบุพบทไว้หน้า พม่าวางไว้หลัง',['ဆေးရုံမှာ|เซ้โยงหฺมา|ที่โรงพยาบาล','ဆေးခန်းကို သွားပါ|เซ้ก้างโก ตว้าบา|ไปที่คลินิก','မနေ့ကနေ ဖျားတယ်|มะเนะกะเน พย้าแด|มีไข้ตั้งแต่เมื่อวาน','ရေနဲ့ သောက်ပါ|เยแนะ เตาก์ปา|กินกับน้ำ']],
+['ต้อง อยาก ได้ เป็น','กริยา + ရ / ချင် / နိုင် / တတ် + คำลงท้าย','ရမယ် ต้อง, ချင် อยาก, နိုင် สามารถ, တတ် ทำเป็น วางหลังกริยาหลักเสมอ',['သွေးစစ်ရမယ်|ตเว้ซิกยะแม|ต้องตรวจเลือด','အန်ချင်လား|อางชิงล้า|อยากอาเจียนไหม','လမ်းလျှောက်နိုင်လား|ล้างเชาก์ไนง์ล้า|เดินไหวไหม']],
+['ถ้า และเพราะ','…ရင် ถ้า/เวลา · …လို့ เพราะ','วางท้ายอนุประโยคแรก แล้วต่อด้วยประโยคหลัก',['နာရင် ပြောပါ|นายิง ปย้อบา|ถ้าเจ็บให้บอก','ဖျားလို့ လာတယ်|พย้าโละ ลาแด|มาเพราะมีไข้']],
+['เลขกับลักษณนาม','คำนาม + เลข + ลักษณนาม','คำนามมาก่อนเหมือนไทย: ยา-สอง-เม็ด',['ဆေး နှစ်လုံး|เซ้ หฺนะโล้ง|ยา 2 เม็ด','လူနာ သုံးယောက်|ลูนา โต้งเยาก์|คนไข้ 3 คน','ဘယ်နှစ်လုံးလဲ|แบหฺนะโล้งแล้|กี่เม็ด']]];
+const ex=e=>{const [m,r,t]=e.split('|');return `<div class="ex"><div>${my(m)}<p><span class="r">${r}</span> · ${t}</p></div>${sb(m)}</div>`};
+$('gl').innerHTML=R.map(r=>`<div class="les"><div><h3>${r[0]}</h3><p class="pat">${wrapMy(r[1])}</p><p>${wrapMy(r[2])}</p></div><div>${r[3].map(ex).join('')}</div></div>`).join('');
+
+/* sounds */
+$('tn').innerHTML=[['ကာ','กา','ต่ำ ยาว เรียบ','ไม่มีเครื่องหมาย','M6 40Q50 44 94 36'],['ကား','ก้า','สูง ยาว แล้วตก','มีจุดคู่ း','M6 14Q50 4 94 34'],['က','ก๊ะ','สั้น เสียงบีบ','ไม่มีสระยาว หรือมีจุดล่าง ့','M6 10Q28 14 46 32'],['ကတ်','กัก','สั้นมาก หยุดกึก','ตัวสะกดมี ် เช่น က် တ် ပ် စ်','M6 12L30 16']].map(t=>`<div>${my(t[0])}<p class="r">${t[1]}</p><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="${t[4]}"/></svg><p><b>${t[2]}</b></p><p class="m">${wrapMy(t[3])}</p></div>`).join('');
+$('cn').innerHTML='က:ก,ခ:ค,ဂ:ก (ก้อง),င:ง,စ:ซ,ဆ:ซ (มีลม),ဇ:ซ (ก้อง z),ည:ญ (นาสิก),တ:ต,ထ:ท,ဒ:ด,န:น,ပ:ป,ဖ:พ,ဗ:บ,ဘ:บ,မ:ม,ယ:ย,ရ:ย,လ:ล,ဝ:ว,သ:ต (ลิ้นแตะฟัน),ဟ:ฮ,အ:อ,ကျ:จ,ချ:ช,ရှ:ช (sh)'.split(',').map(x=>{const [m,t]=x.split(':');return `<div>${my(m)}<span>${t}</span></div>`}).join('');
+$('pr').innerHTML=['ကျွန်တော်|จะนอ|ผม (ผู้ชายพูด)','ကျွန်မ|จะมะ|ดิฉัน (ผู้หญิงพูด)','ဦး … / ဒေါ် …|อู้… / ดอ…|นำหน้าชื่อผู้ใหญ่ ชาย / หญิง สุภาพกว่าเรียก “คุณ” เฉย ๆ','ကို … / မ …|โก… / มะ…|นำหน้าชื่อคนวัยใกล้กัน ชาย / หญิง','ခင်ဗျား|คะมย้า|คุณ (ผู้ชายพูด) ในห้องตรวจมักละไปเลย'].map(ex).join('');
+
+/* numbers */
+const N=[['၁','တစ်','ติก','ตะ'],['၂','နှစ်','หฺนิก','หฺนะ'],['၃','သုံး','โต้ง'],['၄','လေး','เล้'],['၅','ငါး','ง้า'],['၆','ခြောက်','เชาก์'],['၇','ခုနစ်','คุนหฺนิก','คุนหฺนะ'],['၈','ရှစ်','ชิก'],['၉','ကိုး','โก้'],['၁၀','ဆယ်','แซ']];
+const U=[['နာရီ','นายี','ชั่วโมง'],['ရက်','แย็ก','วัน'],['ပတ်','ปัก','สัปดาห์'],['လ','ละ','เดือน'],['နှစ်','หฺนิก','ปี'],['ကြိမ်','เจง','ครั้ง'],['လုံး','โล้ง','เม็ด']];
+let n=2,u=1;const num=()=>{const a=N[n],c=U[u],m=a[1]+c[0],r=(a[3]||a[2])+(u===2&&n>1&&!/ก์?$/.test(a[2])?'บัก':c[1]),s=u<5;
+$('nn').innerHTML=N.map((x,i)=>`<button data-n="${i}" aria-pressed="${i===n}">${my(x[0])}${i+1} ${i===9?'ตะแซ':x[2]}</button>`).join('');
+$('nu').innerHTML=U.map((x,i)=>`<button data-u="${i}" aria-pressed="${i===u}">${x[2]}</button>`).join('');
+$('no').innerHTML=`<p class="big" lang="my">${m}${s?' ရှိပြီ':''}</p><p class="r" style="font-size:20px">${r}${s?' ชิบี':''}</p><p>${n+1} ${c[2]}${s?'แล้ว':''}</p><div class="row" style="margin-top:12px">${sb(m+(s?' ရှိပြီ':''))}</div>`};num();
+
+/* quiz */
+let mode='mt',deck='all',Q=null;const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>{const a=L.filter(p=>deck==='all'||deck===p.g||deck==='star'&&mem.star[p.m]);return a};
+const start=()=>{const w=pool().map(p=>[p,Math.random()/(1+2*(mem.miss[p.m]||0))]).sort((a,b)=>a[1]-b[1]).slice(0,10).map(x=>x[0]);Q={a:sh(w),i:0,s:0,bad:[]};ask()};
+const ask=()=>{$('qm').innerHTML=[['mt','เห็นพม่า ตอบไทย'],['tm','เห็นไทย ตอบพม่า'],['lt','ฟังเสียง ตอบไทย']].map(x=>`<button data-qm="${x[0]}" aria-pressed="${mode===x[0]}">${x[1]}</button>`).join('');
+$('qd').innerHTML=[['ทุกหมวด','all'],['ที่ติดดาว','star'],...G].map(g=>`<button data-qd="${g[1]}" aria-pressed="${deck===g[1]}">${g[0]}</button>`).join('');
+if(!Q.a.length){$('qz').innerHTML='<div class="ask">ยังไม่มีประโยคติดดาว ไปกดติดดาวในหน้า “ประโยค OPD” ก่อน</div>';return}
+if(Q.i>=Q.a.length){$('qz').innerHTML=`<div class="ask"><h3>ถูก ${Q.s} จาก ${Q.a.length} ข้อ</h3></div>${Q.bad.length?'<h3>ทบทวนข้อที่ผิด</h3>'+Q.bad.map(p=>ex(p.m+'|'+p.r+'|'+p.t)).join(''):''}<button data-again style="margin-top:14px">เริ่มรอบใหม่</button>`;return}
+const p=Q.a[Q.i],same=L.filter(x=>x.g===p.g&&x!==p);Q.o=sh([p,...sh(same).slice(0,3)]);Q.done=false;
+$('qz').innerHTML=`<div class="ask">${mode==='tm'?`<h3>${p.t}</h3>`:mode==='mt'?`${my(p.m)}<p class="r">${p.r}</p>`:`<button data-say="${p.m}">กดฟังเสียง</button>`}</div><div class="opts">${Q.o.map((o,i)=>`<button data-o="${i}">${mode==='tm'?`${my(o.m)} <span class="r">${o.r}</span>`:o.t}</button>`).join('')}</div><div id="fb" aria-live="polite" style="margin-block:14px"></div><div class="prog"><i style="width:${Q.i/Q.a.length*100}%"></i></div><p class="m">ข้อ ${Q.i+1} จาก ${Q.a.length}</p>`};
+const pick=i=>{if(Q.done)return;Q.done=true;const p=Q.a[Q.i],ok=Q.o[i]===p;document.querySelectorAll('[data-o]').forEach((x,j)=>{if(Q.o[j]===p)x.classList.add('ok');else if(j===i)x.classList.add('no')});
+if(ok){Q.s++;mem.miss[p.m]=Math.max(0,(mem.miss[p.m]||0)-1)}else{Q.bad.push(p);mem.miss[p.m]=(mem.miss[p.m]||0)+1}save();
+$('fb').innerHTML=`<p><b>${ok?'ถูกต้อง':'ยังไม่ใช่'}</b> ${my(p.m)} <span class="r">${p.r}</span> = ${p.t}</p><p class="m">${wrapMy(p.x)}</p><div class="row" style="margin-top:8px">${sb(p.m)}<button data-next>ข้อต่อไป</button></div>`};
+start();
+
+/* events */
+const show=(m,t)=>{$('dm').textContent=m;$('dt').textContent=t;const a=/ရှိလား$/.test(m)?[['ရှိတယ်','มี'],['မရှိဘူး','ไม่มี'],['မသိဘူး','ไม่รู้']]:/လား။?$/.test(m)?[['ဟုတ်တယ်','ใช่'],['မဟုတ်ဘူး','ไม่ใช่'],['မသိဘူး','ไม่รู้']]:[];$('da').innerHTML=a.map(x=>`<button data-ans>${my(x[0])} (${x[1]})</button>`).join('');$('dlg').showModal()};
+$('ds').onclick=()=>say($('dm').textContent);$('dc').onclick=()=>$('dlg').close();
+document.addEventListener('click',e=>{const x=e.target.closest('button,g[data-p]');if(!x)return;const d=x.dataset;
+if('p'in d){b.p=+d.p;build()}else if(d.tab){location.hash=d.tab}else if(d.b){const f=d.b;b[f[0]]=+f.slice(1);build();document.querySelector(`[data-b="${f}"]`).focus()}
+else if(d.say)say(d.say);else if(d.show)show(d.show,d.th);
+else if(d.star){mem.star[d.star]?delete mem.star[d.star]:mem.star[d.star]=1;save();x.setAttribute('aria-pressed',!!mem.star[d.star])}
+else if(d.g){gf=d.g;list()}else if(d.n){n=+d.n;num()}else if(d.u){u=+d.u;num()}
+else if(d.qm){mode=d.qm;start()}else if(d.qd){deck=d.qd;start()}else if(d.o)pick(+d.o);else if('next'in d){Q.i++;ask()}else if('again'in d)start();
+else if('ans'in d){document.querySelectorAll('[data-ans]').forEach(y=>y.classList.toggle('on',y===x))}});
+}</script></body></html>

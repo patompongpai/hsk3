@@ -1,115 +1,20 @@
-"""Package the lesson web app as a PWA in pwa/ (static files for GitHub Pages or Cloudflare Pages)."""
-import json, hashlib, os, shutil, time
-from PIL import Image, ImageDraw, ImageFont
+"""Put the built HSK 3 web app (out/index.html) and PDF where the site serves them: ../hsk3/."""
+import os, shutil
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-OUT = "pwa"
-shutil.rmtree(OUT, ignore_errors=True)
-os.makedirs(f"{OUT}/icons")
-
-html = open("out/index.html", encoding="utf-8").read().replace("const PDF = '';", "const PDF = 'HSK3-Lessons.pdf';")
-VERSION = hashlib.sha1(html.encode()).hexdigest()[:8]
-
-HEAD = """<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0e6b5c">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="HSK 3">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-"""
-UPD = """<div id="upd" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;background:#18231f;color:#fff;border-radius:24px;padding:10px 18px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.3)">มีบทเรียนเวอร์ชันใหม่ <button id="updb" style="margin-left:8px;border:0;border-radius:16px;padding:6px 14px;background:#4fc2a8;color:#08201b;font-weight:700">อัปเดต</button></div>
-<script>
-if ('serviceWorker' in navigator) {
-  addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').then(reg => {
-      const show = w => { document.getElementById('upd').style.display = 'block'; document.getElementById('updb').onclick = () => w.postMessage('skip'); };
-      if (reg.waiting && navigator.serviceWorker.controller) show(reg.waiting);
-      reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) show(w); }); });
-    }).catch(() => {});
-    let done = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!done) { done = true; location.reload(); } });
-  });
-}
-</script>
-"""
-# viewport-fit for iOS standalone + safe-area padding on the header
-html = html.replace('<meta name="viewport" content="width=device-width, initial-scale=1">',
-                    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' + "\n" + HEAD)
-html = html.replace("header{background:var(--gd);color:#fff;padding:22px 0 18px}",
-                    "header{background:var(--gd);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 18px}")
-# keep sticky bars below the iPhone status bar when installed
-html = html.replace("</head>", "<style>:root{--sat:env(safe-area-inset-top)}body::before{content:'';position:fixed;inset:0 0 auto;height:var(--sat);background:#0e6b5c;z-index:9}</style>\n</head>", 1)
-html = html.replace("</body>", UPD + "</body>")
-open(f"{OUT}/index.html", "w", encoding="utf-8").write(html)
-
-manifest = {
-    "name": "HSK 3 คำศัพท์ใหม่ · 13 บทเรียน",
-    "short_name": "HSK 3",
-    "description": "บทเรียนคำศัพท์ HSK 3 ระบบ 3.0 อธิบายภาษาไทย มีบทอ่าน บทสนทนา แบบฝึกหัด และแฟลชการ์ด",
-    "lang": "th", "start_url": "./", "scope": "./", "display": "standalone",
-    "background_color": "#0e6b5c", "theme_color": "#0e6b5c",
-    "icons": [
-        {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-        {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-        {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
-    ],
-}
-json.dump(manifest, open(f"{OUT}/manifest.webmanifest", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-
-SW = """// HSK 3 lessons service worker — version __V__
-const CACHE = 'hsk3-__V__';
-const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); });
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'hsk3-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
-self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET') return;
-  if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
-    e.respondWith(caches.open('hsk3-fonts').then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(r => { c.put(e.request, r.clone()); return r; }).catch(() => hit))));
-    return;
-  }
-  if (u.origin !== location.origin) return;
-  // page: network first (to pick up new lessons), fall back to cache offline
-  if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put('./', cp)); return r; }).catch(() => caches.match('./')));
-    return;
-  }
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
-});
-""".replace("__V__", VERSION)
-open(f"{OUT}/sw.js", "w", encoding="utf-8").write(SW)
-
-# icons
-FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-if not os.path.exists(FONT):
-    import glob
-    FONT = (glob.glob("/usr/share/fonts/**/NotoSansCJK*Bold*", recursive=True) or glob.glob("/usr/share/fonts/**/NotoSansCJK*", recursive=True))[0]
+html = open("out/index.html", encoding="utf-8").read()
 
 
-def icon(size, pad_ratio, rounded, path):
-    S = size * 4
-    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    if rounded:
-        d.rounded_rectangle([0, 0, S - 1, S - 1], radius=int(S * .22), fill="#0e6b5c")
-    else:
-        d.rectangle([0, 0, S, S], fill="#0e6b5c")
-    inner = S * (1 - 2 * pad_ratio)
-    f = ImageFont.truetype(FONT, int(inner * .62), index=2 if FONT.endswith(".ttc") else 0)
-    d.text((S / 2, S / 2 - inner * .08), "汉", font=f, fill="white", anchor="mm")
-    f2 = ImageFont.truetype(FONT, int(inner * .17), index=2 if FONT.endswith(".ttc") else 0)
-    d.text((S / 2, S / 2 + inner * .36), "HSK 3", font=f2, fill="#bfe9df", anchor="mm")
-    im.resize((size, size), Image.LANCZOS).save(path)
+def sub(old, new):
+    global html
+    assert html.count(old) == 1, f"expected once: {old[:60]}"
+    html = html.replace(old, new)
 
 
-icon(192, .06, True, f"{OUT}/icons/icon-192.png")
-icon(512, .06, True, f"{OUT}/icons/icon-512.png")
-icon(512, .16, False, f"{OUT}/icons/maskable-512.png")
-icon(180, .06, False, f"{OUT}/icons/apple-touch-icon.png")
-
-print("version", VERSION, os.listdir(OUT))
+sub("const PDF = '';", "const PDF = 'HSK3-Lessons.pdf';")
+# back bar, install details and offline support come from the shared script
+sub("<body>", '<body>\n<script src="../shell.js" data-color="#0a4f44"></script>')
+open("../hsk3/index.html", "w", encoding="utf-8").write(html)
+if os.path.exists("out/HSK3 Lessons.pdf"):
+    shutil.copy("out/HSK3 Lessons.pdf", "../hsk3/HSK3-Lessons.pdf")
+print("wrote hsk3/index.html", len(html))

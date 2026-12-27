@@ -1,29 +1,17 @@
 {
-  "name": "HSK 3 คำศัพท์ใหม่ · 13 บทเรียน",
-  "short_name": "HSK 3",
-  "description": "บทเรียนคำศัพท์ HSK 3 ระบบ 3.0 อธิบายภาษาไทย มีบทอ่าน บทสนทนา แบบฝึกหัด และแฟลชการ์ด",
+  "name": "เรียนภาษา · จีนและพม่า",
+  "short_name": "เรียนภาษา",
+  "description": "รวมแอปเรียนภาษาจีนและภาษาพม่า",
   "lang": "th",
+  "id": "/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0e6b5c",
-  "theme_color": "#0e6b5c",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
   "icons": [
-    {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "icons/maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
