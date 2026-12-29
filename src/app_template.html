@@ -58,7 +58,7 @@ a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(
     <select id="lsel" aria-label="เลือกบทเรียน"></select>
     <button id="tpy" aria-pressed="true">พินอิน</button>
     <button id="tth" aria-pressed="true">คำแปล</button>
-    <label>ความเร็วเสียง <input type="range" id="rate" min="0.5" max="1.1" step="0.1" value="0.8" aria-label="ความเร็วเสียง"></label>
+    <label>ความเร็วเสียง <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="1" aria-label="ความเร็วเสียง"></label>
   </div>
   <div id="voicewarn">เครื่องนี้ไม่มีเสียงอ่านภาษาจีน ติดตั้งเสียงภาษาจีน (Chinese, China) ในการตั้งค่าเครื่องก่อน แล้วปุ่มฟังจะใช้ได้</div>
 </div></header>
@@ -74,6 +74,7 @@ h3{font-size:21px;margin:22px 0 10px;color:var(--g)}
 .para .zh{font-size:21px;line-height:2.2}
 .play{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--g);display:grid;place-items:center}
 .play svg{width:18px;height:18px}
+.play.on{background:var(--g);color:var(--bg)}
 .play.sm{width:36px;height:36px}
 .q{padding:10px 0;border-top:1px solid var(--line)}
 .q summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
@@ -226,33 +227,67 @@ const VOC = JSON.parse($('vdata').textContent);
 const PDF = '';
 const TILE = ['医', '车', '山', '季', '学', '字', '家', '吃', '工', '时', '球', '药', '或'];
 
-let S = { view: 'home', v: { q: '', g: 'les', l: '', s: 'les', h: false }, L: 0, tab: 'read', py: true, th: true, rate: 0.8, ans: {}, dmode: 'all', dstep: 0, ci: 0, cflip: false, conly: false };
+let S = { view: 'home', v: { q: '', g: 'les', l: '', s: 'les', h: false }, L: 0, tab: 'read', py: true, th: true, rate: 1, ans: {}, dmode: 'all', dstep: 0, ci: 0, cflip: false, conly: false };
 
 // ---------- speech ----------
-let voice = null;
+// Recorded clips first (audio/index.json: {pack: {text: [start, length]}}, each pack is mp3 clips joined end to end).
+// A text with no recording, or no network, is read by the best Chinese voice on the device.
+let voice = null, clips = null, turn = 0, lit = null;
+const where = new Map(), buf = {}, au = new Audio();
+const QUIET = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
+const lessonPack = () => 'l' + String(DATA[S.L].id).padStart(2, '0');
+const ready = fetch('audio/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(ix => {
+  clips = ix;
+  for (const p in ix) for (const t in ix[p]) where.has(t) ? where.get(t).push(p) : where.set(t, [p]);
+  warm();
+}).catch(() => {});
+function pack(p) { return buf[p] = buf[p] || fetch(`audio/${p}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => { buf[p].got = b; return b; }).catch(e => { delete buf[p]; throw e; }); }
+function warm() { if (clips && S.view !== 'home') pack(S.view === 'vocab' ? 'words' : lessonPack()).catch(() => {}); }
+function hush() {
+  turn++; au.onended = au.onerror = null; au.pause();
+  if (hasTTS) speechSynthesis.cancel();
+  if (lit) lit.classList.remove('on'); lit = null;
+}
 function pickVoice() {
-  const vs = speechSynthesis.getVoices();
-  voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
-  $('voicewarn').style.display = (vs.length && !voice) ? 'block' : 'none';
+  const novelty = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+  const rank = v => (/zh[-_](CN|Hans)/i.test(v.lang) ? 100 : 0) - (novelty.test(v.name) ? 50 : 0) + (/premium|enhanced|natural|neural|siri/i.test(v.name) ? 20 : 0) + (/google/i.test(v.name) ? 10 : 0) + (/ting-?ting|xiaoxiao|yunxi/i.test(v.name) ? 5 : 0);
+  voice = speechSynthesis.getVoices().filter(v => /^zh/i.test(v.lang) && !/HK/i.test(v.lang)).sort((a, b) => rank(b) - rank(a))[0] || null;
 }
 const hasTTS = 'speechSynthesis' in window;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let topOK = false; try { topOK = window.top === window; } catch (e) {}
 const MIC = !!SR && topOK;
 if (hasTTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(text, onend) {
-  if (!hasTTS) { $('voicewarn').style.display = 'block'; return; }
+async function say(text, onend, btn) {
+  hush();
+  const me = turn, done = () => { if (me !== turn) return; if (lit) lit.classList.remove('on'); lit = null; if (onend) onend(); };
+  if (btn) { lit = btn; btn.classList.add('on'); }
+  const at = where.get(text);
+  if (!at && clips) return device(text, done);
+  const p0 = at && (at.find(p => buf[p] && buf[p].got) || (at.includes(lessonPack()) && S.view === 'lesson' ? lessonPack() : at[0]));
+  if (!p0 || !buf[p0] || !buf[p0].got) { au.src = QUIET; au.play().catch(() => {}); } // phones only allow later playback if something plays during the tap
   try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = S.rate;
-    if (onend) u.onend = onend;
-    speechSynthesis.speak(u);
-  } catch (e) {}
+    if (!clips) await ready;
+    const p = p0 || (where.get(text) || [])[0];
+    if (!p) throw 0;
+    const b = buf[p] && buf[p].got || await pack(p);
+    if (me !== turn) return;
+    const [from, n] = clips[p][text], u = URL.createObjectURL(new Blob([b.slice(from, from + n)], { type: 'audio/mpeg' }));
+    au.src = u; au.playbackRate = S.rate;
+    au.onended = () => { URL.revokeObjectURL(u); done(); };
+    await au.play();
+  } catch (e) { if (me === turn) device(text, done); }
+}
+function device(text, done) {
+  if (!hasTTS || (speechSynthesis.getVoices().length && !voice)) { $('voicewarn').style.display = 'block'; if (lit) lit.classList.remove('on'); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = S.rate * .85;
+  u.onend = done;
+  speechSynthesis.speak(u);
 }
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-say]');
-  if (b) { ev.stopPropagation(); say(b.dataset.say); }
+  if (b) { ev.stopPropagation(); say(b.dataset.say, null, b); }
 });
 const pbtn = (t, sm) => `<button class="play${sm ? ' sm' : ''}" data-say="${esc(t)}" aria-label="ฟังเสียง">${PLAY}</button>`;
 const rb = arr => arr.map(([c, p]) => p ? `<ruby>${esc(c)}<rt>${esc(p)}</rt></ruby>` : esc(c)).join('');
@@ -294,7 +329,7 @@ function route() {
   VIEWS.forEach(k => { $('s-' + k).classList.toggle('on', r.view === k); if (r.view === k) $('n-' + k).setAttribute('aria-current', 'page'); else $('n-' + k).removeAttribute('aria-current'); });
   $('lnav').hidden = $('lsel').hidden = r.view !== 'lesson';
   $('ctl').hidden = r.view === 'home';
-  if (moved && hasTTS) speechSynthesis.cancel();
+  if (moved) { hush(); warm(); }
   if (moved) scrollTo(0, r.view === 'lesson' ? 0 : pos[r.view] || 0);
   shown = key;
   if (wantWord != null && r.view === 'lesson') {
@@ -326,7 +361,8 @@ function drawHome() {
     return `<a class="lc" href="#l${L.id}-read"><span class="tile" aria-hidden="true">${TILE[i] || esc(L.title[0])}</span><span class="bd"><span class="no">บทที่ ${L.id}</span><div class="t">${esc(L.title)}</div><div>${esc(L.title_th)}</div>
       <div class="prog"><i style="width:${k / n * 100}%"></i></div><span class="c">${k === n ? 'จำได้ครบ ' + n + ' คำ' : `จำได้ ${k} / ${n} คำ`}</span></span></a>`; }).join('')}</div>
   <h3>รวมคำศัพท์</h3><div class="box sum"><div>ค้นหาและทบทวนคำศัพท์ทั้งหมด ${VOC.length} คำในหน้าเดียว<br><span style="color:var(--mute)">รวมคำในบทเรียน และคำ HSK 3 ที่มีอยู่ในระบบเดิมแล้ว</span></div><a class="go" href="#vocab">เปิดรายการคำ</a></div>
-  ${PDF ? `<p><a href="${PDF}" style="color:var(--g);font-weight:600;display:inline-flex;min-height:44px;align-items:center">ดาวน์โหลดบทเรียนทั้งหมดเป็น PDF</a></p>` : ''}`;
+  ${PDF ? `<p><a href="${PDF}" style="color:var(--g);font-weight:600;display:inline-flex;min-height:44px;align-items:center">ดาวน์โหลดบทเรียนทั้งหมดเป็น PDF</a></p>` : ''}
+  <p style="color:var(--mute)">เสียงอ่านภาษาจีนสร้างด้วย AI (Kokoro)</p>`;
 }
 
 // ---------- word list ----------
@@ -443,7 +479,7 @@ function dialogEvents(L) {
 function clearRv() { Object.keys(S.ans).forEach(k => (k.startsWith('rv') || k.startsWith('mic')) && delete S.ans[k]); }
 function listen(i, G) {
   try {
-    if (hasTTS) speechSynthesis.cancel();
+    hush();
     const r = new SR(); r.lang = 'zh-CN'; r.interimResults = false; r.maxAlternatives = 1;
     const b = $('mic' + i); if (b) b.textContent = 'กำลังฟัง… พูดได้เลย';
     r.onresult = e => { S.ans['mic' + i] = e.results[0][0].transcript; S.ans['rv' + i] = 1; draw('dialog'); };

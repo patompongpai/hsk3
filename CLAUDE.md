@@ -31,7 +31,8 @@ The files here are the source of truth. The Claude artifacts the apps came from 
   `apps.js` has the lesson totals for the progress bars; update them when lessons are added.
 - Pages are fetched network first, so edits need no version bump. Link to folders (`burmese-101/`), never to `index.html`: the host redirects
   `/x/index.html` to `/x/`, and a redirected answer cannot open a page offline.
-- Only the listed pages are saved in advance for offline use. Other files (images) are saved once opened. Audio files need the network.
+- Only the listed pages are saved in advance for offline use. Other files (images, `hsk3/audio/` packs) are saved
+  once opened. An `<audio src>` pointing straight at a file sends range requests, which `sw.js` leaves to the network; to work offline, `fetch()` it and play a blob, as the HSK 3 app does.
 - `window.claude` (including its text-to-speech) does not exist here; code must work without it.
 - The site and the repo are public. No patient data, no private notes, no keys.
 - Layout must work at 390 px wide without sideways scrolling, in light and dark.
@@ -56,4 +57,11 @@ pip install weasyprint pypinyin pillow
 npm pack @fontsource/sarabun && tar xzf fontsource-sarabun-*.tgz   # then export SARABUN_DIR=$PWD/package/files
 cd src && mkdir -p out && python3 validate.py && python3 build_lessons.py && python3 build_pwa.py
 ```
+### Voice
+The app plays recordings in `hsk3/audio/` and falls back to the device's Chinese voice for a text that has none.
+After any change to a Chinese text or its pinyin, run `src/build_audio.py` (Kokoro v1.1-zh, takes its reading from `py.py`; setup is in the file) and then
+`src/check_audio.py`, or that text is read by the device voice. A fresh clone has no `src/out/clips/`: `python3 build_audio.py --unpack` restores them from the
+packs first, so that only new texts are recorded. Texts of up to 6 characters are recorded after a lead-in sentence that is cut off, since the model adds a stray sound to short ones.
+Commit `hsk3/audio/`. The Claude artifact copy (บทเรียนคำศัพท์ HSK 3) needs the same `audio/` files published beside its page.
+
 `build_pwa.py` writes `hsk3/index.html` and copies the PDF. `build_lessons.py --app` skips the PDF. The PDF needs Noto Sans CJK installed.
